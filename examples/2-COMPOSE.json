@@ -1,0 +1,307 @@
+{
+  "id": "8d1282702e124edb85e33d0f75928fe2",
+  "ticket": {
+    "id": "8d1282702e124edb85e33d0f75928fe2",
+    "created": "2026-12-16T07:02:19.343467+00:00",
+    "status": "Open",
+    "description": "I recently transferred to Finance and cannot access the reporting dashboard.",
+    "requester": "Ari",
+    "application": "Auto",
+    "priority": "P2",
+    "category": "Incident",
+    "mode": "offline"
+  },
+  "before": {
+    "id": "demo",
+    "hr": {
+      "employee": "Ari",
+      "previous": "Sales",
+      "department": "Finance",
+      "role": "analyst",
+      "policy": {
+        "Finance": "reports"
+      }
+    },
+    "crm": {
+      "locked": true,
+      "permissions": []
+    },
+    "ops": {
+      "service": "stale",
+      "healthy": false,
+      "cache": 12,
+      "config": "v2",
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ]
+    },
+    "transactions": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ],
+    "report": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      },
+      {
+        "id": 2,
+        "amount": 120
+      }
+    ]
+  },
+  "intent": "access",
+  "discovered": [
+    "recover",
+    "unlock"
+  ],
+  "match": false,
+  "attempts": [
+    {
+      "artifact": {
+        "steps": [
+          {
+            "op": "profile",
+            "key": "id",
+            "when": "always",
+            "retries": 0
+          },
+          {
+            "op": "policy",
+            "key": "id",
+            "when": "always",
+            "retries": 0
+          },
+          {
+            "op": "inspect",
+            "key": "id",
+            "when": "always",
+            "retries": 0
+          },
+          {
+            "op": "grant",
+            "key": "id",
+            "when": "always",
+            "retries": 0
+          }
+        ],
+        "tests": [
+          {
+            "duplicate_index": 1
+          }
+        ]
+      },
+      "sha256": "ff111892e3b1d0b8c40cab4451b4277f3a0ba7029ab6ebb7aa897164e75932d1",
+      "tests": {
+        "generated": [
+          1
+        ],
+        "independent": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "idempotent": true
+      }
+    }
+  ],
+  "strategy": "COMPOSE",
+  "policy": "ALLOW",
+  "verified": true,
+  "registered": true,
+  "events": [
+    [
+      "2026-12-16T07:02:19.343570+00:00",
+      "Investigated snapshot and searched registry"
+    ],
+    [
+      "2026-12-16T07:02:19.343577+00:00",
+      "COMPOSE"
+    ],
+    [
+      "2026-12-16T07:02:19.343586+00:00",
+      "Generating candidate 1"
+    ],
+    [
+      "2026-12-16T07:02:19.344464+00:00",
+      "Scope, fixtures and regression passed"
+    ],
+    [
+      "2026-12-16T07:02:19.344535+00:00",
+      "Executed in transaction"
+    ],
+    [
+      "2026-12-16T07:02:19.344587+00:00",
+      "Verified persisted state"
+    ],
+    [
+      "2026-12-16T07:02:19.344610+00:00",
+      "Registered access"
+    ]
+  ],
+  "candidate_state": {
+    "id": "demo",
+    "hr": {
+      "employee": "Ari",
+      "previous": "Sales",
+      "department": "Finance",
+      "role": "analyst",
+      "policy": {
+        "Finance": "reports"
+      }
+    },
+    "crm": {
+      "locked": true,
+      "permissions": [
+        "reports"
+      ]
+    },
+    "ops": {
+      "service": "stale",
+      "healthy": false,
+      "cache": 12,
+      "config": "v2",
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ]
+    },
+    "transactions": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ],
+    "report": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      },
+      {
+        "id": 2,
+        "amount": 120
+      }
+    ]
+  },
+  "after": {
+    "id": "demo",
+    "hr": {
+      "employee": "Ari",
+      "previous": "Sales",
+      "department": "Finance",
+      "role": "analyst",
+      "policy": {
+        "Finance": "reports"
+      }
+    },
+    "crm": {
+      "locked": true,
+      "permissions": [
+        "reports"
+      ]
+    },
+    "ops": {
+      "service": "stale",
+      "healthy": false,
+      "cache": 12,
+      "config": "v2",
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ]
+    },
+    "transactions": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ],
+    "report": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      },
+      {
+        "id": 2,
+        "amount": 120
+      }
+    ]
+  },
+  "elapsed": 0.001138,
+  "response": "Finance dashboard access verified.",
+  "status": "Closed",
+  "finished": "2026-12-16T07:02:19.344647+00:00"
+}

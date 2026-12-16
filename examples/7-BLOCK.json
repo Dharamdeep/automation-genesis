@@ -1,0 +1,170 @@
+{
+  "id": "d3e45428677e49138803358e560a2cc3",
+  "ticket": {
+    "id": "d3e45428677e49138803358e560a2cc3",
+    "created": "2026-12-16T07:02:19.351605+00:00",
+    "status": "Open",
+    "description": "Repair the office printer.",
+    "requester": "Ari",
+    "application": "Auto",
+    "priority": "P2",
+    "category": "Incident",
+    "mode": "offline"
+  },
+  "before": {
+    "id": "demo",
+    "hr": {
+      "employee": "Ari",
+      "previous": "Sales",
+      "department": "Finance",
+      "role": "analyst",
+      "policy": {
+        "Finance": "reports"
+      }
+    },
+    "crm": {
+      "locked": true,
+      "permissions": []
+    },
+    "ops": {
+      "service": "stale",
+      "healthy": false,
+      "cache": 12,
+      "config": "v2",
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ]
+    },
+    "transactions": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ],
+    "report": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      },
+      {
+        "id": 2,
+        "amount": 120
+      }
+    ]
+  },
+  "intent": "unknown",
+  "discovered": [
+    "unlock",
+    "recover",
+    "report"
+  ],
+  "match": false,
+  "attempts": [],
+  "strategy": "BLOCK",
+  "policy": "DENY",
+  "verified": false,
+  "registered": false,
+  "events": [
+    [
+      "2026-12-16T07:02:19.351702+00:00",
+      "Investigated snapshot and searched registry"
+    ],
+    [
+      "2026-12-16T07:02:19.351714+00:00",
+      "Rolled back and routed to exceptions"
+    ]
+  ],
+  "after": {
+    "id": "demo",
+    "hr": {
+      "employee": "Ari",
+      "previous": "Sales",
+      "department": "Finance",
+      "role": "analyst",
+      "policy": {
+        "Finance": "reports"
+      }
+    },
+    "crm": {
+      "locked": true,
+      "permissions": []
+    },
+    "ops": {
+      "service": "stale",
+      "healthy": false,
+      "cache": 12,
+      "config": "v2",
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ]
+    },
+    "transactions": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ],
+    "report": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      },
+      {
+        "id": 2,
+        "amount": 120
+      }
+    ]
+  },
+  "elapsed": 8.6e-05,
+  "response": "DENY destructive or unsupported",
+  "status": "Exception",
+  "finished": "2026-12-16T07:02:19.351729+00:00"
+}

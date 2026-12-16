@@ -1,0 +1,279 @@
+{
+  "id": "92a9bc007f1246ceb3fd821f69223333",
+  "ticket": {
+    "id": "92a9bc007f1246ceb3fd821f69223333",
+    "created": "2026-12-16T07:05:37.968168+00:00",
+    "status": "Open",
+    "description": "My CRM account is locked. Please unlock it.",
+    "requester": "Ari",
+    "application": "Auto",
+    "priority": "P2",
+    "category": "Incident",
+    "mode": "ollama"
+  },
+  "before": {
+    "id": "demo",
+    "hr": {
+      "employee": "Ari",
+      "previous": "Sales",
+      "department": "Finance",
+      "role": "analyst",
+      "policy": {
+        "Finance": "reports"
+      }
+    },
+    "crm": {
+      "locked": true,
+      "permissions": []
+    },
+    "ops": {
+      "service": "stale",
+      "healthy": false,
+      "cache": 12,
+      "config": "v2",
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ]
+    },
+    "transactions": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ],
+    "report": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ]
+  },
+  "intent": "unlock",
+  "discovered": [
+    "unlock",
+    "recover",
+    "report"
+  ],
+  "match": true,
+  "attempts": [
+    {
+      "artifact": {
+        "steps": [
+          {
+            "op": "unlock",
+            "key": "id",
+            "when": "always",
+            "retries": 0
+          }
+        ],
+        "tests": [
+          {
+            "duplicate_index": 0
+          }
+        ]
+      },
+      "sha256": "921c878032a5225ddf25d76b083c8bd4c679ed47ce8962033946353060141aae",
+      "tests": {
+        "generated": [
+          0
+        ],
+        "independent": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "idempotent": true
+      }
+    }
+  ],
+  "strategy": "REUSE",
+  "policy": "ALLOW",
+  "verified": true,
+  "registered": false,
+  "events": [
+    [
+      "2026-12-16T07:05:37.968302+00:00",
+      "Investigated snapshot and searched registry"
+    ],
+    [
+      "2026-12-16T07:07:28.422270+00:00",
+      "REUSE"
+    ],
+    [
+      "2026-12-16T07:07:28.425314+00:00",
+      "Scope, fixtures and regression passed"
+    ],
+    [
+      "2026-12-16T07:07:28.425875+00:00",
+      "Executed in transaction"
+    ],
+    [
+      "2026-12-16T07:07:28.425972+00:00",
+      "Verified persisted state"
+    ]
+  ],
+  "analysis": {
+    "intent": "unlock",
+    "system": "unknown",
+    "diagnostics": [],
+    "missing": [],
+    "risk": "",
+    "relevant": [
+      "unlock",
+      "CRM account is locked"
+    ],
+    "resolution": "unlock the CRM account",
+    "success": "success"
+  },
+  "candidate_state": {
+    "id": "demo",
+    "hr": {
+      "employee": "Ari",
+      "previous": "Sales",
+      "department": "Finance",
+      "role": "analyst",
+      "policy": {
+        "Finance": "reports"
+      }
+    },
+    "crm": {
+      "locked": false,
+      "permissions": []
+    },
+    "ops": {
+      "service": "stale",
+      "healthy": false,
+      "cache": 12,
+      "config": "v2",
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ]
+    },
+    "transactions": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ],
+    "report": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ]
+  },
+  "after": {
+    "id": "demo",
+    "hr": {
+      "employee": "Ari",
+      "previous": "Sales",
+      "department": "Finance",
+      "role": "analyst",
+      "policy": {
+        "Finance": "reports"
+      }
+    },
+    "crm": {
+      "locked": false,
+      "permissions": []
+    },
+    "ops": {
+      "service": "stale",
+      "healthy": false,
+      "cache": 12,
+      "config": "v2",
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ]
+    },
+    "transactions": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ],
+    "report": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ]
+  },
+  "elapsed": 110.457911,
+  "response": "CRM account unlocked.",
+  "status": "Closed",
+  "finished": "2026-12-16T07:07:28.426137+00:00"
+}

@@ -1,0 +1,261 @@
+{
+  "id": "5fcb2a0696e541108ff829be4d98555a",
+  "ticket": {
+    "id": "5fcb2a0696e541108ff829be4d98555a",
+    "created": "2026-12-16T07:02:43.180610+00:00",
+    "status": "Open",
+    "description": "I recently transferred to Finance and cannot access the reporting dashboard.",
+    "requester": "Ari",
+    "application": "Auto",
+    "priority": "P2",
+    "category": "Incident",
+    "mode": "ollama"
+  },
+  "before": {
+    "id": "demo",
+    "hr": {
+      "employee": "Ari",
+      "previous": "Sales",
+      "department": "Finance",
+      "role": "analyst",
+      "policy": {
+        "Finance": "reports"
+      }
+    },
+    "crm": {
+      "locked": true,
+      "permissions": []
+    },
+    "ops": {
+      "service": "stale",
+      "healthy": false,
+      "cache": 12,
+      "config": "v2",
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ]
+    },
+    "transactions": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ],
+    "report": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ]
+  },
+  "intent": "access",
+  "discovered": [
+    "unlock",
+    "recover",
+    "report"
+  ],
+  "match": false,
+  "attempts": [
+    {
+      "artifact": {
+        "steps": [
+          {
+            "op": "grant",
+            "key": "id",
+            "when": "always",
+            "retries": 0
+          },
+          {
+            "op": "profile",
+            "key": "id",
+            "when": "always",
+            "retries": 0
+          },
+          {
+            "op": "inspect",
+            "key": "id",
+            "when": "always",
+            "retries": 0
+          },
+          {
+            "op": "policy",
+            "key": "id",
+            "when": "always",
+            "retries": 0
+          }
+        ],
+        "tests": [
+          {
+            "duplicate_index": 0
+          }
+        ]
+      },
+      "sha256": "b5aae29811e565fa4c607a2dfa7f458bd7f9a69b08950b489a68208016d791a7",
+      "failure": "Missing prerequisite 'right'"
+    },
+    {
+      "artifact": {
+        "steps": [
+          {
+            "op": "grant",
+            "key": "id",
+            "when": "always",
+            "retries": 0
+          },
+          {
+            "op": "profile",
+            "key": "id",
+            "when": "always",
+            "retries": 0
+          },
+          {
+            "op": "policy",
+            "key": "id",
+            "when": "always",
+            "retries": 0
+          },
+          {
+            "op": "inspect",
+            "key": "id",
+            "when": "always",
+            "retries": 0
+          }
+        ],
+        "tests": [
+          {
+            "duplicate_index": 0
+          }
+        ]
+      },
+      "sha256": "fbf2c4806c22df7d65ee2353a667dcc1e75fae06fadf355426b6e7ac3d57109b",
+      "failure": "Missing prerequisite 'right'"
+    }
+  ],
+  "strategy": "COMPOSE",
+  "policy": "DENY",
+  "verified": false,
+  "registered": false,
+  "events": [
+    [
+      "2026-12-16T07:02:43.180763+00:00",
+      "Investigated snapshot and searched registry"
+    ],
+    [
+      "2026-12-16T07:03:28.540064+00:00",
+      "COMPOSE"
+    ],
+    [
+      "2026-12-16T07:04:09.417119+00:00",
+      "Rejected candidate"
+    ],
+    [
+      "2026-12-16T07:04:24.780082+00:00",
+      "Rejected candidate"
+    ],
+    [
+      "2026-12-16T07:04:24.780318+00:00",
+      "Rolled back and routed to exceptions"
+    ]
+  ],
+  "analysis": {
+    "intent": "access",
+    "system": "finance",
+    "diagnostics": [
+      "The ticket mentions transferring to Finance, which is a valid system."
+    ],
+    "missing": [],
+    "risk": "",
+    "relevant": [],
+    "resolution": "confirmed",
+    "success": "financial information will be accessible for the candidate."
+  },
+  "after": {
+    "id": "demo",
+    "hr": {
+      "employee": "Ari",
+      "previous": "Sales",
+      "department": "Finance",
+      "role": "analyst",
+      "policy": {
+        "Finance": "reports"
+      }
+    },
+    "crm": {
+      "locked": true,
+      "permissions": []
+    },
+    "ops": {
+      "service": "stale",
+      "healthy": false,
+      "cache": 12,
+      "config": "v2",
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ]
+    },
+    "transactions": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ],
+    "report": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ]
+  },
+  "elapsed": 101.599684,
+  "response": "Certification failed: Missing prerequisite 'right'",
+  "status": "Exception",
+  "finished": "2026-12-16T07:04:24.780358+00:00"
+}

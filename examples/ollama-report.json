@@ -1,0 +1,297 @@
+{
+  "id": "4abdf6ab26d0441d8221098e06ec3e02",
+  "ticket": {
+    "id": "4abdf6ab26d0441d8221098e06ec3e02",
+    "created": "2026-12-16T07:01:15.339738+00:00",
+    "status": "Open",
+    "description": "The reconciliation report contains duplicate entries after the latest application upgrade.",
+    "requester": "Ari",
+    "application": "Auto",
+    "priority": "P2",
+    "category": "Incident",
+    "mode": "ollama"
+  },
+  "before": {
+    "id": "demo",
+    "hr": {
+      "employee": "Ari",
+      "previous": "Sales",
+      "department": "Finance",
+      "role": "analyst",
+      "policy": {
+        "Finance": "reports"
+      }
+    },
+    "crm": {
+      "locked": true,
+      "permissions": []
+    },
+    "ops": {
+      "service": "stale",
+      "healthy": false,
+      "cache": 12,
+      "config": "v2",
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ]
+    },
+    "transactions": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ],
+    "report": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      },
+      {
+        "id": 2,
+        "amount": 120
+      }
+    ]
+  },
+  "intent": "report",
+  "discovered": [
+    "unlock",
+    "recover"
+  ],
+  "match": false,
+  "attempts": [
+    {
+      "artifact": {
+        "steps": [
+          {
+            "op": "unique",
+            "key": "amount",
+            "when": "always",
+            "retries": 0
+          },
+          {
+            "op": "sort",
+            "key": "amount",
+            "when": "always",
+            "retries": 0
+          },
+          {
+            "op": "copy",
+            "key": "id",
+            "when": "always",
+            "retries": 0
+          }
+        ],
+        "tests": [
+          {
+            "duplicate_index": 0
+          }
+        ]
+      },
+      "sha256": "8af25fb7ec38bc49156445c59a1999e10bd3a5b140e3442fbb94de307f4b3348",
+      "tests": {
+        "generated": [
+          0
+        ],
+        "independent": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "idempotent": true
+      }
+    }
+  ],
+  "strategy": "GENESIS",
+  "policy": "ALLOW",
+  "verified": true,
+  "registered": true,
+  "events": [
+    [
+      "2026-12-16T07:01:15.340456+00:00",
+      "Investigated snapshot and searched registry"
+    ],
+    [
+      "2026-12-16T07:01:59.887923+00:00",
+      "GENESIS"
+    ],
+    [
+      "2026-12-16T07:02:43.179128+00:00",
+      "Scope, fixtures and regression passed"
+    ],
+    [
+      "2026-12-16T07:02:43.179393+00:00",
+      "Executed in transaction"
+    ],
+    [
+      "2026-12-16T07:02:43.179481+00:00",
+      "Verified persisted state"
+    ],
+    [
+      "2026-12-16T07:02:43.179514+00:00",
+      "Registered report"
+    ]
+  ],
+  "analysis": {
+    "intent": "report",
+    "system": "reconciliation",
+    "diagnostics": [
+      "duplicate entries after latest application upgrade"
+    ],
+    "missing": [],
+    "risk": "",
+    "relevant": [],
+    "resolution": "resolve the issue by updating the reconciliation report.",
+    "success": "resolved"
+  },
+  "candidate_state": {
+    "id": "demo",
+    "hr": {
+      "employee": "Ari",
+      "previous": "Sales",
+      "department": "Finance",
+      "role": "analyst",
+      "policy": {
+        "Finance": "reports"
+      }
+    },
+    "crm": {
+      "locked": true,
+      "permissions": []
+    },
+    "ops": {
+      "service": "stale",
+      "healthy": false,
+      "cache": 12,
+      "config": "v2",
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ]
+    },
+    "transactions": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ],
+    "report": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ]
+  },
+  "after": {
+    "id": "demo",
+    "hr": {
+      "employee": "Ari",
+      "previous": "Sales",
+      "department": "Finance",
+      "role": "analyst",
+      "policy": {
+        "Finance": "reports"
+      }
+    },
+    "crm": {
+      "locked": true,
+      "permissions": []
+    },
+    "ops": {
+      "service": "stale",
+      "healthy": false,
+      "cache": 12,
+      "config": "v2",
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ]
+    },
+    "transactions": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ],
+    "report": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ]
+  },
+  "elapsed": 87.839733,
+  "response": "Report reconciled against source transactions.",
+  "status": "Closed",
+  "finished": "2026-12-16T07:02:43.179555+00:00"
+}

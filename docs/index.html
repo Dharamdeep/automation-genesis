@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Automation Genesis — Self-building automation</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="architecture.css"><script defer src="architecture.js"></script><script defer src="demo.js"></script>
+<header><nav><strong><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><defs><linearGradient id="mark" x2="1" y2="1"><stop stop-color="#ff4b00"/><stop offset=".5" stop-color="#fb004d"/><stop offset="1" stop-color="#630bfa"/></linearGradient></defs><path stroke="url(#mark)" fill="none" stroke-width="6" transform="rotate(-30 20 20)" d="M20 20C9 1 -3 28 11 28C21 28 22 12 30 12C43 12 32 39 20 20Z"/></svg> Automation Genesis</strong><a href="#demo">Interactive demo</a><a href="#architecture">Architecture</a><a href="#value">ROI calculator</a><a href="#start">Quick start</a><a class="outline" href="https://github.com/dharamdeep/automation-genesis">GitHub</a></nav></header>
+<main>
+<section class="hero">
+<div><small>Open-source automation platform</small>
+<h1>The automation engine that builds <em>its own automations.</em></h1>
+<p>Automation Genesis finds existing solutions and builds new ones when needed. It verifies the result before closing the ticket and saves the tested workflow for next time.</p>
+<p class="example"><strong>A report breaks overnight.</strong> Watch Genesis build a fix, check it against the original transactions and reuse it the next time duplicates appear.</p>
+<a class="primary" href="#demo">Watch it build →</a> <a class="secondary" href="#architecture">Explore architecture</a>
+</div>
+<div class="art"><span>01 &nbsp; Missing repair</span><span>02 &nbsp; Workflow built</span><span>03 &nbsp; Ready to reuse</span><img src="genesis.webp" alt="A continuous loop of folded colour representing capability reuse" width="1800" height="1500"></div>
+</section>
+<section id="demo"><small>Interactive simulation</small><h2>What can Genesis do today?</h2>
+<p>Choose an incident. Follow each decision or pause to inspect a step. This browser demo uses sample data. The local app uses Ollama to generate workflows.</p>
+<div id="tour" aria-label="Featured scenarios"></div>
+<div class="studio">
+<div class="desk"><label>Choose a scenario<select id="scenario"></select></label>
+<label>Incoming ticket<textarea rows="4" id="ticket" maxlength="600"></textarea></label>
+<div id="option"></div>
+<button id="process" class="primary">Process ticket →</button><button id="reset">Reset demo</button>
+<div id="inventory"></div></div>
+<div class="stage">
+<div class="bar"><small id="status"></small><span id="position"></span></div>
+<div id="rail"></div>
+<div id="scene" aria-live="polite"></div>
+<div id="controls"><button id="back">← Back</button><button id="play">Pause</button><button id="next">Next →</button><button id="finish">Skip to result</button></div>
+</div></div>
+<div id="compare"></div>
+<h3>Capability registry <span id="count"></span></h3><div id="registry"></div>
+<h3>Compare two real local runs</h3>
+<p>Qwen 2.5 generated a report program. The overnight request reused the same artifact. Compare the SHA-256 starting with <code>8af25fb7</code> in these recorded JSON traces. These captures are separate from the simulation above.</p>
+<a href="evidence/ollama-report.json" download>Generation trace ↓</a> &nbsp; <a href="evidence/ollama-reuse.json" download>Reuse trace ↓</a></section>
+<section id="architecture">
+<small>Under the hood · Interactive architecture</small>
+<h2>Learn from the past. Build for what’s next.</h2>
+<p>Ticket history reveals which problems keep coming back. Teams can use those patterns to decide which automations to build first and which tasks to assign to specialist agents. When a new problem appears, Genesis checks for a trusted fix before building one on demand.</p>
+<div class="blueprint">
+<div class="historyPath"><div><small>Historical tickets</small><b>Recurring account lockouts</b></div><span>→</span><div><small>Proven resolution</small><b>Check identity and unlock CRM</b></div><span>→</span><div><small>Prepared in advance</small><b>Certified account unlock</b></div></div>
+<div class="apanel"><div><small>Interactive example</small><h3 id="batchTitle"></h3></div>
+<div class="presets"><button id="known">Recurring issue</button><button id="combine">New workflow</button><button id="novel">New problem</button><button id="denied">Unsafe request</button></div></div>
+<div class="network" id="map">
+<svg id="wires" aria-hidden="true"></svg>
+<button id="inbox"><i></i><b>Ticket intake</b><span></span></button>
+<button id="brain"><img src="genesis.webp" alt=""><b>Genesis</b><span>Match intent<br>Search library</span></button>
+<button id="reuse"><i></i><b>Reuse</b><span></span></button>
+<button id="compose"><i></i><b>Compose</b><span></span></button>
+<button id="generate"><i></i><b>Generate</b><span></span></button>
+<button id="block"><i></i><b>Block</b><span></span></button>
+<button id="checks"><i></i><b>Test &amp; govern</b><span>Check permissions</span></button>
+<button id="execute"><i></i><b>Execute &amp; verify</b><span>Read back results</span></button>
+<button id="library"><i></i><b>Capability library</b><span></span></button>
+<button id="hold"><i></i><b>Review queue</b><span></span></button>
+<div id="return">↶ &nbsp; Verified fixes return to discovery</div>
+</div>
+<div class="inspector" aria-live="polite"><strong id="focusName"></strong><div id="focusText"></div></div>
+<div class="summary"><div><small>Before this request</small><b id="startState"></b></div><div><small>Outcome</small><b id="endState"></b></div><button id="wave">Send a similar ticket →</button></div>
+</div>
+<p class="assume">Explore a scenario or select any stage to see how it works. The historical example illustrates how a team could prepare its library. The prototype starts with prebuilt capabilities and adds verified workflows as it handles tickets.</p>
+<h3>Why save the repair?</h3>
+<p>A bot can repeat a click. A workflow can follow a runbook. An agent can choose a tool, and a coding assistant can write a fix. Genesis brings those skills together and adds a final step. Once an independent check confirms the repair, the next engineer can reuse it with its test history intact.</p>
+<p><a href="https://dharamdeep.github.io/agent-trust/">AgentTrust</a> asks whether an agent may act. Genesis asks whether it can acquire a missing capability. The projects share governance principles and run independently. <a href="https://github.com/dharamdeep/agent-trust">AgentTrust source</a></p></section>
+<section id="value"><small>Illustrative business case</small><h2>Estimate released capacity</h2>
+<p>Assumes 1,800 productive hours per person per year. Released capacity is capped at team size and discounted by the realizable percentage. Savings are projections. No staffing change is guaranteed.</p>
+<div class="grid"><article id="inputs"></article><article id="outputs" aria-live="polite"></article></div></section>
+<section id="start"><small>MIT license</small><h2>Run locally</h2>
+<p>Python 3.12, Git and optional Ollama. FastAPI and Streamlit share SQLite. Pydantic validates plans. Run each server in its own activated terminal.</p>
+<pre>git clone https://github.com/dharamdeep/automation-genesis
+cd automation-genesis
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest
+uvicorn app.main:app
+streamlit run dashboard.py --server.address 127.0.0.1
+
+# Optional, with Ollama running
+ollama pull qwen2.5:0.5b
+export MODEL=qwen2.5:0.5b
+export MODE=ollama</pre>
+<p>Implemented locally • constrained workflows, policy checks and verified synthetic operations. Experimental • model-generated plans. Browser • illustrative JavaScript only. Roadmap • authenticated identities, signed registry and enterprise connectors.</p>
+<a class="primary" href="https://github.com/dharamdeep/automation-genesis">View GitHub repository</a></section>
+</main><footer>Automation Genesis &nbsp; · &nbsp; Open source under MIT <a href="#">Back to top ↑</a></footer></html>

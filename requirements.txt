@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+streamlit
+pydantic>=2
+httpx
+pytest
+pytest-cov
+ruff
+bandit
