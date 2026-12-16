@@ -28,7 +28,7 @@ streamlit run dashboard.py --server.address 127.0.0.1
 
 Visit http://127.0.0.1:8501 for the console and http://127.0.0.1:8000/docs for the API. Try a CRM unlock, a Finance transfer, then a duplicated report. Compare the verified result, pending approval and read-only handoff. The GitHub Pages demo is a standalone simulation. It has no access to this API.
 
-## Reproduce both loops
+## Reproduce the first two loops
 
 Run `python -m scripts.capture` in a clean development environment to regenerate the three downloadable JSON traces. This fixture uses a temporary database, simulated labels and disposable keys for both roles. It cannot deploy a release. For manual review follow [the offline runbook](docs/architecture.md).
 
@@ -39,3 +39,15 @@ This is a reference implementation with a single simulated principal, SQLite and
 Before making a staffing projection, measure verified resolutions without intervention, reopen rates, handling time saved after review, adverse changes and escalation quality against a representative baseline. Site estimates and fixture scores are illustrative.
 
 MIT license. Permission logic adapted from [AgentTrust](https://github.com/dharamdeep/agent-trust) at 951d23e4. See policies for attribution. Historical v1 examples are archived under examples/legacy-v1.
+
+## Loop 3 — Historical intelligence
+
+[Explore outcomes](https://dharamdeep.github.io/automation-genesis/#intelligence) or run the offline analysis locally from the repository root.
+
+```sh
+python -m src.intelligence docs/evidence/history.csv --end 2026-05-30 --days 30 > opportunities.json
+```
+
+In the dashboard, open **Loop 3 · Intelligence** and choose a CSV matching the sample schema. Set the last complete day. Review aggregate trends and workflow versions, then open **Offline factory** to export the advisory queue. Keep private incident data outside the checkout. See [the method and limitations](docs/architecture.md).
+
+![Effort ranking and recommended review](docs/intelligence.png)

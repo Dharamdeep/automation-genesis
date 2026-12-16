@@ -1,14 +1,14 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Automation Genesis — Self-building automation</title>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="architecture.css"><script defer src="architecture.js"></script><script defer src="demo.js"></script>
-<header><nav><strong><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><defs><linearGradient id="mark" x2="1" y2="1"><stop stop-color="#ff4b00"/><stop offset=".5" stop-color="#fb004d"/><stop offset="1" stop-color="#630bfa"/></linearGradient></defs><path stroke="url(#mark)" fill="none" stroke-width="6" transform="rotate(-30 20 20)" d="M20 20C9 1 -3 28 11 28C21 28 22 12 30 12C43 12 32 39 20 20Z"/></svg> Automation Genesis</strong><a href="#demo">Interactive demo</a><a href="#architecture">Architecture</a><a href="#value">ROI calculator</a><a href="#start">Quick start</a><a class="outline" href="https://github.com/dharamdeep/automation-genesis">GitHub</a></nav></header>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Automation Genesis — Governed automation and incident prevention</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="architecture.css"><script defer src="architecture.js"></script><script defer src="demo.js"></script><script defer src="intelligence.js"></script>
+<header><nav><strong><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><defs><linearGradient id="mark" x2="1" y2="1"><stop stop-color="#ff4b00"/><stop offset=".5" stop-color="#fb004d"/><stop offset="1" stop-color="#630bfa"/></linearGradient></defs><path stroke="url(#mark)" fill="none" stroke-width="6" transform="rotate(-30 20 20)" d="M20 20C9 1 -3 28 11 28C21 28 22 12 30 12C43 12 32 39 20 20Z"/></svg> Automation Genesis</strong><a href="#demo">Interactive demo</a><a href="#architecture">Architecture</a><a href="#intelligence">Intelligence</a><a href="#start">Quick start</a><a class="outline" href="https://github.com/dharamdeep/automation-genesis">GitHub</a></nav></header>
 <main>
 <section class="hero">
-<div><small>Governed operations · Two-loop architecture</small>
+<div><small>Governed operations · Three-loop architecture</small>
 <h1>The automation engine that builds <em>its own automations.</em></h1>
-<p>Genesis resolves routine tickets with approved tools. When a fix is missing, it investigates safely and hands the case to an engineer. New automations are built and tested offline.</p>
+<p>Genesis resolves routine tickets with approved tools. When a fix is missing, it investigates safely and hands the case to an engineer. New fixes are tested offline. Genesis then checks which problems keep coming back.</p>
 <p class="example"><strong>Who approves a new fix?</strong> Engineering and security sign the same version. A release operator chooses when it goes live.</p>
-<a class="primary" href="#demo">Try the two loops →</a> <a class="secondary" href="#architecture">Explore architecture</a></div>
-<div class="art"><span>01 &nbsp; Investigate</span><span>02 &nbsp; Build offline</span><span>03 &nbsp; Review &amp; release</span><img src="genesis.webp" alt="Two connected loops for operations and engineering" width="1800" height="1500"></div>
+<a class="primary" href="#demo">Try the demo →</a> <a class="secondary" href="#architecture">Explore architecture</a></div>
+<div class="art"><span>01 &nbsp; Investigate</span><span>02 &nbsp; Build offline</span><span>03 &nbsp; Prevent repeats</span><img src="genesis.webp" alt="Two connected loops for operations and engineering" width="1800" height="1500"></div>
 </section>
 <section id="demo"><small>Interactive simulation · Synthetic data</small><h2>One incident. Two separate decisions.</h2>
 <p>Start with the duplicate report. First investigate the incident. Then switch roles to test and approve a reusable repair. All decisions here are simulated in your browser.</p>
@@ -25,6 +25,18 @@
 <h3>Inspect local execution evidence</h3>
 <p>These files capture synthetic runs from the Python engine. Compare the unchanged report during triage with the repair after a signed release and a separate ticket approval.</p>
 <a href="evidence/handoff.json" download>Read-only handoff ↓</a> &nbsp; <a href="evidence/shadow.json" download>Shadow evaluation ↓</a> &nbsp; <a href="evidence/released.json" download>Approved execution ↓</a></section>
+<section id="intelligence">
+<small>Loop 3 · Historical intelligence</small>
+<h2>Which problems keep coming back?</h2>
+<p>Compare two 30-day periods. Switch from effort to volume and select an issue to see why the busiest queue may need a different response.</p>
+<div class="historyGrid">
+<div><label for="hMetric">Rank by </label><select id="hMetric"><option value="minutes">Human effort</option><option value="tickets">Ticket volume</option></select>
+<div id="hList"></div></div>
+<article aria-live="polite"><small id="hType"></small><h3 id="hTitle"></h3><strong id="hDelta"></strong><p id="hWhy"></p><a id="hTry" href="#demo"></a></article></div>
+<p id="hTotals">Loading sample…</p>
+<p class="assume">Synthetic history · April 1–30 vs May 1–30, 2026. Recommendations go to a human reviewer. Only the local dashboard accepts de-identified CSV imports.</p>
+<a download href="evidence/history.csv">Sample CSV ↓</a> &nbsp; <a download href="evidence/history.json">Engine results ↓</a> &nbsp; <a href="#value">Estimate capacity →</a>
+</section>
 <section id="architecture">
 <small>Under the hood · Interactive architecture</small>
 <h2>Keep new builds off the live ticket path.</h2>
@@ -37,6 +49,9 @@
 <div class="apanel"><div><small>Loop 2 · Offline skill factory</small><h3>What should we prepare next?</h3></div></div>
 <div id="offline" class="lane"></div>
 <div class="bridge">↶ &nbsp; Only a signed, pinned release can enter the certified library</div>
+<div class="apanel"><div><small>Loop 3 · Outcomes and prevention</small><h3>Did the fix last?</h3></div></div>
+<div id="outcomes" class="lane"></div>
+<div class="bridge">↶ &nbsp; A reviewer routes findings to the service owner or offline factory</div>
 <div class="inspector" aria-live="polite"><strong id="focusName"></strong><div id="focusText"></div></div></div>
 <p class="assume">Select any stage to see its controls. The local prototype uses synthetic systems. Production credentials and live enterprise integrations are outside this demonstration.</p>
 <h3>How does Genesis decide what to build?</h3>

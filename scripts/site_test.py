@@ -19,6 +19,15 @@ with sync_playwright() as p:
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.goto(f"http://127.0.0.1:{server.server_port}")
 
+    page.wait_for_selector("#hList button")
+    assert "140 min" in page.locator("#hList button").first.inner_text()
+    page.select_option("#hMetric", "tickets")
+    page.locator("#hList button").first.click()
+    assert "recurring" in page.inner_text("#hTitle")
+    page.locator("#hList button").filter(has_text="Duplicate").click()
+    page.click("#outcomes button:last-child")
+    assert page.inner_text("#focusName") == "Recommend"
+
     def start(i: int):
         page.select_option("#scenario", str(i))
         page.click("#process")
@@ -62,6 +71,7 @@ with sync_playwright() as p:
     assert page.inner_text("#count") == "2"
     next_action()
     assert page.inner_text("#count") == "3"
+    assert "rollout" in page.inner_text("#hTitle")
     next_action(2)
     assert "CLOSED" in page.inner_text("#status")
     page.click("#reset")

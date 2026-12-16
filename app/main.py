@@ -8,6 +8,7 @@ from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse
 
+from src.intelligence import live
 from src.skill_factory.miner import mine
 
 from . import engine as core
@@ -116,3 +117,8 @@ def factory() -> dict:
 @app.get("/state")
 def state() -> dict:
     return call(core.get, "state", "demo")
+
+
+@app.get("/intelligence")
+def intelligence() -> dict:
+    return {"outcomes": live(call(core.get, "executions")), "registry": core.registry()}

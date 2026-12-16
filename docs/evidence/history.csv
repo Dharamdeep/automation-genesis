@@ -1,0 +1,31 @@
+id,closed,service,summary,resolution,minutes,mode,reopened,failed,version
+T1,2026-04-02,Reporting,Duplicate report rows,deduplicate_by_id,35,manual,no,no,manual
+T2,2026-04-03,Reporting,Duplicate report rows,deduplicate_by_id,35,manual,no,no,manual
+T3,2026-04-04,Reporting,Duplicate report rows,deduplicate_by_id,35,manual,no,no,manual
+T4,2026-04-05,Reporting,Duplicate report rows,deduplicate_by_id,35,manual,no,no,manual
+T5,2026-04-06,Reporting,Duplicate report rows,deduplicate_by_id,35,manual,no,no,manual
+T6,2026-05-02,Reporting,Duplicate report rows,deduplicate_by_id,35,manual,no,no,manual
+T7,2026-05-03,Reporting,Duplicate report rows,deduplicate_by_id,35,manual,no,no,manual
+T8,2026-05-04,Reporting,Duplicate report rows,deduplicate_by_id,35,manual,no,no,manual
+T9,2026-05-05,Reporting,Duplicate report rows,deduplicate_by_id,35,manual,no,no,manual
+T10,2026-04-02,CRM,CRM locked,unlock,8,manual,no,no,manual
+T11,2026-04-03,CRM,CRM locked,unlock,8,manual,no,no,manual
+T12,2026-04-04,CRM,CRM locked,unlock,8,manual,no,no,manual
+T13,2026-04-05,CRM,CRM locked,unlock,8,manual,no,no,manual
+T14,2026-05-02,CRM,CRM locked,unlock,0,automatic,no,no,2.0.0
+T15,2026-05-03,CRM,CRM locked,unlock,0,automatic,no,no,2.0.0
+T16,2026-05-04,CRM,CRM locked,unlock,0,automatic,no,no,2.0.0
+T17,2026-05-05,CRM,CRM locked,unlock,0,automatic,no,no,2.0.0
+T18,2026-05-06,CRM,CRM locked,unlock,0,automatic,no,no,2.0.0
+T19,2026-05-07,CRM,CRM locked,unlock,0,automatic,no,no,2.0.0
+T20,2026-05-30,CRM,CRM locked,unlock,0,automatic,no,no,2.0.0
+T21,2026-04-02,Cache,Recover cache,restart,18,manual,no,no,manual
+T22,2026-04-03,Cache,Recover cache,restart,18,manual,no,no,manual
+T23,2026-05-02,Cache,Recover cache,restart,18,assisted,yes,no,2.0.0
+T24,2026-05-03,Cache,Recover cache,restart,18,assisted,no,yes,2.0.0
+T25,2026-05-04,Cache,Recover cache,restart,18,assisted,no,no,2.0.0
+T26,2026-04-02,Finance,Finance dashboard access,grant_reports,12,manual,no,no,manual
+T27,2026-04-03,Finance,Finance dashboard access,grant_reports,12,manual,no,no,manual
+T28,2026-05-02,Finance,Finance dashboard access,grant_reports,12,manual,no,no,manual
+T29,2026-05-03,Finance,Finance dashboard access,grant_reports,12,manual,no,no,manual
+T30,2026-05-04,Finance,Finance dashboard access,grant_reports,12,manual,no,no,manual

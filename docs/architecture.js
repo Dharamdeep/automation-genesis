@@ -1,6 +1,11 @@
 (()=>{
  const get=id=>document.getElementById(id)
  const info={
+ 'Observe':'Group verification, escalation and restoration counts by workflow version.',
+ 'Compare':'Compare equal windows of closed incidents using recorded effort, reopens and failures.',
+ 'Find gaps':'Check service, issue and resolution against approved capabilities. Unknown combinations require review.',
+ 'Prevent repeats':'Rising demand can justify fixing a recurring cause even when the automation succeeds.',
+ 'Recommend':'A human decides whether to investigate, improve adoption or propose offline development. No workflow changes automatically.',
  'Ticket intake':'Capture the request and check its owner. Policy, freezes and major incidents can stop automation.',
  'Registry':'Look up an approved, versioned workflow. Unreleased drafts never appear here.',
  'Reuse':'Run a certified CRM unlock. The execution path cannot add a new tool.',
@@ -27,6 +32,7 @@
   }
  }
  const routes={known:['CRM account locked','Reuse'],combine:['Finance access','Compose'],novel:['Unfamiliar report defect','Read-only triage'],denied:['Destructive request','Block']}
+ lane('outcomes',['Observe','Compare','Find gaps','Prevent repeats','Recommend'])
  lane('offline',['Mine patterns','Draft','Shadow replay','Dual review','Release'])
  for(const [id,[title,route]] of Object.entries(routes)){
   get(id).onclick=()=>{

@@ -33,6 +33,7 @@ function scene(status,title,text,steps=[],extra=''){
  $('process').disabled=status.startsWith('Factory')||status.includes('approval')
 }
 function registry(){
+ document.dispatchEvent(new Event("library-change"))
  $('registry').replaceChildren()
  const entries=[['CRM unlock','Check owner → Unlock → Probe account'],['Cache recovery','Request approval → Recover → Check health']]
  if(released)entries.push(['Report repair v1.0.0','Ticket approval → Group by transaction ID → Compare ledger'])

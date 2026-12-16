@@ -1,0 +1,178 @@
+{
+  "start": "2026-05-01",
+  "end": "2026-05-30",
+  "previous_start": "2026-04-01",
+  "days": 30,
+  "excluded": 0,
+  "groups": [
+    {
+      "service": "reporting",
+      "intent": "report",
+      "resolution": "deduplicate_by_id",
+      "coverage": "Gap",
+      "action": "Propose offline review",
+      "current": {
+        "tickets": 4,
+        "minutes": 140,
+        "reopened": 0,
+        "failed": 0,
+        "clean_auto": 0
+      },
+      "previous": {
+        "tickets": 5,
+        "minutes": 175,
+        "reopened": 0,
+        "failed": 0,
+        "clean_auto": 0
+      },
+      "versions": {
+        "manual": {
+          "tickets": 4,
+          "minutes": 140,
+          "reopened": 0,
+          "failed": 0,
+          "clean_auto": 0
+        }
+      }
+    },
+    {
+      "service": "cache",
+      "intent": "recover",
+      "resolution": "restart",
+      "coverage": "Certified",
+      "action": "Investigate outcomes",
+      "current": {
+        "tickets": 3,
+        "minutes": 54,
+        "reopened": 1,
+        "failed": 1,
+        "clean_auto": 0
+      },
+      "previous": {
+        "tickets": 2,
+        "minutes": 36,
+        "reopened": 0,
+        "failed": 0,
+        "clean_auto": 0
+      },
+      "versions": {
+        "2.0.0": {
+          "tickets": 3,
+          "minutes": 54,
+          "reopened": 1,
+          "failed": 1,
+          "clean_auto": 0
+        }
+      }
+    },
+    {
+      "service": "finance",
+      "intent": "access",
+      "resolution": "grant_reports",
+      "coverage": "Approved steps",
+      "action": "Investigate recurring cause",
+      "current": {
+        "tickets": 3,
+        "minutes": 36,
+        "reopened": 0,
+        "failed": 0,
+        "clean_auto": 0
+      },
+      "previous": {
+        "tickets": 2,
+        "minutes": 24,
+        "reopened": 0,
+        "failed": 0,
+        "clean_auto": 0
+      },
+      "versions": {
+        "manual": {
+          "tickets": 3,
+          "minutes": 36,
+          "reopened": 0,
+          "failed": 0,
+          "clean_auto": 0
+        }
+      }
+    },
+    {
+      "service": "crm",
+      "intent": "unlock",
+      "resolution": "unlock",
+      "coverage": "Certified",
+      "action": "Investigate recurring cause",
+      "current": {
+        "tickets": 7,
+        "minutes": 0,
+        "reopened": 0,
+        "failed": 0,
+        "clean_auto": 7
+      },
+      "previous": {
+        "tickets": 4,
+        "minutes": 32,
+        "reopened": 0,
+        "failed": 0,
+        "clean_auto": 0
+      },
+      "versions": {
+        "2.0.0": {
+          "tickets": 7,
+          "minutes": 0,
+          "reopened": 0,
+          "failed": 0,
+          "clean_auto": 7
+        }
+      }
+    }
+  ],
+  "totals": {
+    "tickets": 17,
+    "minutes": 230,
+    "reopened": 1,
+    "failed": 1,
+    "clean_auto": 7
+  },
+  "queue": [
+    {
+      "owner": "Offline factory",
+      "service": "reporting",
+      "intent": "report",
+      "resolution": "deduplicate_by_id",
+      "action": "Propose offline review",
+      "minutes": 140,
+      "tickets": 4,
+      "end": "2026-05-30"
+    },
+    {
+      "owner": "Service owner",
+      "service": "cache",
+      "intent": "recover",
+      "resolution": "restart",
+      "action": "Investigate outcomes",
+      "minutes": 54,
+      "tickets": 3,
+      "end": "2026-05-30"
+    },
+    {
+      "owner": "Service owner",
+      "service": "finance",
+      "intent": "access",
+      "resolution": "grant_reports",
+      "action": "Investigate recurring cause",
+      "minutes": 36,
+      "tickets": 3,
+      "end": "2026-05-30"
+    },
+    {
+      "owner": "Service owner",
+      "service": "crm",
+      "intent": "unlock",
+      "resolution": "unlock",
+      "action": "Investigate recurring cause",
+      "minutes": 0,
+      "tickets": 7,
+      "end": "2026-05-30"
+    }
+  ]
+}

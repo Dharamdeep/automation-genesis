@@ -15,3 +15,6 @@ releases/
 labels.json
 *.sig
 .streamlit/secrets.toml
+
+opportunities.json
+review-queue.json

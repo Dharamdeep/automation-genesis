@@ -2,15 +2,18 @@
 
 import json
 import os
+from datetime import date
+from pathlib import Path
 
 import httpx
 import streamlit as st
 
 from app.runtime import SCENARIOS
+from src.intelligence import analyze, read_csv, review_queue
 
 st.set_page_config(page_title="Genesis • Governed operations", layout="wide")
 st.title("Automation Genesis")
-st.caption("Two-loop operations  /  Synthetic records only")
+st.caption("Three-loop operations  /  Synthetic records only")
 base = os.getenv("GENESIS_API", "http://127.0.0.1:8000")
 
 
@@ -42,8 +45,16 @@ for col, label, v in zip(
     strict=True,
 ):
     col.metric(label, v)
-ops, review, factory, registry, audit, analytics = st.tabs(
-    ["Operations", "Approvals", "Offline factory", "Registry", "Evidence", "Outcomes"]
+ops, review, factory, registry, audit, analytics, intelligence = st.tabs(
+    [
+        "Operations",
+        "Approvals",
+        "Offline factory",
+        "Registry",
+        "Evidence",
+        "Outcomes",
+        "Loop 3 · Intelligence",
+    ]
 )
 with ops:
     scenario = st.selectbox("Incident", SCENARIOS)
@@ -90,6 +101,7 @@ with review:
     if not m["pending"]:
         st.info("No pending decisions")
 with factory:
+    advisory = st.container()
     st.subheader("Read-only handoffs")
     f = request("/factory")
     if f["queue"]:
@@ -149,3 +161,80 @@ with analytics:
         "Gross capacity value",
         round(hours * rate, 2),
     )
+with intelligence:
+    st.subheader("Outcomes by workflow version")
+    source = request("/intelligence")
+    if source["outcomes"]:
+        st.dataframe(source["outcomes"])
+    else:
+        st.caption(
+            "Process a ticket to see local verification, handoff and restore counts."
+        )
+    st.subheader("Historical intelligence")
+    st.caption(
+        "Use minimized, de-identified CSV only. Reopens and handling minutes come from this export. Suggestions require human review."
+    )
+    sample = (Path(__file__).parent / "docs/evidence/history.csv").read_bytes()
+    st.download_button("Download CSV template", sample, "history.csv")
+    upload = st.file_uploader(
+        "Use your own history or explore the synthetic sample", type="csv"
+    )
+    try:
+        rows = read_csv(upload.getvalue() if upload else sample)
+        end = st.date_input(
+            "Last complete day",
+            value=max(r.closed for r in rows) if upload else date(2026, 5, 30),
+            key="end" + (upload.file_id if upload else "sample"),
+        )
+        days = st.number_input("Days per comparison window", 1, 365, 30)
+        report = analyze(rows, source["registry"], end, days)
+        queue = review_queue(report)
+        with advisory:
+            st.subheader("Loop 3 · Advisory queue")
+            st.caption(
+                ("Imported history" if upload else "Synthetic sample")
+                + " · Proposals only. Confirm the evidence before routing."
+            )
+            if queue:
+                st.dataframe(queue)
+                st.download_button(
+                    "Export review queue",
+                    json.dumps(queue, indent=2),
+                    "review-queue.json",
+                )
+            else:
+                st.caption("No review signals in this window.")
+        st.write(
+            "Current period",
+            report["start"],
+            "to",
+            report["end"],
+            "· Excluded outside both periods",
+            report["excluded"],
+        )
+        st.dataframe(
+            [
+                dict(
+                    service=g["service"],
+                    issue=g["intent"],
+                    resolution=g["resolution"],
+                    coverage=g["coverage"],
+                    previous=g["previous"]["tickets"],
+                    **g["current"],
+                    recommendation=g["action"],
+                )
+                for g in report["groups"]
+            ]
+        )
+        st.caption(
+            "Ranked by total recorded human minutes. Confirm export completeness and review each signal before acting."
+        )
+        st.download_button(
+            "Download aggregate review",
+            json.dumps(report, indent=2),
+            "opportunities.json",
+        )
+        with st.expander("Compare windows and versions"):
+            st.json(report)
+    except ValueError as error:
+        st.error(str(error))

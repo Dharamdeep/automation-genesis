@@ -1,4 +1,4 @@
-# Two independent loops
+# Three connected loops
 
 ```mermaid
 flowchart TD
@@ -20,6 +20,11 @@ flowchart TD
   N -->|Pass| P[Engineering and security sign]
   P --> Q[Operator pins release]
   Q -->|Future tickets| C
+  J --> R[Observe outcomes by version]
+  I --> R
+  R --> S[Compare with historical outcomes]
+  S --> T[Service owner prevention review]
+  S -->|Capability gap for review| K
 ```
 
 ## Online service
@@ -49,3 +54,13 @@ python -m scripts.review security /secure/security.key --bundle reviews/report-v
 6. To withdraw the release, stop the API, remove ACTIVE_RELEASE and RELEASE_PIN or restore the previous trusted pair, then restart. Verify the registry and process a fresh synthetic test. Separately investigate any earlier writes.
 
 For the console, set FACTORY_SCORE to the score.json path. The default template works offline. FACTORY_PROVIDER=ollama uses localhost. The openai-compatible option requires an approved HTTPS FACTORY_ENDPOINT, FACTORY_MODEL and FACTORY_TOKEN. Only a fixed synthetic prompt goes to the model.
+
+## Loop 3 — Outcomes and prevention
+
+GET /intelligence returns execution counts by intent and workflow version along with the current catalog. The dashboard separately accepts a minimized UTF-8 CSV in the format of [the sample](evidence/history.csv). Each row represents a distinct closed ticket with an opaque unique ID, ISO closing date, normalized service, sanitized summary, resolution code, actual human minutes including rework, mode (manual, assisted or automatic), reopened and failed flags (yes or no), and version (manual or a three-part numeric version). Use a consistent follow-up period for reopens.
+
+The offline engine compares adjacent equal windows ending on the selected day. Confirm both periods have complete records. A deterministic classifier groups summaries with matching service, intent and resolution. The built-in mapping covers CRM unlocks, cache recovery, Finance grants and duplicate reports. Unmapped combinations require scope review. Catalog coverage reflects the current registry. It does not establish past eligibility.
+
+Rank groups by human minutes. Failures or reopens take priority within a group. Rising volume with at least three current tickets prompts a cause review. A remaining known gap with at least three tickets goes to offline review. Manual handling of covered cases prompts an adoption check. All thresholds are illustrative. Higher counts can reflect changes in demand or missing observations. No causal diagnosis, automatic policy change or deployment occurs.
+
+The dashboard shares a session-local advisory queue with the Offline factory tab. Export it for human routing. Changing the file replaces this analysis. The aggregate export excludes raw summaries and ticket IDs. Protect service and resolution names as potentially sensitive. The browser site only reads the precomputed synthetic report.

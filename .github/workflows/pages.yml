@@ -22,7 +22,7 @@ jobs:
         with:
           name: coverage
           path: coverage.xml
-      - run: node --check docs/architecture.js && node --check docs/demo.js && test -s docs/index.html && test -s docs/style.css
+      - run: node --check docs/intelligence.js && node --check docs/architecture.js && node --check docs/demo.js && test -s docs/index.html && test -s docs/style.css
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: python scripts/site_test.py
       - uses: actions/upload-pages-artifact@v3
