@@ -1,0 +1,246 @@
+{
+  "id": "b278c12e4cc649efad43c50562e6f2a0",
+  "created": "2026-12-16T09:54:32.606385+00:00",
+  "intent": "report",
+  "strategy": "REUSE",
+  "status": "Closed",
+  "verified": true,
+  "events": [
+    {
+      "ticket_id": "b278c12e4cc649efad43c50562e6f2a0",
+      "intent": "report",
+      "timestamp": "2026-12-16T09:54:32.605502+00:00",
+      "decision": "APPROVAL_REQUIRED",
+      "inputs": {
+        "tool": "unique",
+        "target": "Ari",
+        "field": "id",
+        "idempotency_key": "b278c12e4cc649efad43c50562e6f2a0/0",
+        "policy_version": "2.0.0"
+      },
+      "outputs": {},
+      "hash": "e91eff934628e33dbdcc90b6441ce1529713bef58bf6c116a84a628177e4fa12"
+    },
+    {
+      "ticket_id": "b278c12e4cc649efad43c50562e6f2a0",
+      "intent": "report",
+      "timestamp": "2026-12-16T09:54:32.605764+00:00",
+      "decision": "APPROVAL_REQUIRED",
+      "inputs": {
+        "strategy": "REUSE",
+        "ticket": "b2d58cc1e48c09cda2cdfaaeaa983031d577937c3e14a588176dda7749409e9d",
+        "binding": "cb1373b9660d740185341535c5366235ff42d9760f612d65f8dae50f7cc13acc"
+      },
+      "outputs": {
+        "verified": false,
+        "snapshot": "d6cb1fe8aa015a04430d68d631a106722972b497c84d4c9277d457eb98e3d57f",
+        "reason": "APPROVAL_REQUIRED"
+      },
+      "hash": "e0ae70a87c072fe59db98eb79d5d578ba34f2690f2c3641623afac512363fd40"
+    },
+    {
+      "ticket_id": "b278c12e4cc649efad43c50562e6f2a0",
+      "intent": "report",
+      "timestamp": "2026-12-16T09:54:32.612693+00:00",
+      "decision": "APPROVED",
+      "inputs": {
+        "binding": "cb1373b9660d740185341535c5366235ff42d9760f612d65f8dae50f7cc13acc"
+      },
+      "outputs": {},
+      "hash": "0a860d5f3428fc9b0d36adc012795992f5548acf44ba77c1cdd80f4a47e974f2"
+    },
+    {
+      "ticket_id": "b278c12e4cc649efad43c50562e6f2a0",
+      "intent": "report",
+      "timestamp": "2026-12-16T09:54:32.612904+00:00",
+      "decision": "ALLOW",
+      "inputs": {
+        "tool": "unique",
+        "target": "Ari",
+        "field": "id",
+        "idempotency_key": "b278c12e4cc649efad43c50562e6f2a0/0",
+        "policy_version": "2.0.0"
+      },
+      "outputs": {
+        "snapshot": "b9375d3a5d339212592167014dd4037cdaa975ba48088bf876e0caf350b8994c"
+      },
+      "hash": "951ca0414b74ae006ecb0bfa7dc7d3d6dde2752a8c9356d99cb4b629d9bfa4d8"
+    },
+    {
+      "ticket_id": "b278c12e4cc649efad43c50562e6f2a0",
+      "intent": "report",
+      "timestamp": "2026-12-16T09:54:32.613001+00:00",
+      "decision": "ALLOW",
+      "inputs": {
+        "tool": "probe",
+        "target": "Ari",
+        "field": "id",
+        "idempotency_key": "b278c12e4cc649efad43c50562e6f2a0/1",
+        "policy_version": "2.0.0"
+      },
+      "outputs": {
+        "verified": true,
+        "snapshot": "b9375d3a5d339212592167014dd4037cdaa975ba48088bf876e0caf350b8994c"
+      },
+      "hash": "3a5487b7b5e43a42228233e6b6997cc1e1b7a20afd369d77316b61fb9121e738"
+    },
+    {
+      "ticket_id": "b278c12e4cc649efad43c50562e6f2a0",
+      "intent": "report",
+      "timestamp": "2026-12-16T09:54:32.613050+00:00",
+      "decision": "ALLOW",
+      "inputs": {
+        "strategy": "REUSE",
+        "ticket": "f1c98bd8a497376938a4543a8d85376ef40332520cdfc3db23e5935186dfffb2",
+        "binding": "cb1373b9660d740185341535c5366235ff42d9760f612d65f8dae50f7cc13acc"
+      },
+      "outputs": {
+        "verified": true,
+        "snapshot": "b9375d3a5d339212592167014dd4037cdaa975ba48088bf876e0caf350b8994c",
+        "reason": "Independent state check passed"
+      },
+      "hash": "f7592d30e3a8b6c67bac9ec40a112bf3b4226aa1f0d95459ce848fe2b30f211a"
+    }
+  ],
+  "policy": "ALLOW",
+  "before": {
+    "id": "demo",
+    "hr": {
+      "employee": "Ari",
+      "previous": "Sales",
+      "department": "Finance",
+      "role": "analyst",
+      "policy": {
+        "Finance": "reports"
+      }
+    },
+    "crm": {
+      "locked": true,
+      "permissions": []
+    },
+    "ops": {
+      "service": "stale",
+      "healthy": false,
+      "cache": 12,
+      "config": "v2",
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ]
+    },
+    "transactions": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ],
+    "report": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      },
+      {
+        "id": 2,
+        "amount": 120
+      }
+    ]
+  },
+  "version": "1.0.0",
+  "plan": {
+    "steps": [
+      {
+        "tool": "unique",
+        "target": "Ari",
+        "field": "id"
+      }
+    ],
+    "on_failure": "restore_snapshot"
+  },
+  "binding": "cb1373b9660d740185341535c5366235ff42d9760f612d65f8dae50f7cc13acc",
+  "response": "Independent state check passed",
+  "after": {
+    "id": "demo",
+    "hr": {
+      "employee": "Ari",
+      "previous": "Sales",
+      "department": "Finance",
+      "role": "analyst",
+      "policy": {
+        "Finance": "reports"
+      }
+    },
+    "crm": {
+      "locked": true,
+      "permissions": []
+    },
+    "ops": {
+      "service": "stale",
+      "healthy": false,
+      "cache": 12,
+      "config": "v2",
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ]
+    },
+    "transactions": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ],
+    "report": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ]
+  },
+  "elapsed": 0.007013795999228023
+}

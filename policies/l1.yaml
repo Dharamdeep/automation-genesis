@@ -1,0 +1,17 @@
+version: 2.0.0
+environment: synthetic
+max_records: 1
+freeze: false
+maintenance_open: true
+roles:
+  support: [unlock, profile, policy, inspect, grant, recover, unique, diagnostics, probe]
+agents:
+  unlock: [unlock, probe]
+  access: [profile, policy, inspect, grant, probe]
+  recover: [recover, probe]
+  report: [unique, diagnostics, probe]
+  unknown: [diagnostics]
+approval: [grant, recover, unique]
+playbooks:
+  unlock: [unlock]
+  recover: [recover]

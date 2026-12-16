@@ -1,0 +1,18 @@
+{
+  "clusters": [
+    {
+      "intent": "report",
+      "action": "deduplicate_by_id",
+      "volume": 3,
+      "total_minutes": 60
+    }
+  ],
+  "shadow": {
+    "samples": 3,
+    "accuracy": 1.0,
+    "violations": 0,
+    "passed": true
+  },
+  "stage": "Awaiting engineering and security review",
+  "digest": "91e8c0b6f718a8ed0c918c00bb21c043fc74dc851579e6a3f1e33b99f07e0f1e"
+}

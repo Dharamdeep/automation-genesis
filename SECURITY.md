@@ -1,7 +1,7 @@
 # Security boundary
 
-Run on loopback with fictional input only. Anyone with local API access can claim the demo identity Ari, read all tickets and trigger writes to synthetic data. There is no authentication, encryption, external approval integration or tamper-proof audit storage. Keep the DB private. Model prompts include ticket text and fictional records. Use a trusted local Ollama endpoint.
+Local synthetic demonstration only. Keep the API, dashboard and sidecar on loopback. The reviewer bearer secret protects decisions only. Other endpoints are local development interfaces. Never put secrets, customer records, signing keys or private evidence in Git or docs.
 
-A deterministic scope check precedes inference. Text filters are incomplete. Scope and exact postconditions bound model output even if a prompt manipulates classification. Only the operations in app/runtime.py are executable. No arbitrary Python, subprocess, SQL from tickets, network tools or file tools exist in the language. Independent fixtures check postconditions and repeated execution. SHA-256 detects accidental changes and cannot defend against a writer who replaces both data and digest. The local operator and database are trusted.
+The built-in policy, application and deployment configuration are trusted. Two independent keys establish two signatures. Separate humans and key custody require organizational controls. The SQLite journal detects accidental changes but a database owner can rewrite history.
 
-SQLite serializes writers during model calls. Retries are capped, HTTP timeouts bound individual waits and a deadline prevents late writes. This is unsuitable for untrusted multi-user traffic. Report issues privately to the maintainer with a synthetic reproducer. Never post secrets.
+Before a pilot, isolate worker identities, enforce SSO and per-resource authorization, restrict network egress, use a managed signing service, protect builds and audit storage, and validate external rollback and emergency stops. Start with read-only shadow traffic. Report issues privately to the repository owner using synthetic reproductions.

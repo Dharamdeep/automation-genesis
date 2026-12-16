@@ -7,3 +7,5 @@ pytest
 pytest-cov
 ruff
 bandit
+PyYAML>=6
+cryptography>=44

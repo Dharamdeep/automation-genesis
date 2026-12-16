@@ -1,33 +1,51 @@
-# Execution boundaries
+# Two independent loops
 
 ```mermaid
-flowchart LR
-  A[API or Streamlit] --> B[Ticket and snapshot]
-  B --> C{Scope and discovery}
-  C -->|Known| D[Registry]
-  C -->|Primitives| E[Composer]
-  C -->|Missing repair| F[Genesis]
-  E --> G[Validate plan]
-  F --> G
+flowchart TD
+  A[Ticket] --> B{Deterministic routing}
+  B -->|Known| C[Reuse approved workflow]
+  B -->|Known combination| D[Compose approved Finance steps]
+  B -->|Prohibited| E[Block and record]
+  B -->|Missing| F[Read-only diagnosis and human handoff]
+  C --> G[Check each tool and request approvals]
   D --> G
-  G --> H[Policy and isolated fixtures]
-  H --> I[SQLite savepoint]
-  I --> J[Read and verify]
-  J -->|Pass| K[Close and register]
-  K --> D
-  C -->|Deny or approval| L[Exception queue]
-  J -->|Fail| M[Rollback]
-  M --> L
+  G -->|Allowed| H[Execute and verify]
+  H -->|Failure| I[Restore local snapshot]
+  H -->|Pass| J[Close with evidence]
+  F --> K[Read-only history plus human resolutions]
+  K --> L[Rank groups by total handling minutes]
+  L --> M[Propose restricted report template]
+  M --> N{Sandbox and historical replay}
+  N -->|Fail| O[Reject]
+  N -->|Pass| P[Engineering and security sign]
+  P --> Q[Operator pins release]
+  Q -->|Future tickets| C
 ```
 
-The API and dashboard share app.engine and a SQLite file. A ticket ID is the idempotency key. Processing locks writers, checks for an existing result and reads a snapshot. Discovery matches a structured intent to a unique registry key. Report repair and access composition compile model-generated operation lists into typed steps. The report language supports distinct rows by field, ordering and rebuilding from immutable source. The access language maps profile department to entitlement, and current permissions plus entitlement to an idempotent grant. A missing input aborts execution. A retry can correct an invalid candidate using validation feedback.
+## Online service
 
-Each proposed program supplies a test fixture index. The certifier also exercises all four indices and repeats execution. Independent verification compares every record, including unchanged source and unrelated systems, after writing but before commit. A mismatch rolls back the operation while retaining attempted state for diagnosis. Registry updates, final ticket status and evidence commit together. An exception is terminal for that ticket ID. Submit a new ticket to retry after remediation. Approval requests stay in the exception queue.
+Built-in playbooks come from reviewed policy in policies/l1.yaml. A local AgentTrust-derived gate checks each call. One mutation means one synthetic resource operation, not a bound on individual rows of a report. The optional second check runs with `uvicorn app.sidecar:app --host 127.0.0.1 --port 8011` and GATE_MODE=sidecar on the ticket service. Unavailable or conflicting decisions deny execution.
 
-The website runs its own JavaScript state machine. Its correction lab is isolated from the simulated registry. The local dashboard uses actual stored capabilities across modes. Reset learning before demonstrating fresh AI synthesis.
+Approval applies to the pending ticket, plan, policy, registry and initial state for 15 minutes. Changes require a new decision. A separate verifier compares expected and actual records. SQLite rollback and snapshot restoration cover local state only. Ticket text routing and identity are simulated.
 
-## Model output and scheduling
+## Offline runbook
 
-The access composer uses the model's ordered list as preferences. It selects the first ready operation at each step, preserving model order among independent reads. The policy read requires a profile. A grant requires both the policy and current permissions. The scheduler cannot add missing operations. A scope check rejects duplicates and incomplete sets. See the rejected pre-scheduling example for the failure this addresses.
+1. Use three distinct synthetic duplicate-report tickets before enabling a release. Record their IDs from GET /executions. Have an analyst review each resolution. Provide a JSON array in labels.json with one object per ticket like the following.
 
-Report programs retain model order exactly. Their transformations run on a private copy, and only the final result can be persisted. Redundant operations are possible. For instance the captured Qwen report program groups by amount, sorts and then regenerates from the trusted source. The first operation alone would lose legitimate transactions. Regeneration restores every source row. The independent check compares IDs, totals, all row data and the entire source before allowing closure.
+```json
+[{"ticket_id":"replace-with-execution-id","minutes":20,"action":"deduplicate_by_id","outcome":"resolved"}]
+```
+
+2. Run `python -m src.skill_factory labels.json reviews/report-v1 --version 1.0.0` with DB pointing to a read-only copy of the history. Use a fresh output directory. The CLI checks the journal chain, groups escalations and scores report examples on copies. The demo requires three samples, 95% agreement with resolved deduplication labels, zero policy violations and passing fixture checks. A rejected score produces no bundle. These thresholds demonstrate mechanics only.
+3. Inspect score.json, the input evidence, tests, policy and bundle.json. Independently reproduce the digest and run the regression suite. Each reviewer provisions an Ed25519 key outside the checkout using `python -m scripts.review keygen /secure/engineering.key` or the corresponding security key. Send the public hex string to the deployment operator through a trusted channel.
+4. Each reviewer signs only the reviewed digest on their own machine. Replace DIGEST with the reviewed value. Collect the two signature files beside the unchanged bundle.
+
+```sh
+python -m scripts.review engineering /secure/engineering.key --bundle reviews/report-v1 --digest DIGEST
+python -m scripts.review security /secure/security.key --bundle reviews/report-v1 --digest DIGEST
+```
+
+5. The operator mounts the release read-only and sets ACTIVE_RELEASE to its directory, RELEASE_PIN to the reviewed digest, and ENGINEERING_PUBLIC and SECURITY_PUBLIC to distinct trusted public keys. Restart the API. A new matching ticket still requires a ticket approval. Earlier escalations stay with their owners.
+6. To withdraw the release, stop the API, remove ACTIVE_RELEASE and RELEASE_PIN or restore the previous trusted pair, then restart. Verify the registry and process a fresh synthetic test. Separately investigate any earlier writes.
+
+For the console, set FACTORY_SCORE to the score.json path. The default template works offline. FACTORY_PROVIDER=ollama uses localhost. The openai-compatible option requires an approved HTTPS FACTORY_ENDPOINT, FACTORY_MODEL and FACTORY_TOKEN. Only a fixed synthetic prompt goes to the model.

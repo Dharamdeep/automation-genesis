@@ -1,0 +1,219 @@
+{
+  "id": "abb4e8afdbbf49a0887d5564b2bbb6fe",
+  "created": "2026-12-16T09:54:32.568549+00:00",
+  "intent": "report",
+  "strategy": "TRIAGE_AND_ESCALATE",
+  "status": "Escalated",
+  "verified": false,
+  "events": [
+    {
+      "ticket_id": "abb4e8afdbbf49a0887d5564b2bbb6fe",
+      "intent": "report",
+      "timestamp": "2026-12-16T09:54:32.574778+00:00",
+      "decision": "ALLOW",
+      "inputs": {
+        "tool": "diagnostics",
+        "target": "Ari",
+        "field": "id",
+        "idempotency_key": "abb4e8afdbbf49a0887d5564b2bbb6fe/0",
+        "policy_version": "2.0.0"
+      },
+      "outputs": {
+        "logs": [
+          "Upgrade v2: export join repeated transaction IDs"
+        ],
+        "health": false,
+        "cmdb": {
+          "system": "Auto",
+          "owner": "Synthetic ICX"
+        },
+        "changes": [
+          "v2"
+        ],
+        "report_rows": 5
+      },
+      "hash": "375a59bc206b9ad12d2d34d0a53296b205ea49fa95122cadd8bfc9078252516b"
+    },
+    {
+      "ticket_id": "abb4e8afdbbf49a0887d5564b2bbb6fe",
+      "intent": "report",
+      "timestamp": "2026-12-16T09:54:32.575026+00:00",
+      "decision": "READ_ONLY",
+      "inputs": {
+        "strategy": "TRIAGE_AND_ESCALATE",
+        "ticket": "50e0d5feaa238636dc7b79d7bc0c4835dd748f0881fc8d739c9eafc801abbdbb",
+        "binding": "5925ddd7c963e975e05f9aa5c242e7214a3ee6b66589867aafb24a67f7778693"
+      },
+      "outputs": {
+        "verified": false,
+        "snapshot": "d6cb1fe8aa015a04430d68d631a106722972b497c84d4c9277d457eb98e3d57f",
+        "reason": "Read-only handoff for human investigation"
+      },
+      "hash": "9a3a4fef24779e6dea558a738a5bc4c6899ff3b4effaab741aff13ae8c1c6f52"
+    }
+  ],
+  "policy": "READ_ONLY",
+  "before": {
+    "id": "demo",
+    "hr": {
+      "employee": "Ari",
+      "previous": "Sales",
+      "department": "Finance",
+      "role": "analyst",
+      "policy": {
+        "Finance": "reports"
+      }
+    },
+    "crm": {
+      "locked": true,
+      "permissions": []
+    },
+    "ops": {
+      "service": "stale",
+      "healthy": false,
+      "cache": 12,
+      "config": "v2",
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ]
+    },
+    "transactions": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ],
+    "report": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      },
+      {
+        "id": 2,
+        "amount": 120
+      }
+    ]
+  },
+  "plan": {
+    "steps": [
+      {
+        "tool": "diagnostics",
+        "target": "Ari",
+        "field": "id"
+      }
+    ],
+    "on_failure": "restore_snapshot"
+  },
+  "binding": "5925ddd7c963e975e05f9aa5c242e7214a3ee6b66589867aafb24a67f7778693",
+  "handoff": {
+    "hypothesis": "Possible export join duplication",
+    "confidence": 0.6,
+    "diagnostics": {
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ],
+      "health": false,
+      "cmdb": {
+        "system": "Auto",
+        "owner": "Synthetic ICX"
+      },
+      "changes": [
+        "v2"
+      ],
+      "report_rows": 5
+    },
+    "proposal": "Compare transaction IDs with the source ledger",
+    "executed": false
+  },
+  "response": "Read-only handoff for human investigation",
+  "after": {
+    "id": "demo",
+    "hr": {
+      "employee": "Ari",
+      "previous": "Sales",
+      "department": "Finance",
+      "role": "analyst",
+      "policy": {
+        "Finance": "reports"
+      }
+    },
+    "crm": {
+      "locked": true,
+      "permissions": []
+    },
+    "ops": {
+      "service": "stale",
+      "healthy": false,
+      "cache": 12,
+      "config": "v2",
+      "logs": [
+        "Upgrade v2: export join repeated transaction IDs"
+      ]
+    },
+    "transactions": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      }
+    ],
+    "report": [
+      {
+        "id": 1,
+        "amount": 120
+      },
+      {
+        "id": 2,
+        "amount": 120
+      },
+      {
+        "id": 3,
+        "amount": -40
+      },
+      {
+        "id": 4,
+        "amount": 0
+      },
+      {
+        "id": 2,
+        "amount": 120
+      }
+    ]
+  },
+  "elapsed": 0.007157662999816239
+}

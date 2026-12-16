@@ -15,14 +15,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - run: ruff check app dashboard.py tests
-      - run: bandit -r app dashboard.py
+      - run: ruff check app dashboard.py tests src scripts
+      - run: bandit -r app dashboard.py src
       - run: python -m pytest --cov=app --cov-report=xml --cov-report=term --cov-fail-under=90
       - uses: actions/upload-artifact@v4
         with:
           name: coverage
           path: coverage.xml
-      - run: node --check docs/demo.js && test -s docs/index.html && test -s docs/style.css
+      - run: node --check docs/architecture.js && node --check docs/demo.js && test -s docs/index.html && test -s docs/style.css
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: python scripts/site_test.py
       - uses: actions/upload-pages-artifact@v3

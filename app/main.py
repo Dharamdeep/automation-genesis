@@ -1,10 +1,17 @@
+import json
+import os
+import secrets
 from contextlib import closing
+from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse
 
+from src.skill_factory.miner import mine
+
 from . import engine as core
+from .runtime import Strict
 
 app = FastAPI(title="Automation Genesis")
 app.add_middleware(
@@ -16,6 +23,8 @@ def call(fn, *args):
     with closing(core.connect()) as db:
         try:
             return fn(db, *args)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
         except KeyError as exc:
             raise HTTPException(404, "Unknown ID") from exc
 
@@ -76,3 +85,34 @@ def evidence(execution_id: str):
         execution(execution_id),
         headers={"Content-Disposition": "attachment; filename=evidence.json"},
     )
+
+
+class Review(Strict):
+    binding: str
+    allow: bool
+
+
+@app.post("/tickets/{ticket_id}/decision")
+def decide(
+    ticket_id: str, decision: Review, authorization: str = Header(default="")
+) -> dict:
+    token = os.getenv("REVIEWER_TOKEN", "")
+    if len(token) < 32 or not secrets.compare_digest(
+        authorization.encode(), ("Bearer " + token).encode()
+    ):
+        raise HTTPException(403, "Independent reviewer token required")
+    return call(core.review, ticket_id, decision.binding, decision.allow)
+
+
+@app.get("/factory")
+def factory() -> dict:
+    score = os.getenv("FACTORY_SCORE")
+    return {
+        "queue": call(mine, []),
+        "latest": json.loads(Path(score).read_text()) if score else None,
+    }
+
+
+@app.get("/state")
+def state() -> dict:
+    return call(core.get, "state", "demo")
