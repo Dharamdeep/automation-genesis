@@ -127,11 +127,17 @@ with sync_playwright() as p:
         page.set_viewport_size({"width": width, "height": 900})
         for id in ["known", "novel", "combine", "repeatFix"]:
             page.click("#" + id)
-            assert page.evaluate("document.documentElement.scrollWidth") <= width
+            actual = page.evaluate("document.documentElement.scrollWidth")
+            assert actual <= width, f"{id} at {width}px rendered {actual}px wide"
             assert (
                 page.input_value("#scenario")
                 == {"known": "0", "novel": "2", "combine": "1", "repeatFix": "3"}[id]
             )
+    page.add_style_tag(content="#tour button {font-family: 'DejaVu Sans', sans-serif}")
+    assert page.evaluate("document.documentElement.scrollWidth") <= 320
+    assert page.locator("#tour button").evaluate_all(
+        "(buttons) => buttons.every(b => b.scrollWidth <= b.clientWidth)"
+    )
     assert not errors, errors
     browser.close()
 server.shutdown()

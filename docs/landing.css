@@ -36,3 +36,7 @@ main .primary{background:#0067b8;border-radius:6px}
 main .primary:hover{background:#00477e}
 @media(max-width:1000px){header nav{gap:12px;padding:10px 3%}.features{gap:12px}.features a{min-height:330px}.features img{height:60%}}
 @media(max-width:760px){header nav strong{width:100%}nav .outline{order:0}header nav{justify-content:center}section.welcome{padding:32px 5%}#intro{font-size:15px}.features{grid-template-columns:1fr;max-width:450px;margin-top:32px}.features a:nth-child(2){transform:none}.features a{aspect-ratio:1.1}.features img{height:72%}#views button{padding:10px 17px}}
+
+/* Let scenario labels wrap on narrow displays with wider system fonts. */
+#tour button{min-width:0;overflow-wrap:anywhere}
+@media(max-width:480px){#tour{grid-template-columns:repeat(2,minmax(0,1fr))}}
