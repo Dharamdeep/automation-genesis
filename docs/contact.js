@@ -5,7 +5,7 @@
  const samples=['My CRM account is locked','My report has duplicate rows','I need Finance dashboard access','I want a human','My CRM account is locked','Delete all financial transactions']
  const greeting='Hi, I’m the Genesis virtual assistant. What can I help you with? Say “human” at any time. Please don’t share passwords or codes.'
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
- let channel,stage,match,confidence,listener,spoken=false
+ let channel,stage,match,confidence,listener,clip
  for(let j=0;j<44;j++){
   const bar=document.createElement('i')
   bar.style.height=12+Math.abs(Math.sin(j*.45)*Math.cos(j*.17))*86+'%'
@@ -14,17 +14,17 @@
  }
  function stop(){
   if(listener){const old=listener;listener=null;old.abort()}
-  if(spoken)window.speechSynthesis.cancel()
-  spoken=false;wave.classList.remove('listening');get('Mic').textContent='Allow mic & speak'
+  if(clip){clip.pause();clip=null}
+  wave.classList.remove('listening');get('Mic').textContent='Allow mic & speak'
  }
  function say(){
   stop()
-  if(!window.speechSynthesis){note.textContent='Audio unavailable. Follow the text above.';return}
-  const u=new SpeechSynthesisUtterance(get('Prompt').textContent)
-  u.lang='en-US';spoken=true
-  u.onerror=()=>{if(spoken)note.textContent='Voice playback unavailable. Read the prompt above.'}
-  u.onend=()=>{spoken=false}
-  window.speechSynthesis.speak(u)
+  const track=['welcome','confirm','secure','secure','handoff'][stage]
+  const voice=clip=new Audio('voice/'+track+'.mp3')
+  voice.onended=()=>{if(clip===voice)clip=null}
+  voice.play().catch(()=>{
+   if(clip===voice){clip=null;note.textContent='Voice playback unavailable. Read the prompt above.'}
+  })
  }
  function reset(c,fill=true){
   stop();channel=c;stage=0;match=null;note.textContent=''
@@ -82,7 +82,7 @@
  next.onclick=()=>{
   if(stage===0)return review()
   if(stage===1){
-   stage=2;get('Prompt').textContent='Please verify in the secure portal. Never read a verification code aloud.'
+   stop();stage=2;get('Prompt').textContent='Please verify in the secure portal. Never read a verification code aloud.'
    get('Outcome').textContent='Identity pending. A caller ID, email address or spoken name cannot prove ownership.'
    next.textContent='Simulate verified identity →';return
   }
