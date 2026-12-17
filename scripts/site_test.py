@@ -31,14 +31,18 @@ with sync_playwright() as p:
             assert "without another approval" in page.inner_text("#walkLabel")
         page.click("#walkNext")
     assert page.inner_text("#walkCount").startswith("2")
-    page.click("#views button:last-child")
+    for button in page.locator("#views button").all():
+        button.click()
+        links = page.locator("#suggestions a")
+        assert links.count() == 5
+        for link in links.all():
+            assert page.locator(link.get_attribute("href")).count() == 1
     assert "First build" in page.inner_text("#suggestions")
     assert not page.locator('#value, a[href="#value"]').count()
     page.click("#views button:first-child")
-    page.fill("#finder input", "duplicate report")
-    page.press("#finder input", "Enter")
+    assert page.locator("#explore input").count() == 0
+    page.locator("#suggestions a", has_text="Repair a duplicate report").click()
     assert page.input_value("#cxExample") == "build"
-    page.fill("#finder input", "")
     page.wait_for_selector("#seedNext:enabled")
     assert "0 workflows" in page.inner_text("#seedCount").lower()
     page.click("#seedNext")

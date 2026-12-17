@@ -5,9 +5,6 @@ nav a[href="#walkthrough"]{color:#5723bc}
 #views button{color:#123962;background:white;font-size:14px;margin:0;padding:11px 26px}
 #views button[aria-pressed=true]{background:#4821ab;color:white}
 #intro{font-size:16px;color:#182539;max-width:770px;margin:23px auto;line-height:1.55}
-#finder{max-width:950px;margin:auto;display:flex;align-items:center;border-radius:7px;background:linear-gradient(95deg,#0687ed,#7744e9,#15b9af);box-shadow:0 4px 12px #23437520;position:relative;padding-bottom:3px}
-#finder input{margin:0;width:100%;font-size:16px;border:0;border-radius:6px;background:white;color:#202f45;padding:16px 58px 16px 19px}
-#finder button{position:absolute;right:4px;padding:8px;color:#34506e;background:white;display:flex}
 #suggestions{display:flex;justify-content:center;gap:9px;margin:21px auto 0;flex-wrap:wrap}
 #suggestions a{color:#143d67;border:1px solid #366c9e;border-radius:25px;font-size:14px;background:#edf5ff;padding:5px 13px;font-weight:500}
 /* Let scenario labels wrap on narrow displays with wider system fonts. */
