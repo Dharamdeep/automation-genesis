@@ -1,5 +1,12 @@
 # Automation Genesis
 
+## Try Layer 3
+
+[Start the support desk](SHOWCASE.md), then open http://127.0.0.1:8090/#agent and select Web. Submit the sample report, confirm it, simulate identity verification and run Genesis. The original case stays with support while the agent tests a reusable repair. Review the failed drafts, simulate both signatures and send the repeat case. Confirm the new request and verify identity again. Check that Genesis closes the new ticket automatically. Reset to try rejecting the repair.
+
+![Engineer guidance alongside the agent’s test results](docs/agent.png)
+
+
 **Start the account-free support desk** with Python 3.12 and `bash Start-Genesis.command` on macOS. Open [localhost](http://127.0.0.1:8090/#contact) and choose Play sample call. See [setup, scenarios and data boundaries](SHOWCASE.md).
 
 [Interactive site](https://dharamdeep.github.io/automation-genesis/) · [Architecture](docs/architecture.md) · [Security boundaries](SECURITY.md) · [Publishing](PUBLISH.md)
@@ -36,7 +43,7 @@ Run `python -m scripts.capture` in a clean development environment to regenerate
 
 ## Scope
 
-This is a reference implementation with a single simulated principal, SQLite and a fixed catalog. The factory currently supports one new report workflow. Model proposals are optional and restricted to a predefined action or deferral. The historical miner uses recorded escalations and supplied outcome labels. It does not ingest an enterprise ticket archive directly.
+This is a reference implementation with a single simulated principal, SQLite and a fixed catalog. The factory currently supports one new report workflow. The offline agent searches a bounded set of export transformations. Optional Ollama can rank the choices. The historical miner uses recorded escalations and supplied outcome labels. It does not ingest an enterprise ticket archive directly.
 
 Before making a staffing projection, measure verified resolutions without intervention, reopen rates, handling time saved after review, adverse changes and escalation quality against a representative baseline. Site estimates and fixture scores are illustrative.
 

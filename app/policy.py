@@ -20,10 +20,11 @@ Tool = Literal[
     "grant",
     "recover",
     "unique",
+    "refresh_export",
     "diagnostics",
     "probe",
 ]
-WRITES = {"unlock", "grant", "recover", "unique"}
+WRITES = {"unlock", "grant", "recover", "unique", "refresh_export"}
 
 
 class Policy(Strict):

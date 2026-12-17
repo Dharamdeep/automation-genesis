@@ -41,7 +41,7 @@
         "options": [
           "process"
         ],
-        "ticket": "cb730e777eee446f8eb025d9aff67fb2",
+        "ticket": "36a1d5236e674dd8b83bb34ac34f8dc4",
         "channel": "call"
       },
       {
@@ -50,9 +50,10 @@
         "clip": "unlocked",
         "reply": "Your CRM account is unlocked. Please try signing in again.",
         "options": [],
-        "ticket": "cb730e777eee446f8eb025d9aff67fb2",
+        "ticket": "36a1d5236e674dd8b83bb34ac34f8dc4",
         "channel": "call",
         "strategy": "REUSE",
+        "release_digest": null,
         "verified": true,
         "tools": [
           "unlock",
@@ -94,7 +95,7 @@
         "options": [
           "process"
         ],
-        "ticket": "bb385a5596ef44baa8ebbe82b52140f4",
+        "ticket": "0e4156a6c4e0453a95d75e9f17be3cfe",
         "channel": "call"
       },
       {
@@ -106,9 +107,10 @@
           "approve",
           "decline"
         ],
-        "ticket": "bb385a5596ef44baa8ebbe82b52140f4",
+        "ticket": "0e4156a6c4e0453a95d75e9f17be3cfe",
         "channel": "call",
         "strategy": "COMPOSE",
+        "release_digest": null,
         "verified": false,
         "tools": [
           "profile",
@@ -124,9 +126,10 @@
         "clip": "granted",
         "reply": "Your access to Finance reports is ready. Please try opening the dashboard.",
         "options": [],
-        "ticket": "bb385a5596ef44baa8ebbe82b52140f4",
+        "ticket": "0e4156a6c4e0453a95d75e9f17be3cfe",
         "channel": "call",
         "strategy": "COMPOSE",
+        "release_digest": null,
         "verified": true,
         "tools": [
           "profile",
@@ -175,78 +178,173 @@
         "options": [
           "process"
         ],
-        "ticket": "15519d354ffb43f39f297ac923366624",
+        "ticket": "1ddbb1d686714475ac4ef49b14f63ea8",
         "channel": "call"
       },
       {
         "state": "Escalated",
-        "detail": "A specialist receives the diagnostic notes. No report data changed.",
+        "detail": "The engineer has the repair guide. The agent is testing copies offline.",
         "clip": "referred",
         "reply": "I\u2019ve sent the report details to a specialist. Your case is still open.",
         "options": [
-          "build"
+          "agent_result"
         ],
-        "ticket": "15519d354ffb43f39f297ac923366624",
+        "ticket": "1ddbb1d686714475ac4ef49b14f63ea8",
         "channel": "call",
-        "strategy": "TRIAGE_AND_ESCALATE",
-        "verified": false,
-        "tools": [
-          "diagnostics"
-        ],
-        "chain": true
+        "guide": {
+          "observations": "5 report rows for 4 ledger entries. Repeated IDs: [2].",
+          "cause": "Check whether the latest export join repeats rows. Confirm against the ledger before making a change.",
+          "fix": "Save the current export. In a copy, keep one row per transaction ID only when copies agree. Stop on conflicting records. Never edit the ledger.",
+          "verify": "Compare all IDs and amounts to the ledger. Expect 4 entries and a total of 200.",
+          "rollback": "Discard a failed copy. If already published, restore the saved export and notify the reporting owner."
+        },
+        "strategy": "TRIAGE_AND_ESCALATE"
       },
       {
         "state": "Offline tests passed",
-        "detail": "Three synthetic cases replayed. Totals and unique IDs match. The first ticket stays with support.",
+        "detail": "The agent submitted the tested version for review. The original ticket stays open.",
         "clip": "",
         "reply": "",
         "options": [
           "engineering",
           "reject"
         ],
-        "ticket": "15519d354ffb43f39f297ac923366624",
+        "ticket": "1ddbb1d686714475ac4ef49b14f63ea8",
         "channel": "call",
-        "score": {
-          "samples": 3,
-          "accuracy": 1.0,
-          "violations": 0,
-          "passed": true
+        "guide": {
+          "observations": "5 report rows for 4 ledger entries. Repeated IDs: [2].",
+          "cause": "Check whether the latest export join repeats rows. Confirm against the ledger before making a change.",
+          "fix": "Save the current export. In a copy, keep one row per transaction ID only when copies agree. Stop on conflicting records. Never edit the ledger.",
+          "verify": "Compare all IDs and amounts to the ledger. Expect 4 entries and a total of 200.",
+          "rollback": "Discard a failed copy. If already published, restore the saved export and notify the reporting owner."
+        },
+        "review": {
+          "clusters": [
+            {
+              "intent": "report",
+              "action": "deduplicate_by_id",
+              "volume": 3,
+              "total_minutes": 60
+            }
+          ],
+          "agent": {
+            "planner": "Local program search",
+            "tests": 21,
+            "attempts": [
+              {
+                "program": {
+                  "key": "amount",
+                  "collision": "keep_last",
+                  "source": "transactions",
+                  "target": "report"
+                },
+                "failure": "Equal amounts retain both IDs"
+              },
+              {
+                "program": {
+                  "key": "id",
+                  "collision": "keep_last",
+                  "source": "transactions",
+                  "target": "report"
+                },
+                "failure": "Conflicting copies stop"
+              },
+              {
+                "program": {
+                  "key": "id",
+                  "collision": "require_equal",
+                  "source": "transactions",
+                  "target": "report"
+                },
+                "failure": ""
+              }
+            ],
+            "checks": [
+              "Clean input stays unchanged",
+              "Conflicting copies stop",
+              "Equal amounts retain both IDs",
+              "Exact duplicate"
+            ],
+            "incident_digest": "d6cb1fe8aa015a04430d68d631a106722972b497c84d4c9277d457eb98e3d57f"
+          },
+          "shadow": {
+            "samples": 3,
+            "accuracy": 1.0,
+            "violations": 0,
+            "passed": true
+          },
+          "stage": "Awaiting engineering and security review",
+          "digest": "d1b77744cdc4d5f33710cdf80a579f53bb485c6df5a6f723e75ec29166d5fe04",
+          "workflow": {
+            "id": "report",
+            "version": "1.0.0",
+            "owner": "reporting",
+            "program": {
+              "key": "id",
+              "collision": "require_equal",
+              "source": "transactions",
+              "target": "report"
+            },
+            "steps": [
+              "refresh_export"
+            ],
+            "blast_radius": 1,
+            "on_failure": "restore_snapshot",
+            "tests": [
+              "equal_amounts",
+              "idempotence",
+              "rollback"
+            ],
+            "policy_hash": "afc9d2c03e102400f4c874029820e7907c758ee57f03eb5f18f7ea07bd23f681"
+          }
         }
       },
       {
         "state": "Engineering signed",
-        "detail": "Demo signature recorded for b8c61eeed2. No live change.",
+        "detail": "Engineering approved the tested workflow. Security must independently approve the same version.",
         "clip": "",
         "reply": "",
         "options": [
           "security",
           "reject"
         ],
-        "ticket": "15519d354ffb43f39f297ac923366624",
-        "channel": "call"
-      },
-      {
-        "state": "Security signed",
-        "detail": "Demo signature recorded for b8c61eeed2. No live change.",
-        "clip": "",
-        "reply": "",
-        "options": [
-          "release",
-          "reject"
-        ],
-        "ticket": "15519d354ffb43f39f297ac923366624",
+        "ticket": "1ddbb1d686714475ac4ef49b14f63ea8",
         "channel": "call"
       },
       {
         "state": "Released",
-        "detail": "Both signatures verified. The next matching case can use version 1.0.0.",
+        "detail": "Security approved. The pipeline verified both signatures and added the exact tested version to the library.",
         "clip": "",
         "reply": "",
         "options": [
           "repeat"
         ],
-        "ticket": "15519d354ffb43f39f297ac923366624",
-        "channel": "call"
+        "ticket": "1ddbb1d686714475ac4ef49b14f63ea8",
+        "channel": "call",
+        "release": {
+          "id": "report",
+          "version": "1.0.0",
+          "owner": "reporting",
+          "program": {
+            "key": "id",
+            "collision": "require_equal",
+            "source": "transactions",
+            "target": "report"
+          },
+          "steps": [
+            "refresh_export"
+          ],
+          "blast_radius": 1,
+          "on_failure": "restore_snapshot",
+          "tests": [
+            "equal_amounts",
+            "idempotence",
+            "rollback"
+          ],
+          "policy_hash": "afc9d2c03e102400f4c874029820e7907c758ee57f03eb5f18f7ea07bd23f681",
+          "origin": "signed release",
+          "digest": "d1b77744cdc4d5f33710cdf80a579f53bb485c6df5a6f723e75ec29166d5fe04"
+        }
       },
       {
         "state": "Confirm issue",
@@ -280,26 +378,8 @@
         "options": [
           "process"
         ],
-        "ticket": "67e76afa2d534a138dac3a2bb12a89f5",
+        "ticket": "b4197c531ed447f39f33dd36561ba314",
         "channel": "call"
-      },
-      {
-        "state": "Pending approval",
-        "detail": "A reviewer must approve this specific change.",
-        "clip": "waiting",
-        "reply": "I\u2019ve sent your request for approval. You can end the call. Your case will stay open.",
-        "options": [
-          "approve",
-          "decline"
-        ],
-        "ticket": "67e76afa2d534a138dac3a2bb12a89f5",
-        "channel": "call",
-        "strategy": "REUSE",
-        "verified": false,
-        "tools": [
-          "unique"
-        ],
-        "chain": true
       },
       {
         "state": "Closed",
@@ -307,13 +387,13 @@
         "clip": "fixed",
         "reply": "The duplicate rows are gone. I checked the result against the original transactions.",
         "options": [],
-        "ticket": "67e76afa2d534a138dac3a2bb12a89f5",
+        "ticket": "b4197c531ed447f39f33dd36561ba314",
         "channel": "call",
         "strategy": "REUSE",
+        "release_digest": "d1b77744cdc4d5f33710cdf80a579f53bb485c6df5a6f723e75ec29166d5fe04",
         "verified": true,
         "tools": [
-          "unique",
-          "unique",
+          "refresh_export",
           "probe"
         ],
         "chain": true
@@ -352,7 +432,7 @@
         "options": [
           "process"
         ],
-        "ticket": "431e772105dd428f914fc48787d53534",
+        "ticket": "854d31fe1fd44c709d9ce4c6c5e0a3c7",
         "channel": "call"
       },
       {
@@ -361,9 +441,10 @@
         "clip": "prevent",
         "reply": "Your account is unlocked. Repeated lockouts have been flagged for investigation.",
         "options": [],
-        "ticket": "431e772105dd428f914fc48787d53534",
+        "ticket": "854d31fe1fd44c709d9ce4c6c5e0a3c7",
         "channel": "call",
         "strategy": "REUSE",
+        "release_digest": null,
         "verified": true,
         "tools": [
           "unlock",
@@ -379,7 +460,7 @@
         "clip": "handoff",
         "reply": "I\u2019ll ask a support specialist to take over.",
         "options": [],
-        "ticket": "207f321960654ad59546c04131b508be",
+        "ticket": "fed028ba051f45b4aaea9995119b2584",
         "channel": "call"
       }
     ],

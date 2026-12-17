@@ -6,6 +6,7 @@ import os
 import secrets
 import time
 from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
@@ -45,6 +46,7 @@ async def lifespan(app):
 
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
+worker = ThreadPoolExecutor(max_workers=2, thread_name_prefix="offline-agent")
 sessions: OrderedDict[str, tuple[float, Session]] = OrderedDict()
 MODEL = Path(os.getenv("VOSK_MODEL", ROOT / ".models/vosk-model-small-en-us-0.15"))
 
@@ -88,6 +90,15 @@ async def step(s: Step):
         token = secrets.token_urlsafe(32)
         sessions[token] = (time.monotonic(), Session(s.channel, s.scenario))
     session = lookup(token)
+    session.worker = worker
+    if s.action == "agent_result" and session.job and s.action in session.options:
+        try:
+            await asyncio.shield(session.job)
+        except Exception:
+            session.options = []
+            raise HTTPException(
+                409, "Offline tests stopped. No release created."
+            ) from None
     if s.revision != len(session.turns):
         raise HTTPException(409, "Stale turn. Reload this case.")
     try:

@@ -57,3 +57,16 @@
 #cxReceipt:not(:empty){border-left:3px solid var(--ink);background:#f3f6fb;padding:11px;margin:10px 0;color:var(--ink)}
 #cxReceipt b{display:block;margin-bottom:5px}
 @media(max-width:850px){#cxForm{grid-column:1/-1}}
+#cxWorkshop{margin:18px 0;border-radius:20px;background:#171332;color:#fff;padding:clamp(16px,2vw,28px)}
+.agentHead,.agentFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.agentHead{font-size:20px}
+#cxGate{border:1px solid #63d9ce;border-radius:22px;color:#94f7dd;padding:6px 14px;font-size:14px}
+.agentWork{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:15px 0}
+.agentWork>div{background:#ffffff0c;border:1px solid #ffffff26;border-radius:15px;padding:17px}
+.agentWork h4{font-size:18px;color:#bfadff;margin:0 0 12px}
+#cxWorkshop p,#cxProof,.agentFoot{font-size:14px;color:#e5e1f9;line-height:1.55;margin:9px 0}
+#cxGuide b{color:#fff}
+#cxAttempts>div{font-size:14px;border-left:3px solid #ffa481;padding:9px 12px;margin:9px 0;background:#322748}
+#cxAttempts .accepted{border-color:#8af8d3;background:#183746}
+#cxLibrary{color:#abf3e8}
+@media(max-width:800px){.agentWork{grid-template-columns:1fr;gap:12px}}

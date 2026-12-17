@@ -1,15 +1,16 @@
 """One short-lived synthetic support conversation with its own database and trust roots."""
 
-import os
+import asyncio
 import tempfile
 import uuid
+from contextlib import closing
+from copy import deepcopy
 from datetime import date
 from pathlib import Path
 
 from app import engine
 from app.intake import Contact, Decision, decide_contact, receive
 from app.release import active, demo_config
-from app.runtime import SCENARIOS
 from scripts.review import keygen, sign
 from src.intelligence import analyze, read_csv
 from src.skill_factory.miner import Resolution
@@ -55,10 +56,15 @@ class Session:
         self.ticket = ""
         self.options = ["send"]
         self.retries = 0
+        self.worker = None
+        self.job = None
 
     def close(self):
         self.db.close()
-        self.tmp.cleanup()
+        if self.job and not self.job.done():
+            self.job.add_done_callback(lambda _: self.tmp.cleanup())
+        else:
+            self.tmp.cleanup()
 
     def emit(self, state, detail, clip="", options=(), **extra):
         self.options = list(options)
@@ -135,33 +141,10 @@ class Session:
             return self.result(
                 engine.review(db, self.ticket, self.binding, action == "approve")
             )
-        if action == "build":
-            if os.getenv("FACTORY_PROVIDER", "template") != "template":
-                raise ValueError("Use the offline template in this demonstration")
-            labels = []
-            for i in (2, 3, 5):
-                tid = engine.create(db, engine.Ticket(description=SCENARIOS[i]))["id"]
-                engine.process(db, tid)
-                labels.append(
-                    Resolution(
-                        ticket_id=tid,
-                        minutes=20,
-                        action="deduplicate_by_id",
-                        outcome="resolved",
-                    )
-                )
-            self.bundle = self.path / "candidate"
-            score = package(db, labels, self.bundle, "1.0.0")
-            if not score["shadow"]["passed"]:
-                return self.emit("Rejected", "Replay failed. The library is unchanged.")
-            self.pin = score["digest"]
-            self.keys = {}
-            return self.emit(
-                "Offline tests passed",
-                "Three synthetic cases replayed. Totals and unique IDs match. The first ticket stays with support.",
-                options=["engineering", "reject"],
-                score=score["shadow"],
-            )
+        if action == "agent_result":
+            if not self.job or not self.job.done():
+                raise ValueError("Waiting for the agent")
+            return self.proposal(self.job.result(), self.turns[-1]["guide"])
         if action == "reject":
             return self.emit(
                 "Release rejected",
@@ -171,23 +154,28 @@ class Session:
             key = self.path / (action + ".key")
             self.keys[action.upper() + "_PUBLIC"] = keygen(key)
             sign(self.bundle, action, key, self.pin)
-            return self.emit(
-                action.title() + " signed",
-                "Demo signature recorded for " + self.pin[:10] + ". No live change.",
-                options=[
-                    "security" if action == "engineering" else "release",
-                    "reject",
-                ],
-            )
-        if action == "release":
+            if action == "engineering":
+                return self.emit(
+                    "Engineering signed",
+                    "Engineering approved the tested workflow. Security must independently approve the same version.",
+                    options=["security", "reject"],
+                )
             self.config.update(
                 self.keys, RELEASE_PIN=self.pin, ACTIVE_RELEASE=str(self.bundle)
             )
-            active()
+            try:
+                release = active()
+            except ValueError:
+                self.config.clear()
+                return self.emit(
+                    "Release rejected",
+                    "Signature, version or policy check failed. No workflow installed.",
+                )
             return self.emit(
                 "Released",
-                "Both signatures verified. The next matching case can use version 1.0.0.",
+                "Security approved. The pipeline verified both signatures and added the exact tested version to the library.",
                 options=["repeat"],
+                release=release,
             )
         if action == "repeat":
             self.item = receive(
@@ -236,9 +224,62 @@ class Session:
             "handoff",
         )
 
+    @staticmethod
+    def offline(snapshot_in, bundle):
+        # The agent receives a copy, never a handle to the ticket store.
+        with closing(engine.connect(isolated=True)) as history:
+            labels = []
+            for offset in range(3):
+                snapshot = deepcopy(snapshot_in)
+                snapshot["report"] = deepcopy(snapshot["transactions"])
+                snapshot["report"].append(deepcopy(snapshot["transactions"][offset]))
+                tid = uuid.uuid4().hex
+                history.put(
+                    "executions",
+                    dict(id=tid, before=snapshot, status="Escalated", intent="report"),
+                )
+                labels.append(
+                    Resolution(
+                        ticket_id=tid,
+                        minutes=20,
+                        action="deduplicate_by_id",
+                        outcome="resolved",
+                    )
+                )
+            history.commit()
+            history.execute("PRAGMA query_only=ON")
+
+            return package(
+                history,
+                labels,
+                bundle,
+                "1.0.0",
+                auto_export=True,
+                incident=snapshot_in,
+            )
+
+    def proposal(self, score, guide):
+        if not score["shadow"]["passed"]:
+            return self.emit(
+                "Agent stopped",
+                "No safe workflow passed. The original case remains with the engineer.",
+                guide=guide,
+                review=score,
+            )
+        self.pin = score["digest"]
+        self.keys = {}
+        return self.emit(
+            "Offline tests passed",
+            "The agent submitted the tested version for review. The original ticket stays open.",
+            options=["engineering", "reject"],
+            guide=guide,
+            review=score,
+        )
+
     def result(self, e):
         extra = dict(
             strategy=e["strategy"],
+            release_digest=e.get("release_digest"),
             verified=e["verified"],
             tools=[x["inputs"]["tool"] for x in e["events"] if "tool" in x["inputs"]],
             chain=self.db.intact(),
@@ -253,13 +294,25 @@ class Session:
                 **extra,
             )
         if e["status"] == "Escalated":
-            return self.emit(
-                "Escalated",
-                "A specialist receives the diagnostic notes. No report data changed.",
-                "referred",
-                ["build"] if e["intent"] == "report" else [],
-                **extra,
-            )
+            if e["intent"] != "report":
+                return self.emit(
+                    "Escalated", "A specialist received the notes.", "handoff", **extra
+                )
+            guide = e["handoff"]["diagnostics"]["engineer_guide"]
+            self.bundle = self.path / "candidate"
+            if self.worker:
+                self.job = asyncio.get_running_loop().run_in_executor(
+                    self.worker, Session.offline, deepcopy(e["before"]), self.bundle
+                )
+                return self.emit(
+                    "Escalated",
+                    "The engineer has the repair guide. The agent is testing copies offline.",
+                    "referred",
+                    ["agent_result"],
+                    guide=guide,
+                    **extra,
+                )
+            return self.proposal(self.offline(e["before"], self.bundle), guide)
         if not e["verified"]:
             return self.emit(
                 e["status"],

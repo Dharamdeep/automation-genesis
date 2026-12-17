@@ -7,6 +7,45 @@
       "total_minutes": 60
     }
   ],
+  "agent": {
+    "planner": "Local program search",
+    "tests": 21,
+    "attempts": [
+      {
+        "program": {
+          "key": "amount",
+          "collision": "keep_last",
+          "source": "transactions",
+          "target": "report"
+        },
+        "failure": "Equal amounts retain both IDs"
+      },
+      {
+        "program": {
+          "key": "id",
+          "collision": "keep_last",
+          "source": "transactions",
+          "target": "report"
+        },
+        "failure": "Conflicting copies stop"
+      },
+      {
+        "program": {
+          "key": "id",
+          "collision": "require_equal",
+          "source": "transactions",
+          "target": "report"
+        },
+        "failure": ""
+      }
+    ],
+    "checks": [
+      "Clean input stays unchanged",
+      "Conflicting copies stop",
+      "Equal amounts retain both IDs",
+      "Exact duplicate"
+    ]
+  },
   "shadow": {
     "samples": 3,
     "accuracy": 1.0,
@@ -14,5 +53,27 @@
     "passed": true
   },
   "stage": "Awaiting engineering and security review",
-  "digest": "91e8c0b6f718a8ed0c918c00bb21c043fc74dc851579e6a3f1e33b99f07e0f1e"
+  "digest": "791b6a34cebccc3f54630b1114a6f4300fd87df1d2689e4b1898a21339b3eeb4",
+  "workflow": {
+    "id": "report",
+    "version": "1.0.0",
+    "owner": "reporting",
+    "program": {
+      "key": "id",
+      "collision": "require_equal",
+      "source": "transactions",
+      "target": "report"
+    },
+    "steps": [
+      "refresh_export"
+    ],
+    "blast_radius": 1,
+    "on_failure": "restore_snapshot",
+    "tests": [
+      "equal_amounts",
+      "idempotence",
+      "rollback"
+    ],
+    "policy_hash": "afc9d2c03e102400f4c874029820e7907c758ee57f03eb5f18f7ea07bd23f681"
+  }
 }

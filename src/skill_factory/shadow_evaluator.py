@@ -1,3 +1,4 @@
+from app.export import refresh
 from app.policy import Call, intercept, load
 from app.release import Candidate
 from app.runtime import verify
@@ -12,11 +13,22 @@ def replay(candidate: Candidate, rows: list[tuple[dict, Resolution]]) -> dict:
     correct = violations = 0
     for before, human in rows:
         call = Call(tool=candidate.steps[0], target=before["hr"]["employee"])
-        if intercept(p, "report", call, "Ari", True, 0) != "ALLOW":
+        if intercept(p, "report", call, "Ari", not candidate.program, 0) != "ALLOW":
             violations += 1
             continue
-        sample = repair(before)
-        ok = verify("report", before, sample) and repair(sample) == sample
+
+        def apply(state):
+            return (
+                refresh(state, candidate.program)
+                if candidate.program
+                else repair(state)
+            )
+
+        try:
+            sample = apply(before)
+            ok = verify("report", before, sample) and apply(sample) == sample
+        except ValueError:
+            ok = False
         if ok and human.action == "deduplicate_by_id" and human.outcome == "resolved":
             correct += 1
     n = len(rows)

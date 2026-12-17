@@ -80,7 +80,7 @@
   el('Speak').hidden=channel!=='call'||!clip||auto
   el('Speak').textContent=turns.length?'Replay reply':'Play greeting'
   el('Download').hidden=!turns.length||busy
-  if(auto)return
+  if(auto||options()[0]==='agent_result')return
   for(const [idx,key] of options().entries()){
    if(!live&&idx>0)continue
    const label=key==='send'&&structured()?(channel==='email'?'Send email →':'Submit request →'):names[key]
@@ -89,7 +89,46 @@
    button.onclick=()=>advance(key)
   }
  }
+ function workshop(row){
+  if(row.guide&&!row.review){
+   el('Workshop').hidden=false;el('Guide').replaceChildren()
+   for(const text of Object.values(row.guide))add(el('Guide'),'p',text)
+   el('Attempts').textContent='Examining past cases, generating tests and evaluating drafts…'
+   el('Gate').textContent='Running offline';el('Library').textContent='No live changes'
+   el('Proof').textContent='';el('Package').hidden=true
+  }
+  const initial=turns.find(t=>t.review)
+  if(!initial)return
+  const {guide,review}=initial
+  const panel=el('Workshop'),log=el('Attempts'),hand=el('Guide')
+  panel.hidden=false
+  if(row===initial){
+   el('Package').hidden=false
+   log.replaceChildren();hand.replaceChildren()
+   for(const [key,title] of Object.entries({observations:'Evidence',cause:'Likely cause',fix:'Suggested repair',verify:'Verification',rollback:'Recovery'})){
+    const line=add(hand,'p','');add(line,'b',title+' · ');line.append(guide[key])
+   }
+   add(log,'p',review.agent.planner+' · '+review.agent.tests+' generated checks across three synthetic cases')
+   review.agent.attempts.forEach(({program,failure},n)=>{
+    const card=add(log,'div','',failure?'retry':'accepted')
+    add(card,'b','Draft '+(n+1)+' · '+(program.key==='amount'?'Group by amount':program.collision==='keep_last'?'Keep last row per ID':'Keep one identical copy per ID'))
+    add(card,'div',failure?('Failed check · '+failure):'Passed · Stop on conflicts and reconcile every row against the ledger.')
+   })
+   el('Proof').textContent=review.shadow.passed?'Replay passed · '+review.shadow.samples+' cases · '+review.shadow.violations+' policy violations · Review '+review.digest.slice(0,12):review.agent.reason||'Replay failed. Nothing released.'
+   el('Package').onclick=()=>{
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([JSON.stringify({guide,review},null,2)],{type:'application/json'}))
+    a.download='engineering-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+   }
+  }
+  const installed=turns.some(t=>t.state==='Released')
+  const rejected=row.state==='Release rejected'||!review.shadow.passed
+  const reused=row.verified&&row.release_digest===review.digest
+  el('Gate').textContent=rejected?'Stopped · no release':reused?'Reused automatically':installed?'Approved and released':row.state==='Engineering signed'?'Awaiting Security':'Awaiting Engineering'
+  el('Library').textContent=installed?'✓ Library · Report repair v1.0.0 · '+(reused?'Verified on a new ticket':'Ready for the next matching ticket'):'Library unchanged · Original case assigned to support'
+ }
  function reset(){
+  el('Workshop').hidden=true
   generation++;stop();recording?.(false);auto=busy=false;confidence=1;turns=[];token=''
   input.value=cfg.samples[select.value];setupDraft()
   for(const [i,b] of [...el('Channels').children].entries())b.setAttribute('aria-pressed',channel===channels[i])
@@ -107,6 +146,7 @@
   controls()
  }
  function render(row){
+  workshop(row)
   const id=row.ticket
   el('ID').textContent=id?'INC–'+id.slice(0,8).toUpperCase():'Intake · '+channel
   el('State').textContent=row.state;el('State').className=row.verified?'done':''
@@ -115,7 +155,7 @@
   const log=el('Events')
   if(row.state==='Confirm issue'&&turns.length>1)log.replaceChildren()
   add(log,'div',row.state);log.scrollTop=log.scrollHeight
-  const offline=['Offline tests passed','Engineering signed','Security signed','Released','Release rejected'].includes(row.state)
+  const offline=['Agent stopped','Offline tests passed','Engineering signed','Security signed','Released','Release rejected'].includes(row.state)
   if(offline)el('State').textContent='Escalated · original case'
   el('Route').textContent=offline?'Build offline':row.clip==='prevent'?'Reuse + prevent':({REUSE:'Reuse',COMPOSE:'Compose',TRIAGE_AND_ESCALATE:'Investigate',BLOCK:'Block'})[row.strategy]||row.state
   el('Detail').textContent=row.detail
@@ -174,10 +214,13 @@
    turns.push(row);render(row)
    if(row.state==='Clarify'){auto=false;input.value='';confidence=1;if(structured()){body.value='';body.placeholder='Describe one issue, for example, My CRM account is locked.'}}
    if(auto&&row.state==='Pending approval')note('Walkthrough · The next step plays the reviewer role.')
-   if(auto&&row.state==='Escalated')note('Walkthrough · The call is over. The original ticket stays open.')
+   if(auto&&row.review)note('Walkthrough · Reviewer actions are simulated. The agent cannot sign its own work.')
    if(!options().length)note(row.verified?'Verified by Genesis · Download the case evidence below.':'Case retained for review. No further automated action.')
    if(channel==='call'&&clip)await play(clip)
-   else if(auto)await wait(1550)
+   else if(auto)await wait(row.review?3800:1550)
+   if(seq===generation&&row.options[0]==='agent_result'){
+    busy=false;await advance('agent_result')
+   }
   }catch(err){if(seq===generation){note(err.message);auto=false}}
   finally{if(seq===generation){busy=false;controls()}}
  }
@@ -234,7 +277,10 @@
  }
  channels.forEach(c=>{add(el('Channels'),'button',c[0].toUpperCase()+c.slice(1)).onclick=()=>{channel=c;reset()}})
  el('Again').onclick=reset;el('Speak').onclick=()=>play(clip);select.onchange=reset
+ el('Example').value=location.hash==='#agent'?'build':'reuse'
+ document.getElementById('novel').addEventListener('click',()=>{select.value='build';reset()})
  input.oninput=()=>{confidence=1;controls();note('Typed example · Confirm the issue before proceeding.')}
  window.addEventListener('pagehide',()=>{generation++;stop();recording?.(false)})
  reset()
+ if(location.hash==='#agent')document.getElementById('contact').scrollIntoView()
 })().catch(()=>{document.getElementById('cxNote').textContent='Could not load the desk. Refresh or start the local server.'})

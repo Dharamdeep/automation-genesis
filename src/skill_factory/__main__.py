@@ -14,6 +14,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("resolutions", type=Path)
 parser.add_argument("output", type=Path)
 parser.add_argument("--version", default="1.0.0")
+parser.add_argument("--auto-export", action="store_true")
 args = parser.parse_args()
 with closing(history()) as db:
     print(
@@ -25,6 +26,7 @@ with closing(history()) as db:
                 ),
                 args.output,
                 args.version,
+                auto_export=args.auto_export,
             ),
             indent=2,
         )

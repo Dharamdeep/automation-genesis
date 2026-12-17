@@ -20,9 +20,10 @@ flowchart TD
   H -->|Pass| J[Close with evidence]
   F --> K[Read-only history plus human resolutions]
   K --> L[Rank groups by total handling minutes]
-  L --> M[Propose restricted report template]
+  L --> M[Generate export plan and checks]
   M --> N{Sandbox and historical replay}
-  N -->|Fail| O[Reject]
+  N -->|Failed check with alternatives| M
+  N -->|No safe plan| O[Reject]
   N -->|Pass| P[Engineering and security sign]
   P --> Q[Operator pins release]
   Q -->|Future tickets| C
@@ -47,7 +48,7 @@ Approval applies to the pending ticket, plan, policy, registry and initial state
 [{"ticket_id":"replace-with-execution-id","minutes":20,"action":"deduplicate_by_id","outcome":"resolved"}]
 ```
 
-2. Run `python -m src.skill_factory labels.json reviews/report-v1 --version 1.0.0` with DB pointing to a read-only copy of the history. Use a fresh output directory. The CLI checks the journal chain, groups escalations and scores report examples on copies. The demo requires three samples, 95% agreement with resolved deduplication labels, zero policy violations and passing fixture checks. A rejected score produces no bundle. These thresholds demonstrate mechanics only.
+2. Run `python -m src.skill_factory labels.json reviews/report-v1 --version 1.0.0 --auto-export` with DB pointing to a read-only copy of the history. Use a fresh output directory. The CLI checks the journal chain, groups escalations and scores report examples on copies. The demo requires three samples, 95% agreement with resolved deduplication labels, zero policy violations and passing fixture checks. A rejected score produces no bundle. These thresholds demonstrate mechanics only.
 3. Inspect score.json, the input evidence, tests, policy and bundle.json. Independently reproduce the digest and run the regression suite. Each reviewer provisions an Ed25519 key outside the checkout using `python -m scripts.review keygen /secure/engineering.key` or the corresponding security key. Send the public hex string to the deployment operator through a trusted channel.
 4. Each reviewer signs only the reviewed digest on their own machine. Replace DIGEST with the reviewed value. Collect the two signature files beside the unchanged bundle.
 
@@ -56,10 +57,10 @@ python -m scripts.review engineering /secure/engineering.key --bundle reviews/re
 python -m scripts.review security /secure/security.key --bundle reviews/report-v1 --digest DIGEST
 ```
 
-5. The operator mounts the release read-only and sets ACTIVE_RELEASE to its directory, RELEASE_PIN to the reviewed digest, and ENGINEERING_PUBLIC and SECURITY_PUBLIC to distinct trusted public keys. Restart the API. A new matching ticket still requires a ticket approval. Earlier escalations stay with their owners.
+5. The operator mounts the release read-only and sets ACTIVE_RELEASE to its directory, RELEASE_PIN to the reviewed digest, and ENGINEERING_PUBLIC and SECURITY_PUBLIC to distinct trusted public keys. Restart the API. Only a verified matching ticket using the signed refresh_export workflow can refresh the derived report automatically. Conflicting records or failed reconciliation prevent closure. Legacy workflows still require ticket approval. Rebuild and sign releases again after any policy digest change. Earlier escalations stay with their owners.
 6. To withdraw the release, stop the API, remove ACTIVE_RELEASE and RELEASE_PIN or restore the previous trusted pair, then restart. Verify the registry and process a fresh synthetic test. Separately investigate any earlier writes.
 
-For the console, set FACTORY_SCORE to the score.json path. The default template works offline. FACTORY_PROVIDER=ollama uses localhost. The openai-compatible option requires an approved HTTPS FACTORY_ENDPOINT, FACTORY_MODEL and FACTORY_TOKEN. Only a fixed synthetic prompt goes to the model.
+For the console, set FACTORY_SCORE to the score.json path. The offline agent tries combinations of grouping key and conflict handling against copied examples and generated counterexamples. The default search runs locally. Set FACTORY_PROVIDER=ollama before startup to have a local model rank candidates. Tests and release checks remain mandatory. The service desk uses disposable review keys and activates releases automatically within one demonstration session. The operator procedure above is separate.
 
 ## Layer 4 — Outcomes and prevention
 

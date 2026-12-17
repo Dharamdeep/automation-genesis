@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from pydantic import Field
 
 from .adapters import MockServices
+from .export import ExportPlan, guidance, refresh
 from .policy import WRITES, Call, HumanHandoffPacket, Workflow, digest, load
 from .release import active
 from .repository import Store
@@ -151,6 +152,10 @@ def process(db: Store, key: str, approval: str | None = None) -> dict:
                     s["crm"]["locked"] = False
                 case "recover":
                     s["ops"].update(service="running", healthy=True, cache=0)
+                case "refresh_export":
+                    if k != "report" or reg[k].get("origin") != "signed release":
+                        raise ValueError("Missing approved export release")
+                    s = refresh(s, ExportPlan.model_validate(reg[k]["program"]))
                 case "unique":
                     s = repair(s)
                 case "probe":
@@ -190,6 +195,8 @@ def process(db: Store, key: str, approval: str | None = None) -> dict:
                     steps=[Call(tool=x, target=target) for x in reg[k]["steps"]]
                 )
                 e.update(strategy="REUSE", version=reg[k]["version"])
+                if k == "report":
+                    e["release_digest"] = reg[k]["digest"]
             elif k == "access":
                 e["strategy"] = "COMPOSE"
                 plan = access_plan(target)
@@ -216,6 +223,8 @@ def process(db: Store, key: str, approval: str | None = None) -> dict:
                 result = invoke(step, i)
             if e["strategy"] == "TRIAGE_AND_ESCALATE":
                 report = k == "report"
+                if report:
+                    result["engineer_guide"] = guidance(b)
                 packet = HumanHandoffPacket(
                     hypothesis="Possible export join duplication"
                     if report

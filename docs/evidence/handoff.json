@@ -1,21 +1,22 @@
 {
-  "id": "abb4e8afdbbf49a0887d5564b2bbb6fe",
-  "created": "2026-12-16T09:54:32.568549+00:00",
+  "id": "27a9022a4bad4646928c75333c90b555",
+  "channel": "console",
+  "created": "2026-12-17T05:46:33.998737+00:00",
   "intent": "report",
   "strategy": "TRIAGE_AND_ESCALATE",
   "status": "Escalated",
   "verified": false,
   "events": [
     {
-      "ticket_id": "abb4e8afdbbf49a0887d5564b2bbb6fe",
+      "ticket_id": "27a9022a4bad4646928c75333c90b555",
       "intent": "report",
-      "timestamp": "2026-12-16T09:54:32.574778+00:00",
+      "timestamp": "2026-12-17T05:46:34.001731+00:00",
       "decision": "ALLOW",
       "inputs": {
         "tool": "diagnostics",
         "target": "Ari",
         "field": "id",
-        "idempotency_key": "abb4e8afdbbf49a0887d5564b2bbb6fe/0",
+        "idempotency_key": "27a9022a4bad4646928c75333c90b555/0",
         "policy_version": "2.0.0"
       },
       "outputs": {
@@ -30,26 +31,33 @@
         "changes": [
           "v2"
         ],
-        "report_rows": 5
+        "report_rows": 5,
+        "engineer_guide": {
+          "observations": "5 report rows for 4 ledger entries. Repeated IDs: [2].",
+          "cause": "Check whether the latest export join repeats rows. Confirm against the ledger before making a change.",
+          "fix": "Save the current export. In a copy, keep one row per transaction ID only when copies agree. Stop on conflicting records. Never edit the ledger.",
+          "verify": "Compare all IDs and amounts to the ledger. Expect 4 entries and a total of 200.",
+          "rollback": "Discard a failed copy. If already published, restore the saved export and notify the reporting owner."
+        }
       },
-      "hash": "375a59bc206b9ad12d2d34d0a53296b205ea49fa95122cadd8bfc9078252516b"
+      "hash": "b48678f408bd10e1c4df8762f7c108893694c4d604fc25e0440ab857b7e37b81"
     },
     {
-      "ticket_id": "abb4e8afdbbf49a0887d5564b2bbb6fe",
+      "ticket_id": "27a9022a4bad4646928c75333c90b555",
       "intent": "report",
-      "timestamp": "2026-12-16T09:54:32.575026+00:00",
+      "timestamp": "2026-12-17T05:46:34.001932+00:00",
       "decision": "READ_ONLY",
       "inputs": {
         "strategy": "TRIAGE_AND_ESCALATE",
-        "ticket": "50e0d5feaa238636dc7b79d7bc0c4835dd748f0881fc8d739c9eafc801abbdbb",
-        "binding": "5925ddd7c963e975e05f9aa5c242e7214a3ee6b66589867aafb24a67f7778693"
+        "ticket": "ded71f4a357f50f641dfd72fafe1f00c7379362aa868d43884eef0f0747491db",
+        "binding": "72b82210c098d0d360074ca3220e12ac241b128d8f055db3493719607375c658"
       },
       "outputs": {
         "verified": false,
         "snapshot": "d6cb1fe8aa015a04430d68d631a106722972b497c84d4c9277d457eb98e3d57f",
         "reason": "Read-only handoff for human investigation"
       },
-      "hash": "9a3a4fef24779e6dea558a738a5bc4c6899ff3b4effaab741aff13ae8c1c6f52"
+      "hash": "d92e6e229575f4b5447c895c79f580919ad003758d5d7ab5c318a7d972831dca"
     }
   ],
   "policy": "READ_ONLY",
@@ -128,7 +136,7 @@
     ],
     "on_failure": "restore_snapshot"
   },
-  "binding": "5925ddd7c963e975e05f9aa5c242e7214a3ee6b66589867aafb24a67f7778693",
+  "binding": "72b82210c098d0d360074ca3220e12ac241b128d8f055db3493719607375c658",
   "handoff": {
     "hypothesis": "Possible export join duplication",
     "confidence": 0.6,
@@ -144,7 +152,14 @@
       "changes": [
         "v2"
       ],
-      "report_rows": 5
+      "report_rows": 5,
+      "engineer_guide": {
+        "observations": "5 report rows for 4 ledger entries. Repeated IDs: [2].",
+        "cause": "Check whether the latest export join repeats rows. Confirm against the ledger before making a change.",
+        "fix": "Save the current export. In a copy, keep one row per transaction ID only when copies agree. Stop on conflicting records. Never edit the ledger.",
+        "verify": "Compare all IDs and amounts to the ledger. Expect 4 entries and a total of 200.",
+        "rollback": "Discard a failed copy. If already published, restore the saved export and notify the reporting owner."
+      }
     },
     "proposal": "Compare transaction IDs with the source ledger",
     "executed": false
@@ -215,5 +230,5 @@
       }
     ]
   },
-  "elapsed": 0.007157662999816239
+  "elapsed": 0.0038362649938790128
 }

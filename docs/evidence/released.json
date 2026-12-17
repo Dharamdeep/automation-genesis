@@ -1,105 +1,63 @@
 {
-  "id": "b278c12e4cc649efad43c50562e6f2a0",
-  "created": "2026-12-16T09:54:32.606385+00:00",
+  "id": "32e16d12f0a742698a03bfd8c4c6d5dd",
+  "channel": "console",
+  "created": "2026-12-17T05:46:34.021816+00:00",
   "intent": "report",
   "strategy": "REUSE",
   "status": "Closed",
   "verified": true,
   "events": [
     {
-      "ticket_id": "b278c12e4cc649efad43c50562e6f2a0",
+      "ticket_id": "32e16d12f0a742698a03bfd8c4c6d5dd",
       "intent": "report",
-      "timestamp": "2026-12-16T09:54:32.605502+00:00",
-      "decision": "APPROVAL_REQUIRED",
-      "inputs": {
-        "tool": "unique",
-        "target": "Ari",
-        "field": "id",
-        "idempotency_key": "b278c12e4cc649efad43c50562e6f2a0/0",
-        "policy_version": "2.0.0"
-      },
-      "outputs": {},
-      "hash": "e91eff934628e33dbdcc90b6441ce1529713bef58bf6c116a84a628177e4fa12"
-    },
-    {
-      "ticket_id": "b278c12e4cc649efad43c50562e6f2a0",
-      "intent": "report",
-      "timestamp": "2026-12-16T09:54:32.605764+00:00",
-      "decision": "APPROVAL_REQUIRED",
-      "inputs": {
-        "strategy": "REUSE",
-        "ticket": "b2d58cc1e48c09cda2cdfaaeaa983031d577937c3e14a588176dda7749409e9d",
-        "binding": "cb1373b9660d740185341535c5366235ff42d9760f612d65f8dae50f7cc13acc"
-      },
-      "outputs": {
-        "verified": false,
-        "snapshot": "d6cb1fe8aa015a04430d68d631a106722972b497c84d4c9277d457eb98e3d57f",
-        "reason": "APPROVAL_REQUIRED"
-      },
-      "hash": "e0ae70a87c072fe59db98eb79d5d578ba34f2690f2c3641623afac512363fd40"
-    },
-    {
-      "ticket_id": "b278c12e4cc649efad43c50562e6f2a0",
-      "intent": "report",
-      "timestamp": "2026-12-16T09:54:32.612693+00:00",
-      "decision": "APPROVED",
-      "inputs": {
-        "binding": "cb1373b9660d740185341535c5366235ff42d9760f612d65f8dae50f7cc13acc"
-      },
-      "outputs": {},
-      "hash": "0a860d5f3428fc9b0d36adc012795992f5548acf44ba77c1cdd80f4a47e974f2"
-    },
-    {
-      "ticket_id": "b278c12e4cc649efad43c50562e6f2a0",
-      "intent": "report",
-      "timestamp": "2026-12-16T09:54:32.612904+00:00",
+      "timestamp": "2026-12-17T05:46:34.025864+00:00",
       "decision": "ALLOW",
       "inputs": {
-        "tool": "unique",
+        "tool": "refresh_export",
         "target": "Ari",
         "field": "id",
-        "idempotency_key": "b278c12e4cc649efad43c50562e6f2a0/0",
+        "idempotency_key": "32e16d12f0a742698a03bfd8c4c6d5dd/0",
         "policy_version": "2.0.0"
       },
       "outputs": {
         "snapshot": "b9375d3a5d339212592167014dd4037cdaa975ba48088bf876e0caf350b8994c"
       },
-      "hash": "951ca0414b74ae006ecb0bfa7dc7d3d6dde2752a8c9356d99cb4b629d9bfa4d8"
+      "hash": "48dd63b58bae8396315844a7b11ceb54c0366e382cbe76e06e2d8e2570a830cd"
     },
     {
-      "ticket_id": "b278c12e4cc649efad43c50562e6f2a0",
+      "ticket_id": "32e16d12f0a742698a03bfd8c4c6d5dd",
       "intent": "report",
-      "timestamp": "2026-12-16T09:54:32.613001+00:00",
+      "timestamp": "2026-12-17T05:46:34.026040+00:00",
       "decision": "ALLOW",
       "inputs": {
         "tool": "probe",
         "target": "Ari",
         "field": "id",
-        "idempotency_key": "b278c12e4cc649efad43c50562e6f2a0/1",
+        "idempotency_key": "32e16d12f0a742698a03bfd8c4c6d5dd/1",
         "policy_version": "2.0.0"
       },
       "outputs": {
         "verified": true,
         "snapshot": "b9375d3a5d339212592167014dd4037cdaa975ba48088bf876e0caf350b8994c"
       },
-      "hash": "3a5487b7b5e43a42228233e6b6997cc1e1b7a20afd369d77316b61fb9121e738"
+      "hash": "57c27ab52742c5d270e1522d2f2989c270c59695721920fd3a6b698d9ad6b972"
     },
     {
-      "ticket_id": "b278c12e4cc649efad43c50562e6f2a0",
+      "ticket_id": "32e16d12f0a742698a03bfd8c4c6d5dd",
       "intent": "report",
-      "timestamp": "2026-12-16T09:54:32.613050+00:00",
+      "timestamp": "2026-12-17T05:46:34.026091+00:00",
       "decision": "ALLOW",
       "inputs": {
         "strategy": "REUSE",
-        "ticket": "f1c98bd8a497376938a4543a8d85376ef40332520cdfc3db23e5935186dfffb2",
-        "binding": "cb1373b9660d740185341535c5366235ff42d9760f612d65f8dae50f7cc13acc"
+        "ticket": "ad3587fa2c4ccb73b76a27feaf633366f6ed42308220d1041cb3c8763ba11777",
+        "binding": "e471200ab796444eeeb9a62f87ebb04e082cbc5b6c30d8a9fd6f9d3279df4d6f"
       },
       "outputs": {
         "verified": true,
         "snapshot": "b9375d3a5d339212592167014dd4037cdaa975ba48088bf876e0caf350b8994c",
         "reason": "Independent state check passed"
       },
-      "hash": "f7592d30e3a8b6c67bac9ec40a112bf3b4226aa1f0d95459ce848fe2b30f211a"
+      "hash": "6c4748c0bd09b025dc0c63c203fb62d2a1cb5491ba179ca228ecdc5e09d5aad8"
     }
   ],
   "policy": "ALLOW",
@@ -169,17 +127,18 @@
     ]
   },
   "version": "1.0.0",
+  "release_digest": "791b6a34cebccc3f54630b1114a6f4300fd87df1d2689e4b1898a21339b3eeb4",
   "plan": {
     "steps": [
       {
-        "tool": "unique",
+        "tool": "refresh_export",
         "target": "Ari",
         "field": "id"
       }
     ],
     "on_failure": "restore_snapshot"
   },
-  "binding": "cb1373b9660d740185341535c5366235ff42d9760f612d65f8dae50f7cc13acc",
+  "binding": "e471200ab796444eeeb9a62f87ebb04e082cbc5b6c30d8a9fd6f9d3279df4d6f",
   "response": "Independent state check passed",
   "after": {
     "id": "demo",
@@ -242,5 +201,5 @@
       }
     ]
   },
-  "elapsed": 0.007013795999228023
+  "elapsed": 0.004289154996513389
 }

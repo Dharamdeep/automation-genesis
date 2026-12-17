@@ -7,7 +7,7 @@
 <div><small>Governed operations · Four layers of support</small>
 <h1>The automation engine that builds <em>its own automations.</em></h1>
 <p>From a phone call, web form, chat or email, Genesis turns a support request into a case. It uses approved fixes, hands unfamiliar issues to an engineer and flags problems that keep coming back.</p>
-<p class="example"><strong>Who approves a new fix?</strong> Engineering and security sign the same version. A release operator chooses when it goes live.</p>
+<p class="example"><strong>Who approves a new fix?</strong> Engineering and Security review the agent’s work. Only the version they both sign can enter the library.</p>
 <a class="primary" href="#contact">Try a call →</a> <a class="secondary" href="#architecture">Explore architecture</a></div>
 <div class="art"><span>Reuse or compose</span><span>Build offline</span><span>Prevent repeats</span><img src="genesis.webp" alt="Two connected loops for operations and engineering" width="1800" height="1500"></div>
 </section>
@@ -26,13 +26,13 @@
 <p>Genesis combines approved steps in an allowed order. For Finance access, it checks the employee’s role and requests approval before granting access.</p>
 <a href="#demo" id="combine">Try Finance access →</a></article>
 <div class="edge">Missing step<b>→</b></div>
-<article><small>03 &nbsp; Build offline</small><h3>Need a new fix?</h3>
-<p>An engineer handles today’s ticket. Separately, the team builds a fix and tests it on copies of past cases. Failed tests send it back for revision.</p>
-<a href="#demo" id="novel">Try a duplicate report →</a></article>
+<article><small>03 &nbsp; Build offline</small><h3>Missing a fix?</h3>
+<p>The engineer gets a repair guide for today’s ticket. An engineering agent builds a reusable workflow offline, tests it and revises failed drafts before requesting approval.</p>
+<a href="#contact" id="novel">Watch the agent build →</a></article>
 </div>
 <div class="returnPath"><svg aria-hidden="true" viewBox="0 0 1000 50" preserveAspectRatio="none"><path d="M870 0 V12 Q870 38 840 38 H160 Q130 38 130 12 V2 M119 13 L130 2 L141 13"/></svg>
 <strong>03 → 01 &nbsp; Approved fixes return to the library</strong>
-<p>Engineering and Security sign off. An operator releases the fix. Genesis automatically selects it for future matches and runs it when policy allows. Sensitive changes still need ticket approval.</p>
+<p>After both signatures, Genesis adds the approved version to the library. The next matching report is repaired automatically. The source ledger stays read-only. Sensitive changes still require approval.</p>
 <a id="repeatFix" href="#demo">See what happens next time →</a></div>
 <div class="feed">↓ &nbsp; Outcomes from all tickets &nbsp; ↓</div>
 <article class="prevent"><div><small>04 &nbsp; Prevent</small><h3>Why does it keep happening?</h3></div>
@@ -47,7 +47,7 @@
 <p>Play a sample conversation or take it one step at a time. Watch the ticket and the automation update together.</p>
 <div class="cxFrame">
 <div class="cxHead"><div id="cxChannels" role="group" aria-label="Contact channel"></div>
-<select id="cxExample" aria-label="Scenario"><option value="reuse">Reuse · CRM lockout</option><option value="compose">Compose · Finance access</option><option value="build">Build offline · Duplicate report</option><option value="prevent">Prevent · Repeat lockouts</option><option value="human">Human handoff</option><option value="block">Blocked request</option></select></div>
+<select id="cxExample" aria-label="Scenario"><option value="reuse">Reuse · CRM lockout</option><option value="compose">Compose · Finance access</option><option value="build">Engineering agent · Duplicate report</option><option value="prevent">Prevent · Repeat lockouts</option><option value="human">Human handoff</option><option value="block">Blocked request</option></select></div>
 <div class="cxGrid">
 <article class="cxAgent">
 <small>01 &nbsp; Conversation</small>
@@ -87,6 +87,14 @@
 <p id="cxDetail"></p><div id="cxTools"></div>
 </article>
 </div>
+<div id="cxWorkshop" hidden>
+<div class="agentHead"><strong>Layer 3 · Engineering agent</strong><span id="cxGate" role="status"></span></div>
+<div class="agentWork">
+<div><h4>Today · Engineer handoff</h4><div id="cxGuide"></div></div>
+<div><h4>Future tickets · Agent work log</h4><div id="cxAttempts"></div><div id="cxProof"></div></div>
+</div>
+<div class="agentFoot"><span id="cxLibrary"></span><button id="cxPackage">Review evidence ↓</button></div>
+</div>
 <div id="cxInput"><label id="cxSource" for="cxMessage">Customer message</label>
 <div class="cxRow"><input id="cxMessage" maxlength="800"><button id="cxMic" hidden>Use mic</button></div></div>
 <div class="cxButtons"><button class="primary" id="cxPlay">▶ Play sample call</button><div id="cxActions"></div><button id="cxAgain">Start over</button><button id="cxDownload" hidden>Case evidence ↓</button></div>
@@ -107,7 +115,7 @@
 <div id="compare"></div>
 <h3>Approved automation library <span id="count"></span></h3><div id="registry"></div>
 <h3>See what changed</h3>
-<p>These files capture synthetic runs from the Python engine. Compare the unchanged report during triage with the repair after a signed release and a separate ticket approval.</p>
+<p>These files capture synthetic runs from the Python engine. Compare the unchanged report during triage with the automatic repair after a signed release.</p>
 <a href="evidence/handoff.json" download>Read-only handoff ↓</a> &nbsp; <a href="evidence/shadow.json" download>Offline test results ↓</a> &nbsp; <a href="evidence/released.json" download>Approved execution ↓</a></section>
 <section id="intelligence">
 <small>Layer 4 · Prevent recurring incidents</small>
@@ -138,6 +146,6 @@ uvicorn app.main:app --host 127.0.0.1
 # Second terminal, from the same folder
 source .venv/bin/activate
 streamlit run dashboard.py</pre>
-<p>The ticket service uses deterministic routing. The offline factory supports a fixed template or a constrained model proposal. The browser simulation never issues real approvals.</p>
+<p>The ticket service uses deterministic routing. The engineering agent searches a restricted set of report transformations and tests copied data. Optional local Ollama planning is available. The browser simulation never issues real approvals.</p>
 <a class="primary" href="https://github.com/dharamdeep/automation-genesis">View GitHub repository</a></section>
 </main><footer>Automation Genesis &nbsp; · &nbsp; Open source under MIT <a href="#">Back to top ↑</a></footer></html>

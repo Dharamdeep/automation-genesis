@@ -40,6 +40,10 @@ with sync_playwright() as p:
             page.locator("#cxActions button").first.click()
         assert page.inner_text("#cxState") == "Closed"
         assert "Verified" in page.inner_text("#cxTools")
+        if scenario == "build":
+            assert "Reused automatically" in page.inner_text("#cxGate")
+            assert page.locator("#cxAttempts .retry").count() == 2
+            assert "ledger" in page.inner_text("#cxGuide")
         if channel in (1, 3):
             assert page.inner_text("#cxReceipt")
     page.click("#cxAgain")
@@ -80,23 +84,23 @@ with sync_playwright() as p:
             page.locator("#controls button").last.click()
             assert "declined" in page.inner_text("#scene")
         if i == 5:
-            next_action(3)
+            next_action()
             assert "REJECTED" in page.inner_text("#status")
         if i == 9:
             next_action()
             assert "failed" in page.inner_text("#scene")
     start(2)
-    next_action(4)
+    next_action(2)
     page.locator("#controls button").last.click()
     assert page.inner_text("#count") == "2"
     start(2)
-    next_action(6)
+    next_action(3)
     assert page.inner_text("#count") == "2"
     next_action()
     assert page.inner_text("#count") == "3"
     assert "newly released" in page.inner_text("#repeatFix")
     assert "rollout" in page.inner_text("#hTitle")
-    next_action(2)
+    next_action()
     assert "CLOSED" in page.inner_text("#status")
     page.click("#reset")
     assert page.inner_text("#count") == "2"

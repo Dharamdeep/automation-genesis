@@ -9,6 +9,7 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from pydantic import Field
 
+from .export import ExportPlan
 from .policy import digest, load
 from .runtime import Strict
 
@@ -17,7 +18,8 @@ class Candidate(Strict):
     id: Literal["report"] = "report"
     version: str = Field(pattern=r"^\d+\.\d+\.\d+$")
     owner: Literal["reporting"]
-    steps: list[Literal["unique"]] = Field(min_length=1, max_length=1)
+    program: ExportPlan | None = None
+    steps: list[Literal["unique", "refresh_export"]] = Field(min_length=1, max_length=1)
     blast_radius: Literal[1] = 1
     on_failure: Literal["restore_snapshot"] = "restore_snapshot"
     tests: list[Literal["equal_amounts", "idempotence", "rollback"]]
@@ -47,6 +49,11 @@ def validate(bundle: Bundle) -> str:
         "rollback",
     } or bundle.candidate.policy_hash != digest(load().model_dump()):
         raise ValueError("Missing tests or changed policy")
+    c = bundle.candidate
+    if c.steps == ["refresh_export"] and c.program != ExportPlan(
+        key="id", collision="require_equal"
+    ):
+        raise ValueError("Automatic release requires an exact-copy guard")
     return digest(bundle.model_dump())
 
 

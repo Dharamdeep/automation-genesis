@@ -36,7 +36,7 @@ def capture(out: Path) -> None:
             )
             for e in rows
         ]
-        score = package(db, labels, directory, "1.0.0")
+        score = package(db, labels, directory, "1.0.0", auto_export=True)
         save("shadow", score)
         for role in ["engineering", "security"]:
             path = Path(tmp) / (role + ".key")
@@ -44,7 +44,7 @@ def capture(out: Path) -> None:
             sign(directory, role, path, score["digest"])
         os.environ.update(ACTIVE_RELEASE=str(directory), RELEASE_PIN=score["digest"])
         e = run(3)
-        result = c.review(db, e["id"], e["binding"], True)
+        result = e
         if not result["verified"]:
             raise ValueError("Expected verification")
         save("released", result)

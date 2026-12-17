@@ -36,7 +36,7 @@ function registry(){
  document.dispatchEvent(new Event("library-change"))
  $('registry').replaceChildren()
  const entries=[['CRM unlock','Check owner → Unlock → Probe account'],['Cache recovery','Request approval → Recover → Check health']]
- if(released)entries.push(['Report repair v1.0.0','Ticket approval → Group by transaction ID → Compare ledger'])
+ if(released)entries.push(['Report repair v1.0.0','Match exact copies → Compare ledger → Verify export'])
  $('count').textContent=entries.length
  for(const [label,steps] of entries){
   const d=el('details','',$('registry'));el('summary',label+' · Certified',d);el('p',steps,d)
@@ -85,42 +85,34 @@ function run(){
  }
  if(i===7)return approval('REUSE',['Inspect cache','Clear cache','Probe health'],'The service is healthy. Configuration is unchanged.')
  const report=[2,3,5].includes(i)
- if(report&&released&&i!==5)return approval('REUSE',['Report v1.0.0','Deduplicate by ID','Check totals'],'Four original IDs remain. The total is 200. The source ledger is unchanged.')
+ if(report&&released&&i!==5)return finish('REUSE',true,'Genesis automatically ran report repair v1.0.0. Four IDs and the total of 200 match the unchanged ledger.')
  scene('TRIAGE · HUMAN REVIEW','An engineer takes over.',report?'Five rows, four source transactions. The export may have copied transaction #2 twice. Ask the reporting team to compare IDs. The report is unchanged.':'No approved repair matches. Record service health, ownership and recent changes for the support team.',['Read logs','Check inventory','Send handoff'],'<strong class="delta">Ticket open · No data changed</strong>')
  log('Triage','Escalated')
- if(report)action('Build and test offline →',factory)
+ if(report)action('See the agent’s work →',factory)
  action('Leave with the engineer',()=>finish('Human review',false,'The engineer has the investigation notes. The ticket stays open.'),false)
 }
 function factory(){
- scene('Factory · Historical analysis','Which repair is worth building?','In this example, three resolved incidents each took 20 minutes. Engineers corrected duplicate rows by transaction ID. Total recorded effort is one hour.',['Group resolutions','Rank by effort'])
- action('Draft a fix →',()=>{
-  const bad=i===5
-  scene('Factory · Candidate','Test a draft on copies only.',bad?'This deliberately faulty example groups by amount. Two legitimate sales share the same value.':'The draft keeps one row for each transaction ID. It must preserve distinct sales even when amounts match.',['Copy of the report','No production credentials'],'<pre>unique('+(bad?'amount':'id')+')  →  verify source\nOn failure  →  restore snapshot</pre>')
-  action('Test on past cases →',()=>{
-   const data=[[1,120],[2,120],[3,-40],[4,0],[2,120]]
-   const rows=[...new Map(data.map(x=>[x[bad?1:0],x])).values()]
-   const sum=rows.reduce((s,x)=>s+x[1],0)
-   if(sum!==200||rows.length!==4){
-    scene('Factory · Rejected','A legitimate sale disappeared.','Total '+sum+' instead of 200. No release package is created. The active library stays unchanged.')
-    log('Shadow test','Rejected');return action('Return to triage',()=>choose(2))
-   }
-   scene('Factory · Shadow replay','Ready for review.','The four source IDs survived. Total 200. The illustrative history shows three matching resolutions and zero policy violations. Passing replay does not activate the draft.',['Safe to run twice','Restore on failure','Compare outcomes'])
-   action('Review package →',()=>signoff(0))
-  })
- })
+ const rows=[[1,120],[2,120],[3,-40],[4,0],[2,120]]
+ const byAmount=new Map(rows.map(r=>[r[1],r]))
+ const byId=new Map(rows.map(r=>[r[0],r]))
+ const total=[...byId.values()].reduce((s,r)=>s+r[1],0)
+ if(i===5||byId.size!==4||total!==200){
+  scene('Factory · Rejected','The agent stopped the release.','Grouping by amount kept only '+byAmount.size+' transactions. The test budget for this failure example ended. An engineer retains the case.')
+  return action('Return to triage',()=>choose(2))
+ }
+ scene('Factory · Tested','The agent corrected two failed drafts.','Grouping by amount lost a sale. Keeping the last copy hid conflicts. The final workflow accepts only identical copies per ID and checks all four entries against the ledger.',['Generate tests','Revise drafts','Replay history'])
+ action('Review the fix →',()=>signoff(0))
 }
 function signoff(n){
- const stages=['Engineering review','Security review','Release operator']
- scene('Factory · '+stages[n],['Review the workflow and tests.','Check permissions and scope.','Release the approved fix.'][n],
- ['The engineering reviewer checks the exact report workflow and rollback evidence.','Security checks that the fix can change only the intended report and signs the same version.','Both signatures are present. Only the operator can activate this version. The original ticket remains escalated.'][n],stages.slice(0,n+1))
- action(['Simulate engineering signature','Simulate security signature','Simulate release'][n],()=>{
-  log(stages[n],n===2?'Released':'Signed')
-  if(n<2)return signoff(n+1)
+ const role=n?'Security':'Engineering'
+ scene('Factory · '+role+' review',n?'Approve the scope?':'Approve the workflow?',n?'Only the derived report can change. Security approval triggers release of this signed version.':'Review the generated workflow, failed tests and recovery plan. The current incident remains with support.')
+ action('Simulate '+role+' signature',()=>{
+  if(!n)return signoff(1)
   released=true;registry()
-  scene('Factory · Released','Report repair v1.0.0 is available.','The fix is now in the library. Genesis will find it automatically next time and ask for approval before changing the report.')
+  scene('Factory · Released','Report repair v1.0.0 is in the library.','Both signatures passed. The next matching report can run automatically without another build.')
   action('Send overnight ticket →',()=>{choose(3);run()})
  })
- action('Reject draft',()=>{log(stages[n],'Rejected');choose(2)},false)
+ action('Reject draft',()=>{log(role,'Rejected');choose(2)},false)
 }
 $('reset').onclick=()=>{released=false;history=[];$('compare').replaceChildren();registry();choose(2)}
 $('ticket').oninput=ready

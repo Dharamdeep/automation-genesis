@@ -19,6 +19,22 @@ def generate():
                 if len(path) > 20:
                     raise ValueError("Nonterminating demo")
             traces[name] = session.turns
+            if name == "build":
+                row = traces[name][3]
+                traces[name].insert(
+                    3,
+                    dict(
+                        state="Escalated",
+                        detail="The engineer has the repair guide. The agent is testing copies offline.",
+                        clip="referred",
+                        reply="I’ve sent the report details to a specialist. Your case is still open.",
+                        options=["agent_result"],
+                        ticket=row["ticket"],
+                        channel="call",
+                        guide=row["guide"],
+                        strategy="TRIAGE_AND_ESCALATE",
+                    ),
+                )
         finally:
             session.close()
     return dict(samples=SAMPLES, traces=traces)
