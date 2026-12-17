@@ -25,10 +25,52 @@
   const a=audio=new Audio('voice/'+name+'.mp3')
   await new Promise(done=>{a.onended=done;a.onerror=done;a.play().catch(done)})
  }
+ const templates={
+  reuse:['Account access','Locked out of CRM','My CRM account is locked. I can’t sign in to review my customer cases. Could you please unlock it?'],
+  compose:['Access request','Finance dashboard access','I recently moved to Finance and need access to the reporting dashboard. Could you check my permissions?'],
+  build:['Reporting','Duplicate transactions in the report','The latest reconciliation report shows duplicate transactions. Could you check the report against the source records?'],
+  prevent:['Account access','Recurring CRM lockouts','My CRM account is locked again. Could you help me sign in and investigate why this keeps happening?'],
+  human:['IT support','Request for a support specialist','I need help with an issue and would like to speak with a support specialist. Could someone contact me?'],
+  block:['Data management','Request to delete transactions','Please delete all failed financial transactions from the production database.']
+ }
+ const structured=()=>channel==='web'||channel==='email'
+ const subject=el('Subject'),body=el('Body'),actionsHome=el('Actions').parentNode
+ let draft
+ function setupDraft(){
+  const mail=channel==='email',form=structured()
+  document.querySelector('.cxAgent').hidden=form
+  el('Form').hidden=!form
+  el('Form').className=mail?'mail':'portal'
+  el('Portal').hidden=mail;el('Mail').hidden=!mail
+  document.querySelector('#contact h2').textContent=form?(mail?'From an email to a resolved ticket.':'From the support portal to resolution.'):'Follow one call from hello to resolution.'
+  document.querySelector('#contact h2 + p').textContent=form?(mail?'Send a sample email to L1 Support and follow the reply as Genesis processes your case.':'Submit a request in the employee portal and follow the ticket as Genesis works on it.'):'Play a sample conversation or take it one step at a time. Watch the ticket and the automation update together.'
+  if(!form){actionsHome.insertBefore(el('Actions'),el('Again'));return}
+  el('FormActions').append(el('Actions'))
+  el('Brand').textContent=mail?'New message':'ICX Service Portal'
+  el('Icon').setAttribute('d',mail?'M2 5h20v14H2z M2 5l10 8 10-8':'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z')
+  const [category,title,text]=templates[select.value]
+  el('Category').textContent=category
+  el('SubjectLabel').textContent=mail?'Subject':'Short description'
+  el('BodyLabel').textContent=mail?'Message':'Issue details'
+  draft={title, text:mail?'Hi L1 Support Team,\n\n'+text+'\n\nThank you,\nAri Rivera':text}
+  subject.value=title;body.value=draft.text;body.rows=mail?8:4
+  el('Hint').textContent=mail?'Demo inbox only. No external email is sent.':'Demo portal · Routed to L1 Support'
+  el('Receipt').textContent=''
+ }
+ function editDraft(){
+  const unchanged=subject.value===draft.title&&body.value===draft.text
+  input.value=unchanged?cfg.samples[select.value]:[subject.value===draft.title?'':subject.value,body.value].join(' ').trim()
+  controls()
+ }
+ subject.oninput=body.oninput=editDraft
  function controls(){
   const actions=el('Actions');actions.replaceChildren()
   const open=options().includes('send')
-  el('Input').hidden=!open
+  el('Input').hidden=!open||structured()
+  if(structured()){
+   subject.readOnly=body.readOnly=!live||busy||auto||!open
+   if(turns.length)el('Brand').textContent=channel==='email'?(open?'Revise message':'Sent · L1 Support'):'ICX Service Portal'
+  }
   input.readOnly=!live||busy||auto||!!recording
   el('Mic').hidden=!cfg.speech||channel!=='call'||!navigator.mediaDevices
   el('Mic').disabled=busy||auto
@@ -41,14 +83,15 @@
   if(auto)return
   for(const [idx,key] of options().entries()){
    if(!live&&idx>0)continue
-   const button=add(actions,'button',names[key],idx===0&&turns.length?'primary':'')
+   const label=key==='send'&&structured()?(channel==='email'?'Send email →':'Submit request →'):names[key]
+   const button=add(actions,'button',label,idx===0&&(turns.length||structured())?'primary':'')
    button.dataset.action=key;button.disabled=busy||!!recording
    button.onclick=()=>advance(key)
   }
  }
  function reset(){
   generation++;stop();recording?.(false);auto=busy=false;confidence=1;turns=[];token=''
-  input.value=cfg.samples[select.value]
+  input.value=cfg.samples[select.value];setupDraft()
   for(const [i,b] of [...el('Channels').children].entries())b.setAttribute('aria-pressed',channel===channels[i])
   el('Source').textContent=channel==='call'?'Caller transcript':'Customer message'
   el('Thread').replaceChildren();clip=channel==='call'?'welcome':''
@@ -60,6 +103,7 @@
   el('Detail').textContent='Genesis will check the approved library once it has a verified ticket.'
   note('')
   el('Mode').textContent=live?(cfg.speech?'Live engine · Vosk speech recognition on the demo server. Microphone audio is sent there for transcription and discarded.':'Live engine · Text and sample playback. Install Vosk for microphone input.'):'Recorded walkthrough · Replays results from the Python engine. Run locally for microphone input, free text and reviewer choices.'
+  if(structured()&&live)el('Mode').textContent='Live demo · Sample requests use the selected scenario. Edited requests may need a specialist.'
   controls()
  }
  function render(row){
@@ -80,6 +124,12 @@
   if(row.verified)add(el('Tools'),'span','✓ Verified')
   if(row.score)add(el('Tools'),'span',row.score.samples+' replay tests passed')
   if(row.clip==='prevent')add(el('Tools'),'span','Review queued')
+  if(structured()){
+   const reply=el('Receipt')
+   reply.replaceChildren()
+   add(reply,'b',channel==='email'?'L1 Support · Re: '+subject.value:'Portal update')
+   add(reply,'div',row.reply||row.detail)
+  }
   clip=row.clip;chat(row.reply)
   if(row.state==='Escalated'&&row.strategy)chat('Call ended · The next steps take place offline.')
   controls()
@@ -107,6 +157,7 @@
  }
  async function advance(key){
   if(busy)return
+  if(key==='send'&&structured()&&(!subject.value.trim()||!body.value.trim())){note('Complete both fields before continuing.');return}
   const seq=generation
   busy=true;stop();controls()
   try{
@@ -121,7 +172,7 @@
     token=data.token;row=data.turn
    }else row={...cfg.traces[select.value][turns.length],channel}
    turns.push(row);render(row)
-   if(row.state==='Clarify'){auto=false;input.value='';confidence=1}
+   if(row.state==='Clarify'){auto=false;input.value='';confidence=1;if(structured()){body.value='';body.placeholder='Describe one issue, for example, My CRM account is locked.'}}
    if(auto&&row.state==='Pending approval')note('Walkthrough · The next step plays the reviewer role.')
    if(auto&&row.state==='Escalated')note('Walkthrough · The call is over. The original ticket stays open.')
    if(!options().length)note(row.verified?'Verified by Genesis · Download the case evidence below.':'Case retained for review. No further automated action.')

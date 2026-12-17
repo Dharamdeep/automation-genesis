@@ -31,3 +31,29 @@
 #contact button:disabled{opacity:.55;cursor:default}
 @media(max-width:850px){.cxGrid{grid-template-columns:1fr 1fr}.cxAgent{grid-column:1/-1}#cxThread{min-height:0;max-height:155px}}
 @media(max-width:570px){.cxGrid{grid-template-columns:1fr}#contact button{padding:10px;font-size:14px}.cxGrid h3{margin:8px 0}.cxGrid p{margin:8px 0}#cxChannels{width:100%}#cxEvents{max-height:70px}}
+.cxGrid #cxForm{padding:0;overflow:hidden;border:1px solid #c4d6da;align-self:start;border-radius:16px;--ink:#075e59}
+#cxForm.mail{--ink:#224daa;border-color:#cdd8f1}
+.requestTop{display:flex;align-items:center;gap:10px;padding:13px 17px;color:white;background:#102f38}
+.requestTop svg{color:#85e6c6;flex-shrink:0}
+.requestTop span{margin-left:auto;color:#133848;background:#bcf3de;padding:6px 7px;border-radius:100%;font-size:12px;font-weight:bold}
+.mail .requestTop{background:#173b82}
+.mail .requestTop svg{color:white}
+.mail .requestTop span{background:#dae6ff}
+.requestBody{padding:16px 18px;color:#213043;font-size:14px}
+.crumb{color:#17635f;font-size:12px;font-weight:600}
+#cxPortal h3{margin:8px 0 12px;font-size:22px}
+.requestPair{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:#eff8f6;color:#47655e;font-size:12px;border-radius:9px}
+.requestPair b{display:block;color:#193c36;font-size:13px;margin-top:3px}
+.address{display:flex;gap:10px;font-size:13px;color:#616a7c;padding:7px 0;border-bottom:1px solid #e3e7f1}
+.address b{color:#253455;font-weight:500}
+#cxForm label{display:block;margin-top:12px;font-weight:600;font-size:13px}
+#cxForm input,#cxForm textarea{padding:9px 10px;font-size:14px;line-height:1.4;margin:5px 0 10px;border-radius:7px;background:white}
+#cxForm textarea{resize:vertical}
+#cxForm.mail textarea{border-color:transparent;padding:3px 0}
+#cxForm :is(input,textarea):focus{outline:2px solid var(--ink)}
+#cxForm .primary{background:var(--ink);border-radius:8px}
+#cxForm .primary:hover{filter:brightness(1.18)}
+#cxHint{color:#606b7e;font-size:12px;margin-top:9px}
+#cxReceipt:not(:empty){border-left:3px solid var(--ink);background:#f3f6fb;padding:11px;margin:10px 0;color:var(--ink)}
+#cxReceipt b{display:block;margin-bottom:5px}
+@media(max-width:850px){#cxForm{grid-column:1/-1}}

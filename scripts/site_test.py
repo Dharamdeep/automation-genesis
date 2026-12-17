@@ -26,12 +26,22 @@ with sync_playwright() as p:
     for channel, scenario in enumerate(["reuse", "compose", "build", "prevent"]):
         page.locator("#cxChannels button").nth(channel).click()
         page.select_option("#cxExample", scenario)
+        assert page.is_visible("#cxForm") == (channel in (1, 3))
+        if channel == 1:
+            assert page.inner_text("#cxCategory") == "Access request"
+            assert page.inner_text("#cxActions button") == "Submit request →"
+        if channel == 3:
+            assert "L1 Support" in page.inner_text("#cxMail")
+            assert "Hi L1 Support Team" in page.input_value("#cxBody")
+            assert page.inner_text("#cxActions button") == "Send email →"
         for _ in range(15):
             if page.inner_text("#cxState") == "Closed":
                 break
             page.locator("#cxActions button").first.click()
         assert page.inner_text("#cxState") == "Closed"
         assert "Verified" in page.inner_text("#cxTools")
+        if channel in (1, 3):
+            assert page.inner_text("#cxReceipt")
     page.click("#cxAgain")
     page.wait_for_selector("#hList button")
     assert "140 min" in page.locator("#hList button").first.inner_text()
