@@ -59,3 +59,14 @@
 #repoDisk select{width:auto;padding:8px}
 @media(max-width:800px){.repoSplit{grid-template-columns:1fr}#repoList{gap:6px}}
 nav{flex-wrap:wrap}
+#initial{background:linear-gradient(135deg,#fff8ef,#f1edff)}
+.seedPanel{max-width:1000px;margin:auto;background:linear-gradient(125deg,#211643,#412490);color:white;border-radius:26px;padding:clamp(19px,4vw,50px)}
+.seedSteps,.seedExamples{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.seedSteps button{flex:1 1 auto;background:#ffffff12;border:1px solid #ffffff55;color:white;margin:0;padding:13px}
+.seedSteps button[aria-pressed=true]{background:white;color:#34215d}
+#seedBody small{color:#95f7db}
+#seedBody h3{font-size:clamp(26px,3vw,42px);margin:12px 0 24px;letter-spacing:-.04em}
+.seedExamples div{flex:1 1 260px;background:#ffffff14;border-radius:14px;padding:18px;font-weight:650;line-height:1.4}
+#seedSummary{color:#edeaff;font-size:17px;max-width:800px}
+.seedPanel a{color:white;display:inline-block;font-size:14px;margin:10px}
+.seedSteps button{transition:none}

@@ -36,7 +36,7 @@ flowchart TD
 
 ## Online service
 
-Built-in playbooks come from reviewed policy in policies/l1.yaml. A local AgentTrust-derived gate checks each call. One mutation means one synthetic resource operation, not a bound on individual rows of a report. The optional second check runs with `uvicorn app.sidecar:app --host 127.0.0.1 --port 8011` and GATE_MODE=sidecar on the ticket service. Unavailable or conflicting decisions deny execution.
+The initial registry loads the history-derived artifact pinned by policies/l1.yaml. A local AgentTrust-derived gate checks each call. One mutation means one synthetic resource operation, not a bound on individual rows of a report. The optional second check runs with `uvicorn app.sidecar:app --host 127.0.0.1 --port 8011` and GATE_MODE=sidecar on the ticket service. Unavailable or conflicting decisions deny execution.
 
 Approval applies to the pending ticket, plan, policy, registry and initial state for 15 minutes. Changes require a new decision. A separate verifier compares expected and actual records. SQLite rollback and snapshot restoration cover local state only. Ticket text routing and identity are simulated.
 

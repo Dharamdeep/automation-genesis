@@ -41,7 +41,7 @@
         "options": [
           "process"
         ],
-        "ticket": "36a1d5236e674dd8b83bb34ac34f8dc4",
+        "ticket": "f464d60280514ca1b7cd431dbadad311",
         "channel": "call"
       },
       {
@@ -50,7 +50,7 @@
         "clip": "unlocked",
         "reply": "Your CRM account is unlocked. Please try signing in again.",
         "options": [],
-        "ticket": "36a1d5236e674dd8b83bb34ac34f8dc4",
+        "ticket": "f464d60280514ca1b7cd431dbadad311",
         "channel": "call",
         "strategy": "REUSE",
         "release_digest": null,
@@ -95,7 +95,7 @@
         "options": [
           "process"
         ],
-        "ticket": "0e4156a6c4e0453a95d75e9f17be3cfe",
+        "ticket": "38fd2bdb1ef54ba5bb2626cbe8c40733",
         "channel": "call"
       },
       {
@@ -107,7 +107,7 @@
           "approve",
           "decline"
         ],
-        "ticket": "0e4156a6c4e0453a95d75e9f17be3cfe",
+        "ticket": "38fd2bdb1ef54ba5bb2626cbe8c40733",
         "channel": "call",
         "strategy": "COMPOSE",
         "release_digest": null,
@@ -126,7 +126,7 @@
         "clip": "granted",
         "reply": "Your access to Finance reports is ready. Please try opening the dashboard.",
         "options": [],
-        "ticket": "0e4156a6c4e0453a95d75e9f17be3cfe",
+        "ticket": "38fd2bdb1ef54ba5bb2626cbe8c40733",
         "channel": "call",
         "strategy": "COMPOSE",
         "release_digest": null,
@@ -178,7 +178,7 @@
         "options": [
           "process"
         ],
-        "ticket": "1ddbb1d686714475ac4ef49b14f63ea8",
+        "ticket": "e3de0242ea884c0ca8b0fc432885613a",
         "channel": "call"
       },
       {
@@ -189,7 +189,7 @@
         "options": [
           "agent_result"
         ],
-        "ticket": "1ddbb1d686714475ac4ef49b14f63ea8",
+        "ticket": "e3de0242ea884c0ca8b0fc432885613a",
         "channel": "call",
         "guide": {
           "observations": "5 report rows for 4 ledger entries. Repeated IDs: [2].",
@@ -209,7 +209,7 @@
           "engineering",
           "reject"
         ],
-        "ticket": "1ddbb1d686714475ac4ef49b14f63ea8",
+        "ticket": "e3de0242ea884c0ca8b0fc432885613a",
         "channel": "call",
         "guide": {
           "observations": "5 report rows for 4 ledger entries. Repeated IDs: [2].",
@@ -274,7 +274,7 @@
             "passed": true
           },
           "stage": "Awaiting engineering and security review",
-          "digest": "d1b77744cdc4d5f33710cdf80a579f53bb485c6df5a6f723e75ec29166d5fe04",
+          "digest": "78bc1bd062f6e7a89df244cecfbee7d74936b45bea019d5ecdad953a754ddace",
           "workflow": {
             "id": "report",
             "version": "1.0.0",
@@ -295,7 +295,7 @@
               "idempotence",
               "rollback"
             ],
-            "policy_hash": "afc9d2c03e102400f4c874029820e7907c758ee57f03eb5f18f7ea07bd23f681"
+            "policy_hash": "3b1b1c0a61ec345dafa427cc5b996a1edf7288c2155e2ae75592ed997c6f1e1d"
           }
         }
       },
@@ -308,7 +308,7 @@
           "security",
           "reject"
         ],
-        "ticket": "1ddbb1d686714475ac4ef49b14f63ea8",
+        "ticket": "e3de0242ea884c0ca8b0fc432885613a",
         "channel": "call"
       },
       {
@@ -319,7 +319,7 @@
         "options": [
           "repeat"
         ],
-        "ticket": "1ddbb1d686714475ac4ef49b14f63ea8",
+        "ticket": "e3de0242ea884c0ca8b0fc432885613a",
         "channel": "call",
         "release": {
           "id": "report",
@@ -341,9 +341,9 @@
             "idempotence",
             "rollback"
           ],
-          "policy_hash": "afc9d2c03e102400f4c874029820e7907c758ee57f03eb5f18f7ea07bd23f681",
+          "policy_hash": "3b1b1c0a61ec345dafa427cc5b996a1edf7288c2155e2ae75592ed997c6f1e1d",
           "origin": "signed release",
-          "digest": "d1b77744cdc4d5f33710cdf80a579f53bb485c6df5a6f723e75ec29166d5fe04"
+          "digest": "78bc1bd062f6e7a89df244cecfbee7d74936b45bea019d5ecdad953a754ddace"
         }
       },
       {
@@ -378,7 +378,7 @@
         "options": [
           "process"
         ],
-        "ticket": "b4197c531ed447f39f33dd36561ba314",
+        "ticket": "6d2fdc1f71d84560acd0451f4f698a45",
         "channel": "call"
       },
       {
@@ -387,10 +387,10 @@
         "clip": "fixed",
         "reply": "The duplicate rows are gone. I checked the result against the original transactions.",
         "options": [],
-        "ticket": "b4197c531ed447f39f33dd36561ba314",
+        "ticket": "6d2fdc1f71d84560acd0451f4f698a45",
         "channel": "call",
         "strategy": "REUSE",
-        "release_digest": "d1b77744cdc4d5f33710cdf80a579f53bb485c6df5a6f723e75ec29166d5fe04",
+        "release_digest": "78bc1bd062f6e7a89df244cecfbee7d74936b45bea019d5ecdad953a754ddace",
         "verified": true,
         "tools": [
           "refresh_export",
@@ -432,7 +432,7 @@
         "options": [
           "process"
         ],
-        "ticket": "854d31fe1fd44c709d9ce4c6c5e0a3c7",
+        "ticket": "e3af34e7692043409872da6f2a15ccae",
         "channel": "call"
       },
       {
@@ -441,7 +441,7 @@
         "clip": "prevent",
         "reply": "Your account is unlocked. Repeated lockouts have been flagged for investigation.",
         "options": [],
-        "ticket": "854d31fe1fd44c709d9ce4c6c5e0a3c7",
+        "ticket": "e3af34e7692043409872da6f2a15ccae",
         "channel": "call",
         "strategy": "REUSE",
         "release_digest": null,
@@ -460,7 +460,7 @@
         "clip": "handoff",
         "reply": "I\u2019ll ask a support specialist to take over.",
         "options": [],
-        "ticket": "fed028ba051f45b4aaea9995119b2584",
+        "ticket": "bddab28ac23c45b48bf3379e68e53a25",
         "channel": "call"
       }
     ],

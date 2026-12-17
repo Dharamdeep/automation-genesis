@@ -1,22 +1,22 @@
 {
-  "id": "27a9022a4bad4646928c75333c90b555",
+  "id": "4436846d66064a81859a4a5d78fb7f2d",
   "channel": "console",
-  "created": "2026-12-17T05:46:33.998737+00:00",
+  "created": "2026-12-17T06:22:58.815430+00:00",
   "intent": "report",
   "strategy": "TRIAGE_AND_ESCALATE",
   "status": "Escalated",
   "verified": false,
   "events": [
     {
-      "ticket_id": "27a9022a4bad4646928c75333c90b555",
+      "ticket_id": "4436846d66064a81859a4a5d78fb7f2d",
       "intent": "report",
-      "timestamp": "2026-12-17T05:46:34.001731+00:00",
+      "timestamp": "2026-12-17T06:22:58.818568+00:00",
       "decision": "ALLOW",
       "inputs": {
         "tool": "diagnostics",
         "target": "Ari",
         "field": "id",
-        "idempotency_key": "27a9022a4bad4646928c75333c90b555/0",
+        "idempotency_key": "4436846d66064a81859a4a5d78fb7f2d/0",
         "policy_version": "2.0.0"
       },
       "outputs": {
@@ -40,24 +40,24 @@
           "rollback": "Discard a failed copy. If already published, restore the saved export and notify the reporting owner."
         }
       },
-      "hash": "b48678f408bd10e1c4df8762f7c108893694c4d604fc25e0440ab857b7e37b81"
+      "hash": "a1764d9ffa3efe0c1626a66618343c31a0feba1b525f37256d76882dfafe2810"
     },
     {
-      "ticket_id": "27a9022a4bad4646928c75333c90b555",
+      "ticket_id": "4436846d66064a81859a4a5d78fb7f2d",
       "intent": "report",
-      "timestamp": "2026-12-17T05:46:34.001932+00:00",
+      "timestamp": "2026-12-17T06:22:58.818815+00:00",
       "decision": "READ_ONLY",
       "inputs": {
         "strategy": "TRIAGE_AND_ESCALATE",
-        "ticket": "ded71f4a357f50f641dfd72fafe1f00c7379362aa868d43884eef0f0747491db",
-        "binding": "72b82210c098d0d360074ca3220e12ac241b128d8f055db3493719607375c658"
+        "ticket": "437fa01d7f47001708235a07977fb4f9871daa98fbb9bbab47f9005ac0b8e4ce",
+        "binding": "086c5e5a07135fcbd900d0c0342ebeb83317853ef90e51452a66b954456a22f1"
       },
       "outputs": {
         "verified": false,
         "snapshot": "d6cb1fe8aa015a04430d68d631a106722972b497c84d4c9277d457eb98e3d57f",
         "reason": "Read-only handoff for human investigation"
       },
-      "hash": "d92e6e229575f4b5447c895c79f580919ad003758d5d7ab5c318a7d972831dca"
+      "hash": "2d9d27977a6ae86a8b4d8571391b25e3949067d4eb47b9359cc2bbc128ad10a2"
     }
   ],
   "policy": "READ_ONLY",
@@ -136,7 +136,7 @@
     ],
     "on_failure": "restore_snapshot"
   },
-  "binding": "72b82210c098d0d360074ca3220e12ac241b128d8f055db3493719607375c658",
+  "binding": "086c5e5a07135fcbd900d0c0342ebeb83317853ef90e51452a66b954456a22f1",
   "handoff": {
     "hypothesis": "Possible export join duplication",
     "confidence": 0.6,
@@ -230,5 +230,5 @@
       }
     ]
   },
-  "elapsed": 0.0038362649938790128
+  "elapsed": 0.003930634004063904
 }

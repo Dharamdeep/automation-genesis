@@ -12,6 +12,4 @@ agents:
   report: [unique, refresh_export, diagnostics, probe]
   unknown: [diagnostics]
 approval: [grant, recover, unique]
-playbooks:
-  unlock: [unlock]
-  recover: [recover]
+initial_digest: '7ae5a21f2c79f2fc7144f804d22d7c73fed61c87ee7ab91b1851fcf7aea7245b'

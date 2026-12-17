@@ -36,7 +36,7 @@ class Policy(Strict):
     roles: dict[str, list[Tool]]
     agents: dict[str, list[Tool]]
     approval: list[Tool]
-    playbooks: dict[str, list[Tool]]
+    initial_digest: str = Field(pattern=r"^[0-9a-f]{64}$")
 
 
 class Call(Strict):

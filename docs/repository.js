@@ -1,8 +1,8 @@
 (()=>{
  const by=id=>document.getElementById(id)
  const catalog=[
- ['Identity','CRM unlock','Prebuilt · v2.0.0','Verify the account owner, unlock CRM and check sign-in status.','Automatic after verification','reuse'],
- ['Application','Cache recovery','Prebuilt · v2.0.0','Restore the cache service and check its health.','Approval per ticket','cache'],
+ ['Identity','CRM unlock','From history · v2.0.0','Verify the account owner, unlock CRM and check sign-in status.','Automatic after verification','reuse'],
+ ['Application','Cache recovery','From history · v2.0.0','Restore the cache service and check its health.','Approval per ticket','cache'],
  ['Access','Finance access','Composed · policy v2.0.0','Check the employee profile, policy and current permissions before granting access.','Approval per ticket','compose'],
  ['Engineering','Build a repair','Offline agent','Try alternative repairs on copied reports. Reject drafts that lose sales or hide conflicting records.','Engineering + Security','build'],
  ['Data','Duplicate report','Agent workflow','Remove identical copies and reconcile every row against the ledger. Stop on conflicting records.','Missing','build'],
@@ -78,4 +78,39 @@
   render()
  })
  render()
+})()
+
+;(async()=>{
+ const get=id=>document.getElementById('seed'+id)
+ const buttons=[...document.querySelectorAll('.seedSteps button')]
+ try{
+  const evidence=await fetch(window.genesisLive?'desk/initial':'evidence/initial.json').then(r=>{
+   if(!r.ok)throw Error('Unavailable')
+   return r.json()
+  })
+  const {unlock,recover}=evidence.workflows
+  const pages=[
+   [(window.genesisLive?'Live build':'Recorded build')+' · 0 workflows',evidence.tickets+' tickets reviewed',
+    'CRM lockouts · '+unlock.passed+' manual unlocks',
+    'Cache incidents · '+recover.passed+' manual restarts',
+    'The agent looks for at least two matching manual resolutions. It excludes failed and reopened cases, and only considers issues it can map to permitted tools.'],
+   ['2 candidates · 0 approved','Can the agent reproduce each fix?',
+    'CRM unlock · '+unlock.passed+' of '+unlock.passed+' checks passed',
+    'Cache recovery · '+recover.passed+' of '+recover.passed+' checks passed',
+    'The agent selects a permitted action and tests it on synthetic data for each qualifying case. It checks that the intended change worked and unrelated records stayed intact.'],
+   ['2 approved workflows · v'+evidence.version,'Ready for incoming tickets',
+    'CRM unlock · Automatic after verification',
+    'Cache recovery · Approval on every ticket',
+    'The demo simulates reviewer approval. The engine loads only the exact build listed in its policy. A new report repair still needs separate Engineering and Security approval.']
+  ]
+  function show(i){
+   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+   ;['Count','Title','CRM','Cache','Summary'].forEach((id,j)=>get(id).textContent=pages[i][j])
+   get('Next').textContent=['See the tests →','View approval →','Open repository →'][i]
+   get('Next').onclick=()=>{if(i===2)location.hash='repository';else show(i+1)}
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>show(i))
+  show(0)
+  get('Next').disabled=false
+ }catch{get('Title').textContent='Build evidence unavailable. Refresh to retry.'}
 })()

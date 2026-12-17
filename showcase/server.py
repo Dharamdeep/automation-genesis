@@ -17,7 +17,9 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import Field
 from starlette.concurrency import run_in_threadpool
 
+from app.bootstrap import ARTIFACT, approved, build
 from app.intake import Channel
+from app.policy import digest, load
 from app.runtime import Strict
 
 from .session import ROOT, SAMPLES, Session
@@ -72,6 +74,18 @@ def lookup(token: str) -> Session:
         raise HTTPException(404, "Session expired. Start a new case.")
     sessions[token] = (time.monotonic(), session)
     return session
+
+
+@app.get("/desk/initial")
+def initial_build():
+    candidate = build(ARTIFACT.with_name("history.csv").read_bytes())
+    policy = load()
+    if digest(candidate) != policy.initial_digest or set(approved(policy)) != {
+        "unlock",
+        "recover",
+    }:
+        raise HTTPException(409, "Build requires review")
+    return candidate
 
 
 @app.get("/desk/config")

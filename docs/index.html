@@ -6,17 +6,31 @@
 <section class="hero">
 <div><small>Automation Genesis · L1 support</small>
 <h1>The automation engine that builds <em>its own automations.</em></h1>
-<p>Genesis starts with two approved workflows in its repository — CRM unlock and cache recovery. It studies past tickets to spot recurring issues these fixes miss. For duplicate reports, its agent uses past cases to build and test a new repair offline.</p>
-<p class="example"><strong>Call, web, chat or email.</strong> Genesis reuses approved fixes or combines existing steps. Once Engineering and Security approve the new repair, Genesis adds it to the repository and runs it automatically on matching tickets.</p>
-<a class="primary" id="showBuild" href="#contact">Watch the agent build →</a> <a class="secondary" href="#repository">Explore repository</a></div>
+<p>Genesis builds its first automation repository from past support tickets. Its agent finds recurring issues, turns successful fixes into workflows using existing tools, and tests them offline. Reviewers decide which workflows go live.</p>
+<p class="example"><strong>Call, web, chat or email.</strong> Genesis reuses approved fixes or combines existing steps. When a fix is missing, the agent builds and tests a new one for approval and future reuse.</p>
+<a class="primary" id="showBuild" href="#contact">Watch the agent build →</a> <a class="secondary" href="#initial">See the first build</a></div>
 <div class="art"><span>1 · Reuse</span><span>2 · Compose</span><span>3 · Agent builds offline</span><img src="genesis.webp" alt="Two connected loops for operations and engineering" width="1800" height="1500"></div>
+</section>
+<section id="initial">
+<small>Before the first ticket · Synthetic history</small>
+<h2>From past fixes to a working repository</h2>
+<p>Genesis starts with an empty library and a set of permitted tools. Follow the first build to see how past resolutions become reusable workflows.</p>
+<div class="seedPanel">
+<div class="seedSteps"><button>1 · Find patterns</button><button>2 · Build and test</button><button>3 · Review and release</button></div>
+<div id="seedBody" aria-live="polite">
+<small id="seedCount"></small><h3 id="seedTitle">Reading the recorded build…</h3>
+<div class="seedExamples"><div id="seedCRM"></div><div id="seedCache"></div></div>
+<p id="seedSummary"></p></div>
+<button id="seedNext" class="primary" disabled>Next →</button>
+<a href="evidence/history.csv" download>Sample tickets ↓</a> <a href="evidence/initial.json" download>Build evidence ↓</a>
+</div>
 </section>
 <section id="architecture">
 <small>How Genesis works · Four layers</small>
 <h2>One support process across four channels</h2>
-<p>Before a new ticket arrives, the team can see which fixes to prepare. When a request comes in, Genesis checks what it can safely run.</p>
+<p>Every new request follows the same checks. Genesis starts with the workflows that passed review and flags recurring problems for prevention.</p>
 <div class="flow">
-<div class="prep"><div><small>Ticket history</small>Which issues keep coming back?</div><b aria-hidden="true">→</b><div><small>Approved repository</small>Which fixes are ready to run?</div><b aria-hidden="true">→</b><div><small>Gaps to address</small><a href="#intelligence">Explore historical patterns →</a></div></div>
+<div class="prep"><div><small>Past tickets</small>Successful manual fixes</div><b aria-hidden="true">→</b><div><small>Agent builds offline</small>Assemble and test workflows</div><b aria-hidden="true">→</b><div><small>Human review</small><a href="#repository">Open approved repository →</a></div></div>
 <div class="entry">Call &nbsp; · &nbsp; Web &nbsp; · &nbsp; Chat &nbsp; · &nbsp; Email <b>→</b> Verify the request</div>
 <div class="routes">
 <article><small>01 &nbsp; Reuse</small><h3>Already have a fix?</h3>
@@ -45,7 +59,7 @@
 <section id="repository">
 <small>Automation repository · Interactive prototype</small>
 <h2>What can Genesis fix today?</h2>
-<p>Start with two approved workflows. Select Engineering to build a third, then follow the duplicate report from review to automatic reuse.</p>
+<p>The first build produced CRM unlock and cache recovery. Select Engineering to see how a duplicate report becomes the third approved workflow.</p>
 <div class="repoShell">
 <div class="repoTop"><div><strong id="repoCount">2</strong> approved workflows</div><div>Report repair &nbsp; <b id="repoStatus" aria-live="polite">Missing</b></div></div>
 <div id="repoList" role="group" aria-label="Specialties"></div>

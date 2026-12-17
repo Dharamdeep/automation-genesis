@@ -1,63 +1,63 @@
 {
-  "id": "32e16d12f0a742698a03bfd8c4c6d5dd",
+  "id": "fe78b99323de45838896e9bb173b7c6f",
   "channel": "console",
-  "created": "2026-12-17T05:46:34.021816+00:00",
+  "created": "2026-12-17T06:22:58.837455+00:00",
   "intent": "report",
   "strategy": "REUSE",
   "status": "Closed",
   "verified": true,
   "events": [
     {
-      "ticket_id": "32e16d12f0a742698a03bfd8c4c6d5dd",
+      "ticket_id": "fe78b99323de45838896e9bb173b7c6f",
       "intent": "report",
-      "timestamp": "2026-12-17T05:46:34.025864+00:00",
+      "timestamp": "2026-12-17T06:22:58.841200+00:00",
       "decision": "ALLOW",
       "inputs": {
         "tool": "refresh_export",
         "target": "Ari",
         "field": "id",
-        "idempotency_key": "32e16d12f0a742698a03bfd8c4c6d5dd/0",
+        "idempotency_key": "fe78b99323de45838896e9bb173b7c6f/0",
         "policy_version": "2.0.0"
       },
       "outputs": {
         "snapshot": "b9375d3a5d339212592167014dd4037cdaa975ba48088bf876e0caf350b8994c"
       },
-      "hash": "48dd63b58bae8396315844a7b11ceb54c0366e382cbe76e06e2d8e2570a830cd"
+      "hash": "87fdce7d1e7fa62eed48203b2d23f779f1b2844c65ea660020d97a93d4db1112"
     },
     {
-      "ticket_id": "32e16d12f0a742698a03bfd8c4c6d5dd",
+      "ticket_id": "fe78b99323de45838896e9bb173b7c6f",
       "intent": "report",
-      "timestamp": "2026-12-17T05:46:34.026040+00:00",
+      "timestamp": "2026-12-17T06:22:58.841419+00:00",
       "decision": "ALLOW",
       "inputs": {
         "tool": "probe",
         "target": "Ari",
         "field": "id",
-        "idempotency_key": "32e16d12f0a742698a03bfd8c4c6d5dd/1",
+        "idempotency_key": "fe78b99323de45838896e9bb173b7c6f/1",
         "policy_version": "2.0.0"
       },
       "outputs": {
         "verified": true,
         "snapshot": "b9375d3a5d339212592167014dd4037cdaa975ba48088bf876e0caf350b8994c"
       },
-      "hash": "57c27ab52742c5d270e1522d2f2989c270c59695721920fd3a6b698d9ad6b972"
+      "hash": "5fed41c6f54a40d66295b031803bcd23eeb28cf3dea026fb07fc489d1d197e44"
     },
     {
-      "ticket_id": "32e16d12f0a742698a03bfd8c4c6d5dd",
+      "ticket_id": "fe78b99323de45838896e9bb173b7c6f",
       "intent": "report",
-      "timestamp": "2026-12-17T05:46:34.026091+00:00",
+      "timestamp": "2026-12-17T06:22:58.841478+00:00",
       "decision": "ALLOW",
       "inputs": {
         "strategy": "REUSE",
-        "ticket": "ad3587fa2c4ccb73b76a27feaf633366f6ed42308220d1041cb3c8763ba11777",
-        "binding": "e471200ab796444eeeb9a62f87ebb04e082cbc5b6c30d8a9fd6f9d3279df4d6f"
+        "ticket": "c633f5656874b3e151a534f8ec90e10a7aeb284323b334df6529f443d2356dbb",
+        "binding": "c0e02caa6aee1070b4b891c41e8151b99a4708c1c25e8aec1b0ed086c31fd647"
       },
       "outputs": {
         "verified": true,
         "snapshot": "b9375d3a5d339212592167014dd4037cdaa975ba48088bf876e0caf350b8994c",
         "reason": "Independent state check passed"
       },
-      "hash": "6c4748c0bd09b025dc0c63c203fb62d2a1cb5491ba179ca228ecdc5e09d5aad8"
+      "hash": "6de6b4abf7aacc275860a289866b0801a31ba8c404e87fc6a1fa0c2cb8d01636"
     }
   ],
   "policy": "ALLOW",
@@ -127,7 +127,7 @@
     ]
   },
   "version": "1.0.0",
-  "release_digest": "791b6a34cebccc3f54630b1114a6f4300fd87df1d2689e4b1898a21339b3eeb4",
+  "release_digest": "88eeb961718a2237042e4aba05fec6fc55850076818602ff3cee1489b45b722a",
   "plan": {
     "steps": [
       {
@@ -138,7 +138,7 @@
     ],
     "on_failure": "restore_snapshot"
   },
-  "binding": "e471200ab796444eeeb9a62f87ebb04e082cbc5b6c30d8a9fd6f9d3279df4d6f",
+  "binding": "c0e02caa6aee1070b4b891c41e8151b99a4708c1c25e8aec1b0ed086c31fd647",
   "response": "Independent state check passed",
   "after": {
     "id": "demo",
@@ -201,5 +201,5 @@
       }
     ]
   },
-  "elapsed": 0.004289154996513389
+  "elapsed": 0.004038936996948905
 }

@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from pydantic import Field
 
 from .adapters import MockServices
+from .bootstrap import approved as approved_initial
 from .export import ExportPlan, guidance, refresh
 from .policy import WRITES, Call, HumanHandoffPacket, Workflow, digest, load
 from .release import active
@@ -12,7 +13,7 @@ from .repository import Store
 from .repository import connect as connect
 from .runtime import Strict, classify, verify
 from .sidecar import gate
-from .tools import repair
+from .tools import apply_initial, repair
 
 
 def now() -> str:
@@ -45,10 +46,7 @@ def get(db: Store, kind: str, key: str | None = None) -> dict | list:
 
 def registry() -> dict:
     p = load()
-    result = {
-        k: dict(id=k, steps=v, version=p.version, origin="prebuilt")
-        for k, v in p.playbooks.items()
-    }
+    result = approved_initial(p)
     released = active()
     if released:
         result["report"] = released
@@ -148,10 +146,8 @@ def process(db: Store, key: str, approval: str | None = None) -> dict:
                 case "grant":
                     if context["right"] not in context["rights"]:
                         s["crm"]["permissions"].append(context["right"])
-                case "unlock":
-                    s["crm"]["locked"] = False
-                case "recover":
-                    s["ops"].update(service="running", healthy=True, cache=0)
+                case "unlock" | "recover":
+                    apply_initial(call.tool, s)
                 case "refresh_export":
                     if k != "report" or reg[k].get("origin") != "signed release":
                         raise ValueError("Missing approved export release")

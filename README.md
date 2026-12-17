@@ -43,7 +43,7 @@ Run `python -m scripts.capture` in a clean development environment to regenerate
 
 ## Scope
 
-This is a reference implementation with a single simulated principal, SQLite and a fixed catalog. The factory currently supports one new report workflow. The offline agent searches a bounded set of export transformations. Optional Ollama can rank the choices. The historical miner uses recorded escalations and supplied outcome labels. It does not ingest an enterprise ticket archive directly.
+This is a reference implementation with a single simulated principal, SQLite and a history-derived catalog of permitted actions. The factory currently supports one new report workflow. The offline agent searches a bounded set of export transformations. Optional Ollama can rank the choices. The historical miner uses recorded escalations and supplied outcome labels. It does not ingest an enterprise ticket archive directly.
 
 Before making a staffing projection, measure verified resolutions without intervention, reopen rates, handling time saved after review, adverse changes and escalation quality against a representative baseline. Site estimates and fixture scores are illustrative.
 
@@ -66,3 +66,9 @@ In the dashboard, open **Loop 3 · Intelligence** and choose a CSV matching the 
 [Try a call, web form, chat or email](https://dharamdeep.github.io/automation-genesis/#contact). GitHub Pages plays a recorded walkthrough. The local desk transcribes speech with Vosk and executes the workflows in a private sandbox. The local dashboard takes final transcripts or text and preserves the channel through Loop 1. See the [contact contract and pilot sequence](docs/architecture.md#omnichannel-intake-before-loop-1). No telephony, live inbox or identity provider is connected.
 
 ![Contact walkthrough](docs/contact.png)
+
+## Build the first automation repository
+
+Run `python -m app.bootstrap docs/evidence/history.csv candidate.json` with a fresh output filename. The builder starts empty. It requires two distinct manual cases per supported resolution, excludes failed or reopened cases, and tests permitted actions on synthetic fixtures. The sample yields four CRM checks and two cache checks. The two-case threshold is illustrative. No source code or new tool is generated.
+
+Compare the output with `docs/evidence/initial.json`. The included demo simulates approval with a pinned digest. For a changed build, review the evidence and tests independently before replacing that artifact and updating `initial_digest` in `policies/l1.yaml` through protected review. A missing or mismatched artifact yields no initial workflows. The pin is a configuration trust boundary, not an identity signature. Policy changes require re-signing previously signed report releases. Keep raw customer records outside docs. The website replays the bundled build and never changes policy.

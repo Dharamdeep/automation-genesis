@@ -20,6 +20,13 @@ with sync_playwright() as p:
     page.goto(f"http://127.0.0.1:{server.server_port}")
 
     page.wait_for_selector("#cxChannels button")
+    page.wait_for_selector("#seedNext:enabled")
+    assert "0 workflows" in page.inner_text("#seedCount").lower()
+    page.click("#seedNext")
+    assert "4 of 4" in page.inner_text("#seedCRM")
+    assert "2 of 2" in page.inner_text("#seedCache")
+    page.click("#seedNext")
+    assert "2 approved" in page.inner_text("#seedCount").lower()
     page.evaluate(
         "() => { window.Audio=class{play(){return Promise.reject()} pause(){}} }"
     )

@@ -53,7 +53,7 @@
     "passed": true
   },
   "stage": "Awaiting engineering and security review",
-  "digest": "791b6a34cebccc3f54630b1114a6f4300fd87df1d2689e4b1898a21339b3eeb4",
+  "digest": "88eeb961718a2237042e4aba05fec6fc55850076818602ff3cee1489b45b722a",
   "workflow": {
     "id": "report",
     "version": "1.0.0",
@@ -74,6 +74,6 @@
       "idempotence",
       "rollback"
     ],
-    "policy_hash": "afc9d2c03e102400f4c874029820e7907c758ee57f03eb5f18f7ea07bd23f681"
+    "policy_hash": "3b1b1c0a61ec345dafa427cc5b996a1edf7288c2155e2ae75592ed997c6f1e1d"
   }
 }
