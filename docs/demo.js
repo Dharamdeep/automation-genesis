@@ -120,11 +120,3 @@ $('scenario').onchange=()=>choose(+$('scenario').value)
 $('process').onclick=run
 registry();choose(2)
 function el(tag,text,parent){let x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
-const inputs=['L1 engineers','Cost per year / engineer ($)','Annual tickets','Minutes / ticket','Autonomous (%)','Realizable (%)','Annual operations ($)','Initial investment ($)'].map((s,i)=>{
- let input=el('input','',el('label',s,$('inputs')));input.type='number';input.min=0;input.max=[4,5].includes(i)?100:1e10;input.value=[2000,50000,6000000,15,45,60,500000,1000000][i];input.oninput=calculate;return input});
-function calculate(){
- const [n,c,v,t,a,r,o,b]=inputs.map(x=>Math.max(0,Math.min(+x.max,+x.value)));
- let auto=v*a/100,h=auto*t/60,f=Math.min(n,h/1800)*r/100,g=f*c,net=g-o;
- $('outputs').replaceChildren();
- for(const [s,v] of Object.entries({'Autonomous tickets':auto,'Hours avoided':h,'Capacity (FTE)':f,'Gross / year ($)':g,'Net / year ($)':net,'Payback (months)':net>0?12*b/net:'No payback'}))el('span',v.toLocaleString('en-US',{maximumFractionDigits:1}),el('div',s,$('outputs')))}
-calculate();

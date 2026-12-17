@@ -31,7 +31,8 @@ with sync_playwright() as p:
         page.click("#walkNext")
     assert page.inner_text("#walkCount").startswith("2")
     page.click("#views button:last-child")
-    assert "capacity" in page.inner_text("#suggestions")
+    assert "First build" in page.inner_text("#suggestions")
+    assert not page.locator('#value, a[href="#value"]').count()
     page.click("#views button:first-child")
     page.fill("#finder input", "duplicate report")
     page.press("#finder input", "Enter")
@@ -131,8 +132,6 @@ with sync_playwright() as p:
     assert "CLOSED" in page.inner_text("#status")
     page.click("#reset")
     assert page.inner_text("#count") == "2"
-    page.locator("#inputs input").nth(4).fill("0")
-    assert "No payback" in page.inner_text("#outputs")
     for width in [1440, 1024, 820, 390, 320]:
         page.set_viewport_size({"width": width, "height": 900})
         for id in ["known", "novel", "combine", "repeatFix"]:

@@ -10,7 +10,6 @@
  ['Repair a duplicate report','contact','build','agent engineering new fix duplicate sales'],
  ['Explore ticket history','intelligence','','past patterns analytics prevention prevent recurring'],
  ['View architecture','architecture','','layers process diagram'],
- ['Estimate capacity','value','','cost savings roi fte calculator'],
  ['First build','initial','','bootstrap historical'],
  ['Approved repository','repository','','library workflow cache'],
  ['Support desk','contact','','email call voice phone web portal chat'],
@@ -39,7 +38,7 @@
  const intro=document.querySelector('#intro'),defaultCopy=intro.textContent
  views.forEach((button,i)=>button.onclick=()=>{
   mode=i;views.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
-  intro.textContent=i?'Compare recurring issues, see how workflows pass review and estimate how much time your team could save. The examples use synthetic data.':defaultCopy
+  intro.textContent=i?'Compare recurring issues and see how workflows pass review. The examples use synthetic data.':defaultCopy
   field.value='';search()
  })
  search()
