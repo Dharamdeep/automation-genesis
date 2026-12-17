@@ -20,6 +20,13 @@ with sync_playwright() as p:
     page.goto(f"http://127.0.0.1:{server.server_port}")
 
     page.wait_for_selector("#cxChannels button")
+    page.click("#views button:last-child")
+    assert "capacity" in page.inner_text("#suggestions")
+    page.click("#views button:first-child")
+    page.fill("#finder input", "duplicate report")
+    page.press("#finder input", "Enter")
+    assert page.input_value("#cxExample") == "build"
+    page.fill("#finder input", "")
     page.wait_for_selector("#seedNext:enabled")
     assert "0 workflows" in page.inner_text("#seedCount").lower()
     page.click("#seedNext")
