@@ -12,6 +12,7 @@ from src.intelligence import live
 from src.skill_factory.miner import mine
 
 from . import engine as core
+from .intake import Contact, Decision, decide_contact, receive
 from .runtime import Strict
 
 app = FastAPI(title="Automation Genesis")
@@ -122,3 +123,13 @@ def state() -> dict:
 @app.get("/intelligence")
 def intelligence() -> dict:
     return {"outcomes": live(call(core.get, "executions")), "registry": core.registry()}
+
+
+@app.post("/contacts")
+def contact(item: Contact):
+    return call(receive, item)
+
+
+@app.post("/contacts/{key}/simulate-confirmation")
+def confirm_contact(key: str, decision: Decision):
+    return call(decide_contact, key, decision)

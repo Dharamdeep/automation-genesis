@@ -1,0 +1,20 @@
+#contact{background:linear-gradient(170deg,#fff,#f4f2ff)}
+.cxFrame{border:1px solid #dedbf2;background:white;padding:12px;border-radius:30px;box-shadow:0 22px 54px #30277312}
+#cxChannels,.cxGrid{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}
+#cxChannels button{padding:12px 0;border-radius:18px;color:#41386c;background:#f5f4fb;margin:0}
+#cxChannels button[aria-pressed=true]{background:#341899;color:white}
+.cxGrid{grid-template-columns:1fr 1.15fr;margin-top:12px}
+.cxGrid>div{min-width:0;padding:clamp(16px,3vw,42px);border-radius:22px}
+.cxAgent{background:radial-gradient(ellipse at 10% 0,#6334ba,transparent 70%),#181437;color:white}
+.cxAgent small{color:#8afde6}
+.cxAgent h3{line-height:1.24;letter-spacing:-.6px;font-size:clamp(22px,2vw,31px);margin:18px 0}
+.cxAgent p{font-size:14px;color:#e1dcff}
+.cxWave{display:flex;gap:4px;align-items:center;height:68px;margin-top:18px}
+.cxWave i{flex:1;background:linear-gradient(#8dffe6,#b599ff);border-radius:12px}
+#cxOutcome{color:#382886;margin-bottom:14px}
+.cxPanel label{font-weight:bold}
+#contact button[hidden],#cxVoice[hidden]{display:none}
+#contact button:disabled{opacity:.6}
+#contact button{white-space:normal}
+@media(max-width:760px){.cxGrid{grid-template-columns:1fr}#cxChannels button{font-size:14px}.cxWave{height:38px}}
+@media(prefers-reduced-motion:no-preference){.listening i{animation:voice .55s ease-in-out infinite alternate}@keyframes voice{to{transform:scaleY(.25)}}}

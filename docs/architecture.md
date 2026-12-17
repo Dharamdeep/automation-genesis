@@ -64,3 +64,31 @@ The offline engine compares adjacent equal windows ending on the selected day. C
 Rank groups by human minutes. Failures or reopens take priority within a group. Rising volume with at least three current tickets prompts a cause review. A remaining known gap with at least three tickets goes to offline review. Manual handling of covered cases prompts an adoption check. All thresholds are illustrative. Higher counts can reflect changes in demand or missing observations. No causal diagnosis, automatic policy change or deployment occurs.
 
 The dashboard shares a session-local advisory queue with the Offline factory tab. Export it for human routing. Changing the file replaces this analysis. The aggregate export excludes raw summaries and ticket IDs. Protect service and resolution names as potentially sensitive. The browser site only reads the precomputed synthetic report.
+
+## Omnichannel intake before Loop 1
+
+The local API accepts one final customer message per event. The dashboard's Contact intake tab uses the same contract. The public site has an independent, simulated client with optional browser speech playback and recognition. The browser may send speech to a recognition provider. Use fictional data only. Typed examples bypass the speech-quality check.
+
+| Source | Input to a production adapter | Safeguard |
+|---|---|---|
+| Call | Final customer utterance, recognition confidence and consent evidence | Separate speakers, discard partial transcripts, offer a person and keypad fallback |
+| Web | Explicitly submitted support form | Bind to a trusted session and recheck account scope |
+| Chat | Confirmed customer turn and conversation reference | Exclude agent messages and bot replies |
+| Email | New message body and provider event ID | Exclude quoted threads, attachments and automatic replies. Verify through a signed-in portal |
+
+Try POST /contacts with a synthetic body.
+
+```json
+{"channel":"call","event_id":"test-001","consent":true,"confidence":0.98,"message":"My CRM account is locked"}
+```
+
+Review the proposed summary. A human request, missing call consent, missing or low speech confidence, restricted wording or an unsupported phrase produces a handoff. The example 0.90 threshold is illustrative. Full phrases map to four canned intents. Call transcripts and sender details are excluded from saved contact records.
+
+For a reviewed draft only, POST /contacts/{id}/simulate-confirmation with {"confirmed":true,"simulated_identity_check":true}. The response contains a ticket_id for POST /tickets/{ticket_id}/process. The confirmation step creates a synthetic ticket only. Processing still uses the normal policy gate. Repeated provider event IDs within a channel reuse the original contact. Cross-channel case matching requires separate identity and case checks.
+
+### Pilot sequence
+
+1. Begin in agent-assist mode. Connect a test contact-centre queue to consent-aware speech recognition. Keep the human agent responsible for decisions. Provide a human route before transcription. On refusal or provider failure route directly without collecting audio.
+2. Use authenticated, replay-protected adapters and sanitize all transcripts and logs. Replace simulated identity with short-lived server-validated proof tied to the case, user, target and proposed action. Never accept caller ID, an email sender or a client flag as identity. Keep this demo service isolated.
+3. Write reviewed summaries and handoff reasons to the sandbox ITSM queue. Pass the case reference to a human agent. Link contacts only after verifying ownership and obtaining confirmation. Send results through a verified channel.
+4. Compare a human-led queue with a limited voice-first trial. Track incorrect routing, transfer completion, repeat contact within seven days, verified first-contact resolution, human handling minutes and customer satisfaction by channel and language. Review failures before expanding. No unattended financial or privileged changes.

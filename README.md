@@ -51,3 +51,9 @@ python -m src.intelligence docs/evidence/history.csv --end 2026-05-30 --days 30 
 In the dashboard, open **Loop 3 · Intelligence** and choose a CSV matching the sample schema. Set the last complete day. Review aggregate trends and workflow versions, then open **Offline factory** to export the advisory queue. Keep private incident data outside the checkout. See [the method and limitations](docs/architecture.md).
 
 ![Effort ranking and recommended review](docs/intelligence.png)
+
+## Contact centre intake
+
+[Try a call, web form, chat or email](https://dharamdeep.github.io/automation-genesis/#contact). The browser offers optional speech playback and recognition where supported. The local dashboard takes final transcripts or text and preserves the channel through Loop 1. See the [contact contract and pilot sequence](docs/architecture.md#omnichannel-intake-before-loop-1). No telephony, live inbox or identity provider is connected.
+
+![Contact walkthrough](docs/contact.png)

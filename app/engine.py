@@ -86,6 +86,7 @@ def process(db: Store, key: str, approval: str | None = None) -> dict:
         target = t["target"]
         e = dict(
             id=key,
+            channel=t.get("channel", "console"),
             created=now(),
             intent=k,
             strategy="BLOCK",

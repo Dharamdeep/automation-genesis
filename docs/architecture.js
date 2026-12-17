@@ -6,7 +6,7 @@
  'Find gaps':'Check service, issue and resolution against approved capabilities. Unknown combinations require review.',
  'Prevent repeats':'Rising demand can justify fixing a recurring cause even when the automation succeeds.',
  'Recommend':'A human decides whether to investigate, improve adoption or propose offline development. No workflow changes automatically.',
- 'Ticket intake':'Capture the request and check its owner. Policy, freezes and major incidents can stop automation.',
+ 'Ticket intake':'Calls, web forms, chats and emails share a case format. Confirm the issue and verify the account separately. Policy, freezes and major incidents can stop automation.',
  'Registry':'Look up an approved, versioned workflow. Unreleased drafts never appear here.',
  'Reuse':'Run a certified CRM unlock. The execution path cannot add a new tool.',
  'Compose':'Order existing Finance tools by their declared dependencies. A grant requires a separate human decision.',

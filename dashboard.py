@@ -45,7 +45,7 @@ for col, label, v in zip(
     strict=True,
 ):
     col.metric(label, v)
-ops, review, factory, registry, audit, analytics, intelligence = st.tabs(
+ops, review, factory, registry, audit, analytics, intelligence, intake = st.tabs(
     [
         "Operations",
         "Approvals",
@@ -54,6 +54,7 @@ ops, review, factory, registry, audit, analytics, intelligence = st.tabs(
         "Evidence",
         "Outcomes",
         "Loop 3 · Intelligence",
+        "Contact intake",
     ]
 )
 with ops:
@@ -238,3 +239,51 @@ with intelligence:
             st.json(report)
     except ValueError as error:
         st.error(str(error))
+
+with intake:
+    import uuid
+
+    st.subheader("One support queue · Synthetic contacts")
+    st.caption(
+        "Use examples only. Paste a final speech transcript for calls. This console simulates identity checks and does not answer phones."
+    )
+    with st.form("contact"):
+        channel = st.selectbox("Channel", ["call", "web", "chat", "email"])
+        body = st.text_area(
+            "Contact message", "My CRM account is locked", max_chars=800
+        )
+        consent = st.checkbox("Caller opted into transcription")
+        confidence = st.slider("Speech recognition confidence", 0.0, 1.0, 0.97)
+        if st.form_submit_button("Review contact") and body.strip():
+            st.session_state.draft = request(
+                "/contacts",
+                dict(
+                    channel=channel,
+                    event_id=uuid.uuid4().hex,
+                    message=body,
+                    confidence=confidence,
+                    consent=consent,
+                ),
+            )
+    item = st.session_state.get("draft")
+    if item:
+        st.write(item["channel"], item["summary"], item["reason"])
+        if item["status"] == "Review":
+            ok = st.checkbox("Simulate secure identity check", key=item["id"])
+            submit = st.button("Confirm and create ticket", disabled=not ok)
+            if submit or st.button("Hand off to human"):
+                st.session_state.draft = request(
+                    "/contacts/" + item["id"] + "/simulate-confirmation",
+                    dict(confirmed=submit, simulated_identity_check=ok),
+                )
+                st.rerun()
+        if item["status"] == "Submitted" and st.button("Process through Loop 1"):
+            request("/tickets/" + item["ticket_id"] + "/process", {})
+            st.rerun()
+    st.write("Processed tickets by channel")
+    st.json(
+        {
+            ch: sum(e.get("channel", "console") == ch for e in runs)
+            for ch in ["call", "web", "chat", "email", "console"]
+        }
+    )

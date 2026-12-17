@@ -1,4 +1,4 @@
-"""Local Chromium regression for both simulated loops."""
+"""Local Chromium regression for omnichannel intake and the three loops."""
 
 import os
 from functools import partial
@@ -19,6 +19,24 @@ with sync_playwright() as p:
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.goto(f"http://127.0.0.1:{server.server_port}")
 
+    for channel in range(4):
+        page.locator("#cxChannels button").nth(channel).click()
+        page.select_option("#cxExample", index=1)
+        for _ in range(3):
+            page.click("#cxNext")
+        assert page.input_value("#scenario") == "2"
+        assert "policy" in page.inner_text("#cxOutcome")
+    page.locator("#cxChannels button").first.click()
+    for index in (3, 4, 5):
+        page.select_option("#cxExample", index=index)
+        page.click("#cxNext")
+        assert "handoff" in page.inner_text("#cxOutcome")
+    page.select_option("#cxExample", index=0)
+    page.click("#cxNext")
+    page.fill("#cxMessage", "Please do not unlock the account")
+    page.click("#cxNext")
+    assert "handoff" in page.inner_text("#cxOutcome")
+    page.click("#cxAgain")
     page.wait_for_selector("#hList button")
     assert "140 min" in page.locator("#hList button").first.inner_text()
     page.select_option("#hMetric", "tickets")
@@ -85,6 +103,17 @@ with sync_playwright() as p:
             assert page.evaluate("document.documentElement.scrollWidth") <= width
         page.locator("#offline button").last.click()
         assert page.inner_text("#focusName") == "Release"
+    assert not errors, errors
+    page.add_init_script("""window.SpeechRecognition = class {
+      abort() {}
+      start() {this.onresult({results:[{isFinal:true,0:{transcript:'My CRM account is locked',confidence:window.testConfidence}}]})}
+    }""")
+    page.reload()
+    for confidence, expected in [(0.96, "Please confirm"), (0.3, "Uncertain speech")]:
+        page.evaluate("v => window.testConfidence=v", confidence)
+        page.click("#cxAgain")
+        page.click("#cxMic")
+        assert expected in page.inner_text("#cxOutcome")
     assert not errors, errors
     browser.close()
 server.shutdown()
