@@ -34,12 +34,13 @@ with sync_playwright() as p:
     for button in page.locator("#views button").all():
         button.click()
         links = page.locator("#suggestions a")
-        assert links.count() == 5
+        assert links.count() == 3
         for link in links.all():
             assert page.locator(link.get_attribute("href")).count() == 1
     assert "First build" in page.inner_text("#suggestions")
     assert not page.locator('#value, a[href="#value"]').count()
     page.click("#views button:first-child")
+    assert page.inner_text("#explore h2") == "Find a demo"
     assert page.locator("#explore input").count() == 0
     page.locator("#suggestions a", has_text="Repair a duplicate report").click()
     assert page.input_value("#cxExample") == "build"

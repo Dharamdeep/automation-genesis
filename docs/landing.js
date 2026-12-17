@@ -5,16 +5,12 @@
   [
    ['Unlock CRM','contact','reuse'],
    ['Request Finance access','contact','compose'],
-   ['Repair a duplicate report','contact','build'],
-   ['Support desk','contact'],
-   ['Workflow simulator','demo']
+   ['Repair a duplicate report','contact','build']
   ],
   [
    ['Explore ticket history','intelligence'],
    ['View architecture','architecture'],
-   ['First build','initial'],
-   ['Approved repository','repository'],
-   ['Quick start','start']
+   ['First build','initial']
   ]
  ]
  function show(list){
