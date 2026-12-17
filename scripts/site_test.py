@@ -1,4 +1,4 @@
-"""Local Chromium regression for omnichannel intake and the three loops."""
+"""Local Chromium regression for omnichannel intake and four support layers."""
 
 import os
 from functools import partial
@@ -43,8 +43,7 @@ with sync_playwright() as p:
     page.locator("#hList button").first.click()
     assert "recurring" in page.inner_text("#hTitle")
     page.locator("#hList button").filter(has_text="Duplicate").click()
-    page.click("#outcomes button:last-child")
-    assert page.inner_text("#focusName") == "Recommend"
+    assert page.locator(".flow article").count() == 4
 
     def start(i: int):
         page.select_option("#scenario", str(i))
@@ -89,6 +88,7 @@ with sync_playwright() as p:
     assert page.inner_text("#count") == "2"
     next_action()
     assert page.inner_text("#count") == "3"
+    assert "newly released" in page.inner_text("#repeatFix")
     assert "rollout" in page.inner_text("#hTitle")
     next_action(2)
     assert "CLOSED" in page.inner_text("#status")
@@ -98,11 +98,13 @@ with sync_playwright() as p:
     assert "No payback" in page.inner_text("#outputs")
     for width in [1440, 1024, 820, 390, 320]:
         page.set_viewport_size({"width": width, "height": 900})
-        for id in ["known", "novel", "combine", "denied"]:
+        for id in ["known", "novel", "combine", "repeatFix"]:
             page.click("#" + id)
             assert page.evaluate("document.documentElement.scrollWidth") <= width
-        page.locator("#offline button").last.click()
-        assert page.inner_text("#focusName") == "Release"
+            assert (
+                page.input_value("#scenario")
+                == {"known": "0", "novel": "2", "combine": "1", "repeatFix": "3"}[id]
+            )
     assert not errors, errors
     page.add_init_script("""window.SpeechRecognition = class {
       abort() {}

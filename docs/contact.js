@@ -88,8 +88,8 @@
   }
   if(stage===2){
    stop();choose(match);stage=3
-   get('Outcome').textContent='Synthetic identity verified. The request still needs Loop 1 policy checks.'
-   next.textContent='Open Loop 1 →'
+   get('Outcome').textContent='Synthetic identity verified. The request still needs policy checks.'
+   next.textContent='Open ticket demo →'
   }
   if(stage===3){choose(match);location.hash='demo';document.getElementById('demo').scrollIntoView()}
  }

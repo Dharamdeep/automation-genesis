@@ -4,12 +4,42 @@
 <header><nav><strong><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><defs><linearGradient id="mark" x2="1" y2="1"><stop stop-color="#ff4b00"/><stop offset=".5" stop-color="#fb004d"/><stop offset="1" stop-color="#630bfa"/></linearGradient></defs><path stroke="url(#mark)" fill="none" stroke-width="6" transform="rotate(-30 20 20)" d="M20 20C9 1 -3 28 11 28C21 28 22 12 30 12C43 12 32 39 20 20Z"/></svg> Automation Genesis</strong><a href="#contact">Contact centre</a><a href="#architecture">Architecture</a><a href="#intelligence">Intelligence</a><a href="#start">Quick start</a><a class="outline" href="https://github.com/dharamdeep/automation-genesis">GitHub</a></nav></header>
 <main>
 <section class="hero">
-<div><small>Governed operations · Three-loop architecture</small>
+<div><small>Governed operations · Four layers of support</small>
 <h1>The automation engine that builds <em>its own automations.</em></h1>
 <p>From a phone call, web form, chat or email, Genesis turns a support request into a case. It uses approved fixes, hands unfamiliar issues to an engineer and flags problems that keep coming back.</p>
 <p class="example"><strong>Who approves a new fix?</strong> Engineering and security sign the same version. A release operator chooses when it goes live.</p>
 <a class="primary" href="#contact">Try a call →</a> <a class="secondary" href="#architecture">Explore architecture</a></div>
-<div class="art"><span>01 &nbsp; Investigate</span><span>02 &nbsp; Build offline</span><span>03 &nbsp; Prevent repeats</span><img src="genesis.webp" alt="Two connected loops for operations and engineering" width="1800" height="1500"></div>
+<div class="art"><span>Reuse or compose</span><span>Build offline</span><span>Prevent repeats</span><img src="genesis.webp" alt="Two connected loops for operations and engineering" width="1800" height="1500"></div>
+</section>
+<section id="architecture">
+<small>How Genesis works · Four layers</small>
+<h2>From the first ticket to fewer repeats</h2>
+<p>Genesis looks for the simplest safe fix. If it can resolve the issue in layer 1 or 2, it stops there. Layer 4 looks for patterns across all tickets.</p>
+<div class="flow">
+<div class="entry">Call &nbsp; · &nbsp; Web &nbsp; · &nbsp; Chat &nbsp; · &nbsp; Email <b>→</b> Verify the request</div>
+<div class="routes">
+<article><small>01 &nbsp; Reuse</small><h3>Already have a fix?</h3>
+<p>Genesis finds an approved workflow in the library, runs it when permitted and checks the result before closing the ticket.</p>
+<a href="#demo" id="known">Try a CRM unlock →</a></article>
+<div class="edge">No match<b>→</b></div>
+<article><small>02 &nbsp; Compose</small><h3>Can existing steps solve it?</h3>
+<p>Genesis combines approved steps in an allowed order. For Finance access, it checks the employee’s role and requests approval before granting access.</p>
+<a href="#demo" id="combine">Try Finance access →</a></article>
+<div class="edge">Missing step<b>→</b></div>
+<article><small>03 &nbsp; Build offline</small><h3>Need a new fix?</h3>
+<p>An engineer handles today’s ticket. Separately, the team builds a fix and tests it on copies of past cases. Failed tests send it back for revision.</p>
+<a href="#demo" id="novel">Try a duplicate report →</a></article>
+</div>
+<div class="returnPath"><svg aria-hidden="true" viewBox="0 0 1000 50" preserveAspectRatio="none"><path d="M870 0 V12 Q870 38 840 38 H160 Q130 38 130 12 V2 M119 13 L130 2 L141 13"/></svg>
+<strong>03 → 01 &nbsp; Approved fixes return to the library</strong>
+<p>Engineering and Security sign off. An operator releases the fix. Genesis automatically selects it for future matches and runs it when policy allows. Sensitive changes still need ticket approval.</p>
+<a id="repeatFix" href="#demo">See what happens next time →</a></div>
+<div class="feed">↓ &nbsp; Outcomes from all tickets &nbsp; ↓</div>
+<article class="prevent"><div><small>04 &nbsp; Prevent</small><h3>Why does it keep happening?</h3></div>
+<p>Genesis flags repeated failures, reopened tickets and sudden spikes. A service owner investigates the cause, makes a change and checks whether incidents fall.</p>
+<a href="#intelligence">Explore patterns →</a></article>
+</div>
+<p class="assume">Safety checks apply throughout. Unsafe requests are blocked. If the issue is unclear, a person takes over.</p>
 </section>
 <section id="contact">
 <small>Contact centre · Interactive simulation</small>
@@ -39,10 +69,10 @@
 <button id="cxHuman">Talk to a person</button>
 <button id="cxAgain">Start over</button>
 </div></div></div>
-<p class="assume">Simulation only. No real phone line, identity provider, inbox or support queue is connected. Confirmed examples open the Loop 1 demo below.</p>
+<p class="assume">Simulation only. No real phone line, identity provider, inbox or support queue is connected. Confirmed examples open the ticket demo below.</p>
 </section>
-<section id="demo"><small>Interactive simulation · Synthetic data</small><h2>One incident. Two separate decisions.</h2>
-<p>Start with the duplicate report. First investigate the incident. Then switch roles to test and approve a reusable repair. All decisions here are simulated in your browser.</p>
+<section id="demo"><small>Interactive simulation · Synthetic data</small><h2>How will Genesis handle this ticket?</h2>
+<p>Choose a ticket and select “Process ticket”. Try the duplicate report to see how a missing fix becomes an approved automation for the next incident.</p>
 <div id="tour" aria-label="Featured scenarios"></div>
 <div class="studio">
 <div class="desk"><label>Choose a scenario<select id="scenario"></select></label>
@@ -52,12 +82,12 @@
 <div class="stage"><div class="bar"><small id="status"></small><span id="position"></span></div>
 <div id="rail"></div><div id="scene" aria-live="polite"></div><div id="controls"></div></div></div>
 <div id="compare"></div>
-<h3>Capability registry <span id="count"></span></h3><div id="registry"></div>
-<h3>Inspect local execution evidence</h3>
+<h3>Approved automation library <span id="count"></span></h3><div id="registry"></div>
+<h3>See what changed</h3>
 <p>These files capture synthetic runs from the Python engine. Compare the unchanged report during triage with the repair after a signed release and a separate ticket approval.</p>
-<a href="evidence/handoff.json" download>Read-only handoff ↓</a> &nbsp; <a href="evidence/shadow.json" download>Shadow evaluation ↓</a> &nbsp; <a href="evidence/released.json" download>Approved execution ↓</a></section>
+<a href="evidence/handoff.json" download>Read-only handoff ↓</a> &nbsp; <a href="evidence/shadow.json" download>Offline test results ↓</a> &nbsp; <a href="evidence/released.json" download>Approved execution ↓</a></section>
 <section id="intelligence">
-<small>Loop 3 · Historical intelligence</small>
+<small>Layer 4 · Prevent recurring incidents</small>
 <h2>Which problems keep coming back?</h2>
 <p>Compare two 30-day periods. Switch from effort to volume and select an issue to see why the busiest queue may need a different response.</p>
 <div class="historyGrid">
@@ -68,27 +98,6 @@
 <p class="assume">Synthetic history · April 1–30 vs May 1–30, 2026. Recommendations go to a human reviewer. Only the local dashboard accepts de-identified CSV imports.</p>
 <a download href="evidence/history.csv">Sample CSV ↓</a> &nbsp; <a download href="evidence/history.json">Engine results ↓</a> &nbsp; <a href="#value">Estimate capacity →</a>
 </section>
-<section id="architecture">
-<small>Under the hood · Interactive architecture</small>
-<h2>Keep new builds off the live ticket path.</h2>
-<p>Historical patterns reveal which fixes to prepare in advance. When a new issue appears, a read-only handoff connects today’s operations to tomorrow’s automation library.</p>
-<div class="blueprint">
-<div class="apanel"><div><small>Loop 1 · Online operations</small><h3 id="batchTitle">What can run now?</h3></div>
-<div class="presets"><button id="known">Known issue</button><button id="combine">New sequence</button><button id="novel">Missing fix</button><button id="denied">Unsafe request</button></div></div>
-<div id="online" class="lane"></div>
-<div class="bridge">↓ &nbsp; De-identified escalation history and human resolutions</div>
-<div class="apanel"><div><small>Loop 2 · Offline skill factory</small><h3>What should we prepare next?</h3></div></div>
-<div id="offline" class="lane"></div>
-<div class="bridge">↶ &nbsp; Only a signed, pinned release can enter the certified library</div>
-<div class="apanel"><div><small>Loop 3 · Outcomes and prevention</small><h3>Did the fix last?</h3></div></div>
-<div id="outcomes" class="lane"></div>
-<div class="bridge">↶ &nbsp; A reviewer routes findings to the service owner or offline factory</div>
-<div class="inspector" aria-live="polite"><strong id="focusName"></strong><div id="focusText"></div></div></div>
-<p class="assume">Select any stage to see its controls. The local prototype uses synthetic systems. Production credentials and live enterprise integrations are outside this demonstration.</p>
-<h3>How does Genesis decide what to build?</h3>
-<p>Frequent account lockouts may justify an approved unlock workflow. A recurring report defect may cost more time even if it happens less often. The factory groups reviewed incidents by issue and resolution, then ranks them by total recorded minutes.</p>
-<p>Passing replay tests creates a review package. A human must still decide whether the evidence is representative and whether the change is safe to release.</p>
-<p>The local policy adapter uses permission checks adapted from <a href="https://github.com/dharamdeep/agent-trust">AgentTrust</a>. It checks each tool, target and write limit. Sensitive actions still need a ticket-specific decision after release.</p></section>
 <section id="value"><small>Illustrative business case</small><h2>Estimate released capacity</h2>
 <p>Assumes 1,800 productive hours per person per year. Released capacity is capped at team size and discounted by the realizable percentage. Savings are projections. No staffing change is guaranteed.</p>
 <div class="grid"><article id="inputs"></article><article id="outputs" aria-live="polite"></article></div></section>

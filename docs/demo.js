@@ -9,7 +9,7 @@ const cases=[
  ['Unsupported','Repair the office printer.','Triage'],
  ['Cache recovery','Recover the cache service.','Review'],
  ['Privileged request','Grant me administrator access.','Block'],
- ['Verification failure','Unlock my CRM account and simulate a failed probe.','Rollback']
+ ['Verification failure','Unlock my CRM account and simulate a failed probe.','Restore on failure']
 ]
 let released=false,history=[],i=2
 const selected=[0,1,2,3,4,5]
@@ -26,7 +26,7 @@ function action(label,fn,primary=true){
 function scene(status,title,text,steps=[],extra=''){
  $('controls').replaceChildren()
  $('status').textContent=status
- $('position').textContent=status.startsWith('Factory')?'Loop 2 · Offline':'Loop 1 · Online'
+ $('position').textContent=status.startsWith('Factory')?'03 · Build offline':i===1?'02 · Compose':i===4||i===8?'Safety check':status.startsWith('TRIAGE')?'Human review':'01 · Reuse'
  $('rail').replaceChildren()
  for(const x of steps)el('span',x,$('rail'))
  $('scene').innerHTML='<h3>'+title+'</h3><p>'+text+'</p>'+extra
@@ -41,7 +41,7 @@ function registry(){
  for(const [label,steps] of entries){
   const d=el('details','',$('registry'));el('summary',label+' · Certified',d);el('p',steps,d)
  }
- $('inventory').innerHTML='<b>Certified library</b><div class="has">✓ CRM unlock</div><div class="has">✓ Cache recovery</div><div class="'+(released?'has':'gap')+'">'+(released?'✓ Report repair v1.0.0':'Report repair missing')+'</div>'
+ $('inventory').innerHTML='<b>Approved library</b><div class="has">✓ CRM unlock</div><div class="has">✓ Cache recovery</div><div class="'+(released?'has':'gap')+'">'+(released?'✓ Report repair v1.0.0':'Report repair missing')+'</div>'
 }
 function log(route,result){
  history.unshift([cases[i]?.[0]||'Other ticket',route,result]);history=history.slice(0,6)
@@ -55,8 +55,8 @@ function ready(){
  i=cases.findIndex(x=>x[1].toLowerCase()===$('ticket').value.trim().toLowerCase())
  for(const b of $('tour').children)b.setAttribute('aria-pressed',Number(b.dataset.i)===i)
  const gap=[2,3,5].includes(i)&&!released
- scene('Discovery',gap?'No certified report repair yet.':i<0?'Unknown request.':'Check the permitted route.',gap?'Genesis can inspect the export and record a hypothesis. A new repair must take a separate path through the offline factory.':'Only the listed examples are recognised in this simulation. Unfamiliar wording goes to read-only triage.',['Read ticket','Match intent','Search library'])
- action('Start investigation →',run)
+ scene('Discovery',gap?(i===3?'The repair is still missing.':'No approved report fix yet.'):i<0?'Unknown request.':'Find an approved fix.',gap?'Genesis checks the report without changing it. An engineer handles this ticket while the team tests a new fix offline.':'Genesis checks the approved library and the rules for this ticket. If the request is unclear, an engineer takes over.',['Read ticket','Match intent','Search library'])
+ action('Process ticket →',run)
 }
 function finish(route,success,text){
  scene(route+' · '+(success?'Closed':'Open'),success?'Independent check passed.':'No change committed.',text)
@@ -86,17 +86,17 @@ function run(){
  if(i===7)return approval('REUSE',['Inspect cache','Clear cache','Probe health'],'The service is healthy. Configuration is unchanged.')
  const report=[2,3,5].includes(i)
  if(report&&released&&i!==5)return approval('REUSE',['Report v1.0.0','Deduplicate by ID','Check totals'],'Four original IDs remain. The total is 200. The source ledger is unchanged.')
- scene('TRIAGE_AND_ESCALATE','A human receives the investigation.',report?'Five rows, four source transactions. An export join may have duplicated transaction #2. Ask the reporting team to compare IDs. The report is unchanged.':'No approved repair matches. Record service health, ownership and recent changes for the support team.',['Read logs','Check inventory','Send handoff'],'<strong class="delta">Ticket open · No writes</strong>')
+ scene('TRIAGE · HUMAN REVIEW','An engineer takes over.',report?'Five rows, four source transactions. The export may have copied transaction #2 twice. Ask the reporting team to compare IDs. The report is unchanged.':'No approved repair matches. Record service health, ownership and recent changes for the support team.',['Read logs','Check inventory','Send handoff'],'<strong class="delta">Ticket open · No data changed</strong>')
  log('Triage','Escalated')
- if(report)action('Explore offline factory →',factory)
- action('Keep in review',()=>choose(6),false)
+ if(report)action('Build and test offline →',factory)
+ action('Leave with the engineer',()=>finish('Human review',false,'The engineer has the investigation notes. The ticket stays open.'),false)
 }
 function factory(){
  scene('Factory · Historical analysis','Which repair is worth building?','In this example, three resolved incidents each took 20 minutes. Engineers corrected duplicate rows by transaction ID. Total recorded effort is one hour.',['Group resolutions','Rank by effort'])
- action('Build a candidate →',()=>{
+ action('Draft a fix →',()=>{
   const bad=i===5
-  scene('Factory · Candidate','Test a draft on copies only.',bad?'This deliberately faulty example groups by amount. Two legitimate sales share the same value.':'The draft keeps one row for each transaction ID. It must preserve distinct sales even when amounts match.',['Synthetic snapshot','No production credentials'],'<pre>unique('+(bad?'amount':'id')+')  →  verify source\nOn failure  →  restore snapshot</pre>')
-  action('Run shadow replay →',()=>{
+  scene('Factory · Candidate','Test a draft on copies only.',bad?'This deliberately faulty example groups by amount. Two legitimate sales share the same value.':'The draft keeps one row for each transaction ID. It must preserve distinct sales even when amounts match.',['Copy of the report','No production credentials'],'<pre>unique('+(bad?'amount':'id')+')  →  verify source\nOn failure  →  restore snapshot</pre>')
+  action('Test on past cases →',()=>{
    const data=[[1,120],[2,120],[3,-40],[4,0],[2,120]]
    const rows=[...new Map(data.map(x=>[x[bad?1:0],x])).values()]
    const sum=rows.reduce((s,x)=>s+x[1],0)
@@ -104,20 +104,20 @@ function factory(){
     scene('Factory · Rejected','A legitimate sale disappeared.','Total '+sum+' instead of 200. No release package is created. The active library stays unchanged.')
     log('Shadow test','Rejected');return action('Return to triage',()=>choose(2))
    }
-   scene('Factory · Shadow replay','Ready for review.','The four source IDs survived. Total 200. The illustrative history shows three matching resolutions and zero policy violations. Passing replay does not activate the draft.',['Idempotence','Rollback','Compare outcomes'])
+   scene('Factory · Shadow replay','Ready for review.','The four source IDs survived. Total 200. The illustrative history shows three matching resolutions and zero policy violations. Passing replay does not activate the draft.',['Safe to run twice','Restore on failure','Compare outcomes'])
    action('Review package →',()=>signoff(0))
   })
  })
 }
 function signoff(n){
  const stages=['Engineering review','Security review','Release operator']
- scene('Factory · '+stages[n],['Review the workflow and tests.','Check permissions and scope.','Pin the signed version.'][n],
- ['The engineering reviewer checks the exact report workflow and rollback evidence.','A different reviewer signs the same digest. Scope is one synthetic report.','Both signatures are present. Only the operator can activate this version. The original ticket remains escalated.'][n],stages.slice(0,n+1))
+ scene('Factory · '+stages[n],['Review the workflow and tests.','Check permissions and scope.','Release the approved fix.'][n],
+ ['The engineering reviewer checks the exact report workflow and rollback evidence.','Security checks that the fix can change only the intended report and signs the same version.','Both signatures are present. Only the operator can activate this version. The original ticket remains escalated.'][n],stages.slice(0,n+1))
  action(['Simulate engineering signature','Simulate security signature','Simulate release'][n],()=>{
   log(stages[n],n===2?'Released':'Signed')
   if(n<2)return signoff(n+1)
   released=true;registry()
-  scene('Factory · Released','Report repair v1.0.0 is available.','The next ticket can reuse it. Changing the report still requires a ticket-specific approval.')
+  scene('Factory · Released','Report repair v1.0.0 is available.','The fix is now in the library. Genesis will find it automatically next time and ask for approval before changing the report.')
   action('Send overnight ticket →',()=>{choose(3);run()})
  })
  action('Reject draft',()=>{log(stages[n],'Rejected');choose(2)},false)

@@ -1,4 +1,10 @@
-# Three connected loops
+# Four layers of support
+
+![Reuse, compose, build offline and prevent](layers.png)
+
+The ticket service handles layers 1 and 2. Layer 3 tests and releases new fixes offline. Layer 4 reviews outcomes from every path. The three underlying services remain separate.
+
+## Technical flow
 
 ```mermaid
 flowchart TD
@@ -55,7 +61,7 @@ python -m scripts.review security /secure/security.key --bundle reviews/report-v
 
 For the console, set FACTORY_SCORE to the score.json path. The default template works offline. FACTORY_PROVIDER=ollama uses localhost. The openai-compatible option requires an approved HTTPS FACTORY_ENDPOINT, FACTORY_MODEL and FACTORY_TOKEN. Only a fixed synthetic prompt goes to the model.
 
-## Loop 3 — Outcomes and prevention
+## Layer 4 — Outcomes and prevention
 
 GET /intelligence returns execution counts by intent and workflow version along with the current catalog. The dashboard separately accepts a minimized UTF-8 CSV in the format of [the sample](evidence/history.csv). Each row represents a distinct closed ticket with an opaque unique ID, ISO closing date, normalized service, sanitized summary, resolution code, actual human minutes including rework, mode (manual, assisted or automatic), reopened and failed flags (yes or no), and version (manual or a three-part numeric version). Use a consistent follow-up period for reopens.
 
