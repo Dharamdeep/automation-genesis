@@ -20,6 +20,16 @@ with sync_playwright() as p:
     page.goto(f"http://127.0.0.1:{server.server_port}")
 
     page.wait_for_selector("#cxChannels button")
+    page.click('#notice a')
+    page.wait_for_selector("#walkNext:enabled")
+    for step in range(6):
+        assert page.inner_text("#walkCount").startswith("2" if step < 4 else "3")
+        if step == 3:
+            assert "both approvals" in page.inner_text("#walkNext")
+        if step == 5:
+            assert "without another approval" in page.inner_text("#walkLabel")
+        page.click("#walkNext")
+    assert page.inner_text("#walkCount").startswith("2")
     page.click("#views button:last-child")
     assert "capacity" in page.inner_text("#suggestions")
     page.click("#views button:first-child")

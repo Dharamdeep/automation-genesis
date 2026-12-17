@@ -40,3 +40,22 @@ main .primary:hover{background:#00477e}
 /* Let scenario labels wrap on narrow displays with wider system fonts. */
 #tour button{min-width:0;overflow-wrap:anywhere}
 @media(max-width:480px){#tour{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#walkthrough{padding-block:40px}
+#walkthrough h2{margin-bottom:26px}
+.walk,#walkthrough details{max-width:1030px;margin:auto}
+.walk{border-radius:20px;overflow:hidden;box-shadow:0 8px 32px #16376016;background:white}
+.walkHead,.walkNav{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:15px 4%}
+.walkHead{background:#102e51;color:white;justify-content:space-between;font-weight:600}
+#walkCount{color:#99f6ed}
+.walkGrid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;padding:30px 4% 0;min-height:270px}
+.walkGrid h3{margin:12px 0;font-size:clamp(24px,2.3vw,34px);line-height:1.18}
+.walkGrid p{font-size:17px;margin-bottom:12px}
+.walkResult{background:#eaf5ff;padding:24px;border-radius:15px;color:#123965;align-self:center}
+.walkResult strong{font-size:19px}
+.walkResult ul{padding-left:20px;margin-bottom:0}
+.walkResult li+li{margin-top:8px}
+.walkNav button{margin:0;border-radius:6px}
+#walkthrough details{margin-top:22px}
+#walkthrough summary{cursor:pointer;color:#005791;font-weight:600}
+@media(max-width:700px){.walkGrid{grid-template-columns:1fr;gap:10px;padding-top:16px}.walkResult{padding:14px}.walkNav button{padding:11px}.walkGrid p,.walkHead{font-size:15px}}
+@media(max-width:700px){#walkthrough{padding-block:16px}#walkthrough h2{margin:8px 0 14px;font-size:28px}.walkResult ul{margin-top:6px}.walkResult li+li{margin-top:3px}.walkResult{font-size:14px}.walkHead{padding-block:8px}}

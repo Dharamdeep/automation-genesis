@@ -64,8 +64,8 @@ function finish(route,success,text){
  action('Try another ticket →',()=>choose(i===0?1:0))
 }
 function approval(route,steps,result){
- scene(route+' · Pending approval','Approve this ticket only?','Check the target and proposed steps. An approval applies to this request alone.',steps)
- action('Approve ticket',()=>finish(route,true,result))
+ scene(route+' · Pending approval',route==='COMPOSE'?'Grant Finance access to this employee?':'Allow this cache recovery?','This authorizes one sensitive action. The workflow itself is already permitted.',steps)
+ action('Authorize this action',()=>finish(route,true,result))
  action('Decline',()=>finish(route,false,'Reviewer declined the change.'),false)
 }
 function run(){

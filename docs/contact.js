@@ -2,7 +2,7 @@
  const el=k=>document.getElementById('cx'+k), live=window.genesisLive
  const cfg=await fetch(live?'desk/config':'evidence/desk.json').then(r=>r.json())
  const channels=['call','web','chat','email'], select=el('Example'), input=el('Message')
- const names={send:'Send request',confirm:'Yes, that’s right',verify:'Simulate verified identity',process:'Run Genesis',approve:'Simulate approval',decline:'Decline',build:'Test offline',engineering:'Simulate engineering signature',security:'Simulate security signature',release:'Release to demo library',reject:'Reject fix',repeat:'Send a repeat case',human:'Talk to a person'}
+ const names={send:'Send request',confirm:'Yes, that’s right',verify:'Simulate verified identity',process:'Run Genesis',approve:'Authorize this request only',decline:'Decline',build:'Test offline',engineering:'Simulate engineering signature',security:'Simulate security signature',release:'Release to demo library',reject:'Reject fix',repeat:'Send a repeat case',human:'Talk to a person'}
  const greet='Hi, I’m the Genesis virtual assistant. What can I help you with? Please don’t share passwords or codes.'
  const samples={reuse:'caller',compose:'caller2',build:'reportcall',prevent:'caller'}
  let channel='call',turns=[],token='',generation=0,clip,audio,auto=false,busy=false,confidence=1,recording,context
@@ -44,7 +44,7 @@
   el('Portal').hidden=mail;el('Mail').hidden=!mail
   const building=select.value==='build'
   document.querySelector('#contact h2').textContent=building?'Same issue. A different outcome.':{email:'Follow an email to L1 support',web:'Submit a support ticket',call:'Follow a support call',chat:'Start a support chat'}[channel]
-  document.querySelector('#contact h2 + p').textContent=building?'Report duplicate sales, inspect the agent’s failed drafts and simulate both approvals. Then send a second ticket to see the approved fix run automatically.':'Choose a sample request and follow it through verification, a fix or a handoff to support.'
+  document.querySelector('#contact h2 + p').textContent=building?'Report duplicate sales, inspect the agent’s failed drafts and simulate Engineering and Security approval of the new workflow. Then send a second ticket to see the approved fix run automatically.':'Choose a sample request and follow it through verification, a fix or a handoff to support.'
   if(!form){actionsHome.insertBefore(el('Actions'),el('Again'));return}
   el('FormActions').append(el('Actions'))
   el('Brand').textContent=mail?'New message':'ICX Service Portal'
@@ -165,7 +165,8 @@
   const offline=['Agent stopped','Offline tests passed','Engineering signed','Security signed','Released','Release rejected'].includes(row.state)
   if(offline)el('State').textContent='Escalated · original case'
   el('Route').textContent=offline?'Agent builds offline':row.clip==='prevent'?'Reuse + prevent':({REUSE:'Reuse',COMPOSE:'Compose',TRIAGE_AND_ESCALATE:'Investigate',BLOCK:'Block'})[row.strategy]||row.state
-  el('Detail').textContent=row.detail
+  el('Detail').textContent=row.state==='Pending approval'?
+   (row.tools?.includes('grant')?'Authorize Finance access for this person only.':'Authorize cache recovery for this incident only.')+' The workflow is already permitted.':row.detail
   el('Tools').replaceChildren()
   for(const tool of new Set(row.tools||[]))add(el('Tools'),'span',tool)
   if(row.verified)add(el('Tools'),'span','✓ Verified')
