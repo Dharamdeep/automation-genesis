@@ -158,7 +158,7 @@
   add(log,'div',row.state);log.scrollTop=log.scrollHeight
   const offline=['Agent stopped','Offline tests passed','Engineering signed','Security signed','Released','Release rejected'].includes(row.state)
   if(offline)el('State').textContent='Escalated · original case'
-  el('Route').textContent=offline?'Build offline':row.clip==='prevent'?'Reuse + prevent':({REUSE:'Reuse',COMPOSE:'Compose',TRIAGE_AND_ESCALATE:'Investigate',BLOCK:'Block'})[row.strategy]||row.state
+  el('Route').textContent=offline?'Agent builds offline':row.clip==='prevent'?'Reuse + prevent':({REUSE:'Reuse',COMPOSE:'Compose',TRIAGE_AND_ESCALATE:'Investigate',BLOCK:'Block'})[row.strategy]||row.state
   el('Detail').textContent=row.detail
   el('Tools').replaceChildren()
   for(const tool of new Set(row.tools||[]))add(el('Tools'),'span',tool)

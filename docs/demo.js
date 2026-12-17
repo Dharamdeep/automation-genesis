@@ -26,7 +26,7 @@ function action(label,fn,primary=true){
 function scene(status,title,text,steps=[],extra=''){
  $('controls').replaceChildren()
  $('status').textContent=status
- $('position').textContent=status.startsWith('Factory')?'03 · Build offline':i===1?'02 · Compose':i===4||i===8?'Safety check':status.startsWith('TRIAGE')?'Human review':'01 · Reuse'
+ $('position').textContent=status.startsWith('Factory')?'03 · Agent builds offline':i===1?'02 · Compose':i===4||i===8?'Safety check':status.startsWith('TRIAGE')?'Human review':'01 · Reuse'
  $('rail').replaceChildren()
  for(const x of steps)el('span',x,$('rail'))
  $('scene').innerHTML='<h3>'+title+'</h3><p>'+text+'</p>'+extra
