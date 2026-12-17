@@ -128,7 +128,12 @@
   el('Gate').textContent=rejected?'Stopped · no release':reused?'Reused automatically':installed?'Approved and released':row.state==='Engineering signed'?'Awaiting Security':'Awaiting Engineering'
   el('Library').textContent=installed?'✓ Library · Report repair v1.0.0 · '+(reused?'Verified on a new ticket':'Ready for the next matching ticket'):'Library unchanged · Original case assigned to support'
  }
+ function notifyRepo(row){
+  document.dispatchEvent(new CustomEvent('deskChange',{detail:{row,scenario:select.value,state:el('Gate').textContent}}))
+ }
+ document.addEventListener('repoStart',e=>{channel='web';select.value=e.detail;reset()})
  function reset(){
+  notifyRepo(null)
   el('Workshop').hidden=true
   generation++;stop();recording?.(false);auto=busy=false;confidence=1;turns=[];token=''
   input.value=cfg.samples[select.value];setupDraft()
@@ -148,6 +153,7 @@
  }
  function render(row){
   workshop(row)
+  notifyRepo(row)
   const id=row.ticket
   el('ID').textContent=id?'INC–'+id.slice(0,8).toUpperCase():'Intake · '+channel
   el('State').textContent=row.state;el('State').className=row.verified?'done':''

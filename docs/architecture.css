@@ -40,3 +40,22 @@
 .prep a{color:white;text-decoration:underline;text-underline-offset:4px}
 .prep b{color:#a4f6e1;font-size:22px}
 @media(max-width:800px){.prep{grid-template-columns:1fr;gap:8px}.prep b{transform:rotate(90deg)}}
+#repository{background:linear-gradient(140deg,#fef2e9,#f0eaff 52%,#e3f7ff)}
+.repoShell{background:#fff;border-radius:28px;box-shadow:0 16px 44px #2d186113;overflow:hidden}
+.repoTop,#repoList,.repoSplit{display:flex;align-items:center;gap:10px;padding:22px clamp(16px,3vw,40px);flex-wrap:wrap}
+.repoTop{justify-content:space-between;background:linear-gradient(115deg,#20133e,#5121a5);color:white;font-size:18px}
+.repoTop strong{font-size:34px;vertical-align:middle;margin-right:6px}
+.repoTop b{color:#97f7e1}
+#repoList button{padding:10px 14px;margin:0;font-size:14px}
+#repoList button[aria-pressed=true]{background:#4821ab;color:white}
+.repoSplit{display:grid;grid-template-columns:1.15fr 1fr;align-items:start;gap:26px;padding-top:8px}
+.repoSplit>div:last-child{background:#f6f6fc;padding:22px;border-radius:18px}
+.repoSplit h3{font-size:32px;margin:12px 0}
+.repoSplit p{font-size:16px;margin:14px 0}
+.repoSplit b{color:#44299e}
+#repoHistory{padding:0;list-style:none;max-height:170px;overflow:auto;font-size:14px}
+#repoHistory li{padding:9px 0;border-bottom:1px solid #dad9ee}
+#repoHistory:empty:before{content:'Run a sample ticket to see its progress here.'}
+#repoDisk select{width:auto;padding:8px}
+@media(max-width:800px){.repoSplit{grid-template-columns:1fr}#repoList{gap:6px}}
+nav{flex-wrap:wrap}

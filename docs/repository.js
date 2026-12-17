@@ -1,0 +1,81 @@
+(()=>{
+ const by=id=>document.getElementById(id)
+ const catalog=[
+ ['Identity','CRM unlock','Prebuilt · v2.0.0','Verify the account owner, unlock CRM and check sign-in status.','Automatic after verification','reuse'],
+ ['Application','Cache recovery','Prebuilt · v2.0.0','Restore the cache service and check its health.','Approval per ticket','cache'],
+ ['Access','Finance access','Composed · policy v2.0.0','Check the employee profile, policy and current permissions before granting access.','Approval per ticket','compose'],
+ ['Engineering','Build a repair','Offline agent','Try alternative repairs on copied reports. Reject drafts that lose sales or hide conflicting records.','Engineering + Security','build'],
+ ['Data','Duplicate report','Agent workflow','Remove identical copies and reconcile every row against the ledger. Stop on conflicting records.','Missing','build'],
+ ['Prevention','Recurring lockouts','Historical analysis','Compare recurring issues and effort across time periods. A service owner investigates the cause.','Advisory only','history'],
+ ['Integration','Failed delivery','Browser sandbox · v1','Retry a failed message only if its ID is absent from the receipt log.','Simulation only','retry'],
+ ['Infrastructure','Disk capacity','Browser sandbox · v1','Check available space against a 10% threshold and escalate low capacity without deleting files.','Simulation only','disk']
+ ]
+ const history=by('repoHistory')
+ let selected=0,ready=false,gate='Missing',running=false
+ const record=(name,status)=>{
+  const item=document.createElement('li')
+  item.textContent=new Date().toLocaleTimeString()+'  ·  '+name+' — '+status
+  history.prepend(item)
+  if(history.children.length>12)history.lastChild.remove()
+ }
+ function render(){
+  by('repoCount').textContent=ready?'3':'2'
+  by('repoStatus').textContent=gate
+  catalog[4][4]=gate
+  catalog[4][2]=ready?'Agent workflow · v1.0.0':'Agent workflow'
+  const [area,title,version,detail,status,key]=catalog[selected]
+  by('repoArea').textContent=area+' · '+version
+  by('repoTitle').textContent=title
+  by('repoInfo').textContent=detail
+  by('repoBadge').textContent=status
+  by('repoAction').textContent=({cache:'Open cache simulation',history:'Explore ticket history',retry:'Retry sample message',disk:'Check sample disk',build:running?'Continue at support desk':'Watch the agent build'})[key]||'Try in support desk'
+  by('repoAction').textContent+=' →'
+  by('repoResult').textContent=''
+  by('repoDisk').hidden=key!=='disk'
+  ;[...by('repoList').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===selected))
+ }
+ catalog.forEach(([area,title],i)=>{
+  const b=document.createElement('button')
+  b.textContent=area
+  b.title=title
+  b.onclick=()=>{selected=i;render()}
+  by('repoList').append(b)
+ })
+ const receipts=new Set()
+ by('repoAction').onclick=()=>{
+  const key=catalog[selected][5]
+  let result
+  if(key==='retry'){
+   const id='MSG-101',seen=receipts.has(id)
+   if(!seen)receipts.add(id)
+   result=seen?'Receipt found for MSG-101. Duplicate delivery prevented.':'MSG-101 delivered once. Receipt recorded. Try again to test duplicate protection.'
+  }else if(key==='disk'){
+   const free=Number(by('repoFree').value)
+   result=free+'% free · '+(free<10?'Escalated for capacity review. No files changed.':'Healthy. No action required.')
+  }else if(key==='cache'){
+   by('scenario').value='7';by('scenario').dispatchEvent(new Event('change'));location.hash='demo'
+  }else if(key==='history')location.hash='intelligence'
+  else{
+   if(!(key==='build'&&running))document.dispatchEvent(new CustomEvent('repoStart',{detail:key}))
+   location.hash='contact'
+  }
+  if(result){by('repoResult').textContent=result;record(catalog[selected][1],result)}
+ }
+ document.addEventListener('deskChange',({detail:{row,scenario,state}})=>{
+  if(!row){
+   if(ready)record('Desk reset','Session repair removed')
+   ready=running=false;gate='Missing'
+  }else{
+   if(row.guide||row.review||['Engineering signed','Released','Release rejected','Agent stopped'].includes(row.state)){
+    running=true
+    ready=ready||row.state==='Released'
+    gate=ready?'Approved · v1.0.0':row.state==='Agent stopped'?'Stopped':state
+    selected=4
+   }
+   if(row.verified&&row.release_digest)gate='Reused · v1.0.0'
+   if(row.ticket||row.review||running)record(row.ticket?'INC-'+row.ticket.slice(0,8):scenario,row.state+(row.verified?' · verified':''))
+  }
+  render()
+ })
+ render()
+})()

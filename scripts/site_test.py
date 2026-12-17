@@ -42,6 +42,9 @@ with sync_playwright() as p:
         assert "Verified" in page.inner_text("#cxTools")
         if scenario == "build":
             assert "Reused automatically" in page.inner_text("#cxGate")
+            assert page.inner_text("#repoCount") == "3"
+            assert "Reused" in page.inner_text("#repoStatus")
+            assert "verified" in page.inner_text("#repoHistory")
             assert page.locator("#cxAttempts .retry").count() == 2
             assert "ledger" in page.inner_text("#cxGuide")
         if channel in (1, 3):
