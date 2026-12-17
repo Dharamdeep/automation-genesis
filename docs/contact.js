@@ -42,8 +42,9 @@
   el('Form').hidden=!form
   el('Form').className=mail?'mail':'portal'
   el('Portal').hidden=mail;el('Mail').hidden=!mail
-  document.querySelector('#contact h2').textContent=form?(mail?'From an email to a resolved ticket.':'From the support portal to resolution.'):'Follow one call from hello to resolution.'
-  document.querySelector('#contact h2 + p').textContent=form?(mail?'Send a sample email to L1 Support and follow the reply as Genesis processes your case.':'Submit a request in the employee portal and follow the ticket as Genesis works on it.'):'Play a sample conversation or take it one step at a time. Watch the ticket and the automation update together.'
+  const building=select.value==='build'
+  document.querySelector('#contact h2').textContent=building?'Same issue. A different outcome.':{email:'Follow an email to L1 support',web:'Submit a support ticket',call:'Follow a support call',chat:'Start a support chat'}[channel]
+  document.querySelector('#contact h2 + p').textContent=building?'Report duplicate sales, inspect the agent’s failed drafts and simulate both approvals. Then send a second ticket to see the approved fix run automatically.':'Choose a sample request and follow it through verification, a fix or a handoff to support.'
   if(!form){actionsHome.insertBefore(el('Actions'),el('Again'));return}
   el('FormActions').append(el('Actions'))
   el('Brand').textContent=mail?'New message':'ICX Service Portal'
@@ -278,7 +279,7 @@
  channels.forEach(c=>{add(el('Channels'),'button',c[0].toUpperCase()+c.slice(1)).onclick=()=>{channel=c;reset()}})
  el('Again').onclick=reset;el('Speak').onclick=()=>play(clip);select.onchange=reset
  el('Example').value=location.hash==='#agent'?'build':'reuse'
- document.getElementById('novel').addEventListener('click',()=>{select.value='build';reset()})
+ for(const id of ['showBuild','novel'])document.getElementById(id).addEventListener('click',()=>{channel='web';select.value='build';reset()})
  input.oninput=()=>{confidence=1;controls();note('Typed example · Confirm the issue before proceeding.')}
  window.addEventListener('pagehide',()=>{generation++;stop();recording?.(false)})
  reset()

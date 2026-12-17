@@ -1,20 +1,20 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Automation Genesis — Governed automation and incident prevention</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Automation Genesis — From a support ticket to a reusable fix</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="architecture.css"><script defer src="architecture.js"></script><script defer src="demo.js"></script><script defer src="intelligence.js"></script>
 <script src="desk-mode.js"></script><script defer src="contact.js"></script><link rel="stylesheet" href="contact.css">
 <header><nav><strong><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><defs><linearGradient id="mark" x2="1" y2="1"><stop stop-color="#ff4b00"/><stop offset=".5" stop-color="#fb004d"/><stop offset="1" stop-color="#630bfa"/></linearGradient></defs><path stroke="url(#mark)" fill="none" stroke-width="6" transform="rotate(-30 20 20)" d="M20 20C9 1 -3 28 11 28C21 28 22 12 30 12C43 12 32 39 20 20Z"/></svg> Automation Genesis</strong><a href="#contact">Contact centre</a><a href="#architecture">Architecture</a><a href="#intelligence">Intelligence</a><a href="#start">Quick start</a><a class="outline" href="https://github.com/dharamdeep/automation-genesis">GitHub</a></nav></header>
 <main>
 <section class="hero">
-<div><small>Governed operations · Four layers of support</small>
+<div><small>Automation Genesis · L1 support</small>
 <h1>The automation engine that builds <em>its own automations.</em></h1>
-<p>From a phone call, web form, chat or email, Genesis turns a support request into a case. It uses approved fixes, hands unfamiliar issues to an engineer and flags problems that keep coming back.</p>
-<p class="example"><strong>Who approves a new fix?</strong> Engineering and Security review the agent’s work. Only the version they both sign can enter the library.</p>
-<a class="primary" href="#contact">Try a call →</a> <a class="secondary" href="#architecture">Explore architecture</a></div>
-<div class="art"><span>Reuse or compose</span><span>Build offline</span><span>Prevent repeats</span><img src="genesis.webp" alt="Two connected loops for operations and engineering" width="1800" height="1500"></div>
+<p>When existing fixes fall short, Genesis builds a new workflow. Its agent tests the workflow offline against past cases and revises it when checks fail.</p>
+<p class="example"><strong>What changes next time?</strong> Engineering and Security approve the fix once. Genesis saves it in the library, runs it automatically on eligible repeat tickets and checks the result before closing each one.</p>
+<a class="primary" id="showBuild" href="#contact">See Genesis build a fix →</a> <a class="secondary" href="#architecture">How it works</a></div>
+<div class="art"><span>1 · Agent builds &amp; tests</span><span>2 · Reviewers approve</span><span>3 · Repeat resolved</span><img src="genesis.webp" alt="Two connected loops for operations and engineering" width="1800" height="1500"></div>
 </section>
 <section id="architecture">
 <small>How Genesis works · Four layers</small>
-<h2>From the first ticket to fewer repeats</h2>
-<p>Genesis looks for the simplest safe fix. If it can resolve the issue in layer 1 or 2, it stops there. Layer 4 looks for patterns across all tickets.</p>
+<h2>How a new fix becomes routine</h2>
+<p>A report lists the same sale twice. The first time, support gets a repair guide while Genesis develops a fix. The next time, Genesis can use the approved workflow to correct the report.</p>
 <div class="flow">
 <div class="entry">Call &nbsp; · &nbsp; Web &nbsp; · &nbsp; Chat &nbsp; · &nbsp; Email <b>→</b> Verify the request</div>
 <div class="routes">
@@ -27,19 +27,19 @@
 <a href="#demo" id="combine">Try Finance access →</a></article>
 <div class="edge">Missing step<b>→</b></div>
 <article><small>03 &nbsp; Build offline</small><h3>Missing a fix?</h3>
-<p>The engineer gets a repair guide for today’s ticket. An engineering agent builds a reusable workflow offline, tests it and revises failed drafts before requesting approval.</p>
+<p>Support handles the original ticket. In parallel, the agent tests ways to remove duplicate rows on a copy of the report. It rejects any draft that loses a legitimate sale.</p>
 <a href="#contact" id="novel">Watch the agent build →</a></article>
 </div>
 <div class="returnPath"><svg aria-hidden="true" viewBox="0 0 1000 50" preserveAspectRatio="none"><path d="M870 0 V12 Q870 38 840 38 H160 Q130 38 130 12 V2 M119 13 L130 2 L141 13"/></svg>
-<strong>03 → 01 &nbsp; Approved fixes return to the library</strong>
-<p>After both signatures, Genesis adds the approved version to the library. The next matching report is repaired automatically. The source ledger stays read-only. Sensitive changes still require approval.</p>
+<strong>Back to layer 1 · The next report gets the approved fix</strong>
+<p>Engineering and Security sign the tested version. Genesis can now remove identical duplicates automatically. It checks the result against the original ledger and stops if records disagree.</p>
 <a id="repeatFix" href="#demo">See what happens next time →</a></div>
 <div class="feed">↓ &nbsp; Outcomes from all tickets &nbsp; ↓</div>
 <article class="prevent"><div><small>04 &nbsp; Prevent</small><h3>Why does it keep happening?</h3></div>
 <p>Genesis flags repeated failures, reopened tickets and sudden spikes. A service owner investigates the cause, makes a change and checks whether incidents fall.</p>
 <a href="#intelligence">Explore patterns →</a></article>
 </div>
-<p class="assume">Safety checks apply throughout. Unsafe requests are blocked. If the issue is unclear, a person takes over.</p>
+<p class="assume">Approval covers this specific repair. Sensitive actions such as granting access still need their own approval.</p>
 </section>
 <section id="contact">
 <small>Interactive support desk · Synthetic cases</small>
