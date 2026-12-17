@@ -29,3 +29,10 @@ nav a[href="#walkthrough"]{color:#5723bc}
 #walkthrough summary{cursor:pointer;color:#4821ab;font-weight:600}
 @media(max-width:700px){.walkGrid{grid-template-columns:1fr;gap:10px;padding-top:16px}.walkResult{padding:14px}.walkNav button{padding:11px}.walkGrid p,.walkHead{font-size:15px}}
 @media(max-width:700px){#walkthrough{padding-block:16px}#walkthrough h2{margin:8px 0 14px;font-size:28px}.walkResult ul{margin-top:6px}.walkResult li+li{margin-top:3px}.walkResult{font-size:14px}.walkHead{padding-block:8px}}
+#walkAgents{display:flex;flex-wrap:wrap;gap:8px;padding:16px 4% 0}
+#walkAgents span{background:#f1effb;color:#362075;padding:8px 13px;border-radius:12px;font-size:14px;font-weight:600}
+#walkAgents .active{background:#cbf7e4;color:#075643}
+#walkHold[hidden]{display:none}
+#walkthrough h2{margin-bottom:16px}
+#walkthrough .walkGrid{padding-top:20px}
+@media(max-width:700px){#walkAgents span{font-size:12px;padding:6px}#walkthrough .walkGrid{padding-top:10px}#walkthrough .walkGrid h3{margin:6px 0}#walkthrough .walkGrid p{margin:8px 0}}

@@ -101,15 +101,14 @@ function factory(){
   return action('Return to triage',()=>choose(2))
  }
  scene('Factory · Tested','The agent corrected two failed drafts.','Grouping by amount lost a sale. Keeping the last copy hid conflicts. The final workflow accepts only identical copies per ID and checks all four entries against the ledger.',['Generate tests','Revise drafts','Replay history'])
- action('Review the fix →',()=>signoff(0))
+ action('Review the fix →',signoff)
 }
-function signoff(n){
- const role=n?'Security':'Engineering'
- scene('Factory · '+role+' review',n?'Approve the scope?':'Approve the workflow?',n?'Only the derived report can change. Security approval triggers release of this signed version.':'Review the generated workflow, failed tests and recovery plan. The current incident remains with support.')
- action('Simulate '+role+' signature',()=>{
-  if(!n)return signoff(1)
+function signoff(){
+ const role='Release reviewer'
+ scene('Factory · Review','Release the tested automation?','It can repair report copies only. The original ticket stays with support.')
+ action('Approve automation',()=>{
   released=true;registry()
-  scene('Factory · Released','Report repair v1.0.0 is in the library.','Both signatures passed. The next matching report can run automatically without another build.')
+  scene('Factory · Released','Report repair v1.0.0 is in the library.','Release approved. The next matching report can run automatically without another build.')
   action('Send overnight ticket →',()=>{choose(3);run()})
  })
  action('Reject draft',()=>{log(role,'Rejected');choose(2)},false)

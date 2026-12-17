@@ -23,11 +23,18 @@ with sync_playwright() as p:
     assert page.is_visible(".hero .art img")
     page.click('nav a[href="#walkthrough"]')
     page.wait_for_selector("#walkNext:enabled")
-    for step in range(6):
-        assert page.inner_text("#walkCount").startswith("2" if step < 4 else "3")
-        if step == 3:
-            assert "both approvals" in page.inner_text("#walkNext")
-        if step == 5:
+    for step in range(7):
+        assert page.inner_text("#walkCount").startswith("2" if step < 5 else "3")
+        assert page.locator("#walkAgents span").count() == (2 if step < 5 else 3)
+        assert page.inner_text("#repoCount") == ("2" if step < 5 else "3")
+        if step == 2:
+            assert "Transaction 2" in page.inner_text("#walkText")
+        if step == 4:
+            page.click("#walkHold")
+            assert page.inner_text("#repoCount") == "2"
+            page.click("#walkNext")
+            assert page.inner_text("#walkNext") == "Approve automation"
+        if step == 6:
             assert "without another approval" in page.inner_text("#walkLabel")
         page.click("#walkNext")
     assert page.inner_text("#walkCount").startswith("2")
@@ -50,7 +57,7 @@ with sync_playwright() as p:
     assert "4 of 4" in page.inner_text("#seedCRM")
     assert "2 of 2" in page.inner_text("#seedCache")
     page.click("#seedNext")
-    assert "2 approved" in page.inner_text("#seedCount").lower()
+    assert "2 agents" in page.inner_text("#seedCount").lower()
     page.evaluate(
         "() => { window.Audio=class{play(){return Promise.reject()} pause(){}} }"
     )
@@ -128,7 +135,7 @@ with sync_playwright() as p:
     page.locator("#controls button").last.click()
     assert page.inner_text("#count") == "2"
     start(2)
-    next_action(3)
+    next_action(2)
     assert page.inner_text("#count") == "2"
     next_action()
     assert page.inner_text("#count") == "3"

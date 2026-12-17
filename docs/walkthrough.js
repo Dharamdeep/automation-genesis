@@ -15,26 +15,42 @@
      states.indexOf('Released')<=states.indexOf('Engineering signed')||
      !end.verified||end.release_digest!==review.digest||end.strategy!=='REUSE'||
      end.ticket===log.find(x=>x.state==='Escalated').ticket)throw Error('Unverified replay')
+  const guide=log.find(x=>x.guide).guide
+  const version='v'+review.workflow.version
+  const agents=['CRM Unlock','Cache Recovery','Report Repair']
   const pages=[
-   ['Start with history','Two fixes are ready','Genesis studied '+initial.tickets+' past tickets. It used successful manual fixes to build and test two workflows, which reviewers approved before use.','Approved library',['CRM unlock · '+initial.workflows.unlock.passed+' checks passed','Cache recovery · '+initial.workflows.recover.passed+' checks passed'],'Try a CRM lockout'],
-   ['Known issue','“I’m locked out of CRM.”','Genesis verifies the requester and finds a matching workflow. It unlocks the account and checks that permissions stayed the same.','Closed automatically',[crm.detail,'No new approval needed'],'Send a new issue'],
-   ['New issue','“My report counts a sale twice.”','The report has five rows for four transactions. No approved repair fits. Support gets a repair guide while an agent builds a fix offline.','Original ticket stays with support',['The agent tests copies of the report.','The source ledger stays unchanged.'],'See the test results'],
-   ['New automation','Which fix is safe to reuse?','Two drafts failed. One could remove a valid sale. The other could hide conflicting records. The final draft removes only identical copies and stops on conflicts.','One release decision · two reviewers',[review.agent.tests+' checks across '+review.shadow.samples+' sample cases','Engineering checks the repair.','Security checks what it can change.'],'Simulate both approvals'],
-   ['Approved release','The library grows from two to three','Engineering and Security signed the same workflow version. Genesis added the report repair to the library. The original case remains with support.','Report repair v1.0.0',['Available for matching reports','No change to source transactions'],'Send a repeat ticket'],
-   ['Repeat issue','The next report is fixed automatically','A different customer reports the same issue. Genesis verifies the request, runs the approved repair and checks the result against the ledger before closing this ticket.','Closed without another approval',['5 report rows → 4 unique transactions','Ledger total unchanged','Original ticket still with support'],'Replay demo']
+   ['Ticket history','Two agents are ready','Genesis analysed '+initial.tickets+' past tickets and built workflows from recurring manual resolutions. Each agent runs a specific approved workflow.','What the agents can do',['CRM Unlock restores access to a locked account.','Cache Recovery restores service and checks its health.'],'Try a CRM lockout'],
+   ['Known issue · Closed','“I’m locked out of CRM.”','Genesis checks the requester’s identity and matches the ticket to the CRM Unlock agent. The agent unlocks the account and verifies the result.','CRM Unlock handled this ticket',[crm.detail,'No new automation or approval needed.'],'Send a new issue'],
+   ['New issue · Engineer guidance','“My report counts a sale twice.”','Transaction 2 appears twice in the report. Save the original. In a copy, remove one duplicate only if both rows match. Stop if they differ. '+guide.verify,'In parallel · Engineering agent',['The original ticket stays with support.','The agent uses copies of past reports to build a reusable repair. The ledger stays read-only.'],'See the agent build'],
+   ['Offline build · Test results','The agent revises its repair','The agent tries different rules for identifying duplicates. It tests the result against the ledger and stops if two copies disagree.','How the repair changed',['Failed · Grouping by amount lost a valid sale.','Failed · Keeping the last row hid a conflict.','Passed · Keep one identical copy per transaction ID, then reconcile.'],'Review the finished repair'],
+   ['Ready for review','Release Report Repair '+version+'?','The agent finished building and testing the automation. Approval lets it repair matching report copies in future. The original ticket stays with the engineer.','Test evidence',[review.agent.tests+' checks across '+review.shadow.samples+' sample cases.','No policy violations. Source records stay unchanged.','The new agent is outside the repository until approval.'],'Approve automation'],
+   ['Approved · Repository updated','Two agents become three','Genesis adds Report Repair '+version+' to the repository alongside CRM Unlock and Cache Recovery. It can now handle the next matching ticket.','New entry · Report Repair',['Checks for identical duplicates.','Verifies every transaction against the ledger.','Stops if the records conflict.'],'Send a repeat ticket'],
+   ['New customer · Same issue','Report Repair resolves the repeat','Genesis verifies the new request and selects the Report Repair agent from the repository. The agent removes the duplicate from the report and checks the result.','Closed without another approval',['5 rows → 4 unique transactions.','Ledger total preserved at 200.','The original case stays with support.'],'Replay demo']
   ]
-  let n=0
-  function show(i){
-   n=i
-   const [type,title,text,label,proof,next]=pages[i]
+  let n=0,held=false
+  function show(i,hold=false){
+   n=i;held=hold
+   const [type,title,text,label,proof,next]=held?
+    ['On hold','The repository stays at two','The repair has not been released. Support still handles duplicate reports.','No change',['The candidate remains available for review.'],'Return to review']:pages[i]
+   const count=base+Number(i>=5)
    el('Step').textContent='Step '+(i+1)+' of '+pages.length
-   el('Count').textContent=(base+Number(i>=4))+' approved workflows'
+   el('Count').textContent=count+' agents ready'
+   el('Agents').replaceChildren(...agents.slice(0,count).map((name,j)=>{
+    const card=document.createElement('span')
+    const active=(j===0&&i===1)||(j===2&&i>=5)
+    card.classList.toggle('active',active)
+    card.textContent=name+' · '+(active?(i===5?'Added '+version:'Used'):'Ready')
+    return card
+   }))
    for(const [key,value] of Object.entries({Type:type,Title:title,Text:text,Label:label,Next:next}))el(key).textContent=value
    el('Proof').replaceChildren(...proof.map(t=>{const li=document.createElement('li');li.textContent=t;return li}))
    el('Back').disabled=i===0
+   el('Hold').hidden=i!==4||held
    el('Next').disabled=false
+   document.dispatchEvent(new CustomEvent('walkStage',{detail:{i,held}}))
   }
-  el('Next').onclick=()=>show((n+1)%pages.length)
+  el('Next').onclick=()=>show(held?4:(n+1)%pages.length)
+  el('Hold').onclick=()=>show(4,true)
   el('Back').onclick=()=>show(Math.max(n-1,0))
   el('Reset').onclick=()=>show(0)
   show(0)

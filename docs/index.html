@@ -13,14 +13,14 @@
 </section>
 <section id="walkthrough">
 <small>Five-minute demo · Recorded simulation with synthetic tickets</small>
-<h2>What changes the second time?</h2>
+<h2>How Genesis learns a new repair</h2>
 <div class="walk">
 <div class="walkHead"><span id="walkStep"></span><span id="walkCount"></span></div>
-<div class="walkGrid" aria-live="polite"><div><small id="walkType"></small><h3 id="walkTitle">Loading the demo…</h3><p id="walkText"></p></div>
+<div id="walkAgents" aria-label="Demo repository"></div><div class="walkGrid" aria-live="polite"><div><small id="walkType"></small><h3 id="walkTitle">Loading the demo…</h3><p id="walkText"></p></div>
 <div class="walkResult"><strong id="walkLabel"></strong><ul id="walkProof"></ul></div></div>
-<div class="walkNav"><button id="walkNext" class="primary" disabled>Start</button><button id="walkBack">Back</button><button id="walkReset">Restart</button></div>
+<div class="walkNav"><button id="walkNext" class="primary" disabled>Start</button><button id="walkHold" hidden>Keep in review</button><button id="walkBack">Back</button><button id="walkReset">Restart</button></div>
 </div>
-<details><summary>When does Genesis need approval?</summary><p>Engineering and Security approve each new automation version before release. Eligible repeats run automatically after identity and policy checks. Granting Finance access or restarting a cache requires separate permission for that specific action.</p></details>
+<details><summary>When does Genesis need approval?</summary><p>The demo shows one release decision after testing. The reviewer authorizes the tested automation for future use. Eligible repeats run automatically after identity and policy checks. Granting Finance access or restarting a cache requires separate permission for that specific action.</p></details>
 </section>
 <section id="explore"><small>Explore Genesis</small><h2>Find a demo</h2><div id="views" role="group" aria-label="Explore Genesis"><button aria-pressed="true">Support</button><button aria-pressed="false">Operations</button></div>
 <p id="intro">Genesis turns past tickets into approved workflows. It reuses fixes or combines existing steps. While support handles a new issue, an agent builds and tests a fix offline for approval and future reuse.</p>
@@ -62,7 +62,7 @@
 </div>
 <div class="returnPath"><svg aria-hidden="true" viewBox="0 0 1000 50" preserveAspectRatio="none"><path d="M870 0 V12 Q870 38 840 38 H160 Q130 38 130 12 V2 M119 13 L130 2 L141 13"/></svg>
 <strong>Back to layer 1 · A new fix joins the repository</strong>
-<p>Engineering and Security approve the tested version. The next time a verified ticket reports duplicate rows, Genesis reuses the fix automatically. It checks the report against the ledger and stops if records disagree.</p>
+<p>A reviewer approves the tested automation for release. The next time a verified ticket reports duplicate rows, Genesis reuses the fix automatically. It checks the report against the ledger and stops if records disagree.</p>
 <a id="repeatFix" href="#demo">See what happens next time →</a></div>
 <div class="feed">↓ &nbsp; Outcomes from all tickets &nbsp; ↓</div>
 <article class="prevent"><div><small>04 &nbsp; Prevent</small><h3>Why does it keep happening?</h3></div>
@@ -74,9 +74,9 @@
 <section id="repository">
 <small>Automation repository · Interactive prototype</small>
 <h2>What can Genesis fix today?</h2>
-<p>The first build produced CRM unlock and cache recovery. Select Engineering to see how a duplicate report becomes the third approved workflow.</p>
+<p>Two agents start with workflows built from ticket history. Select Engineering to see how the Report Repair agent joins them.</p>
 <div class="repoShell">
-<div class="repoTop"><div><strong id="repoCount">2</strong> approved workflows</div><div>Report repair &nbsp; <b id="repoStatus" aria-live="polite">Missing</b></div></div>
+<div class="repoTop"><div><strong id="repoCount">2</strong> agents ready</div><div>Report repair &nbsp; <b id="repoStatus" aria-live="polite">Missing</b></div></div>
 <div id="repoList" role="group" aria-label="Specialties"></div>
 <div class="repoSplit">
 <div><small id="repoArea"></small><h3 id="repoTitle"></h3><b id="repoBadge"></b><p id="repoInfo"></p>

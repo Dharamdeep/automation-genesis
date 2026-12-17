@@ -1,11 +1,11 @@
 (()=>{
  const by=id=>document.getElementById(id)
  const catalog=[
- ['Identity','CRM unlock','From history · v2.0.0','Verify the account owner, unlock CRM and check sign-in status.','Automatic after verification','reuse'],
- ['Application','Cache recovery','From history · v2.0.0','Restore the cache service and check its health.','Approval per ticket','cache'],
+ ['Identity','CRM Unlock','From history · v2.0.0','Verify the account owner, unlock CRM and check sign-in status.','Automatic after verification','reuse'],
+ ['Application','Cache Recovery','From history · v2.0.0','Restore the cache service and check its health.','Approval per ticket','cache'],
  ['Access','Finance access','Composed · policy v2.0.0','Check the employee profile, policy and current permissions before granting access.','Approval per ticket','compose'],
- ['Engineering','Build a repair','Offline agent','Try alternative repairs on copied reports. Reject drafts that lose sales or hide conflicting records.','Engineering + Security','build'],
- ['Data','Duplicate report','Agent workflow','Remove identical copies and reconcile every row against the ledger. Stop on conflicting records.','Missing','build'],
+ ['Engineering','Build a repair','Offline agent','Try alternative repairs on copied reports. Reject drafts that lose sales or hide conflicting records.','Release approval','build'],
+ ['Data','Report Repair','Agent workflow','Remove identical copies and reconcile every row against the ledger. Stop on conflicting records.','Missing','build'],
  ['Prevention','Recurring lockouts','Historical analysis','Compare recurring issues and effort across time periods. A service owner investigates the cause.','Advisory only','history'],
  ['Integration','Failed delivery','Browser sandbox · v1','Retry a failed message only if its ID is absent from the receipt log.','Simulation only','retry'],
  ['Infrastructure','Disk capacity','Browser sandbox · v1','Check available space against a 10% threshold and escalate low capacity without deleting files.','Simulation only','disk']
@@ -29,6 +29,7 @@
   by('repoInfo').textContent=detail
   by('repoBadge').textContent=status
   by('repoAction').textContent=({cache:'Open cache simulation',history:'Explore ticket history',retry:'Retry sample message',disk:'Check sample disk',build:running?'Continue at support desk':'Watch the agent build'})[key]||'Try in support desk'
+  if(guided&&selected===4&&gate!=='Missing')by('repoAction').textContent='Return to guided demo'
   by('repoAction').textContent+=' →'
   by('repoResult').textContent=''
   by('repoDisk').hidden=key!=='disk'
@@ -43,6 +44,7 @@
  })
  const receipts=new Set()
  by('repoAction').onclick=()=>{
+  if(guided&&selected===4&&gate!=='Missing'){location.hash='walkthrough';return}
   const key=catalog[selected][5]
   let result
   if(key==='retry'){
@@ -61,7 +63,17 @@
   }
   if(result){by('repoResult').textContent=result;record(catalog[selected][1],result)}
  }
+ let guided=false
+ document.addEventListener('walkStage',({detail:{i,held}})=>{
+  guided=true
+  ready=i>=5
+  gate=ready?(i===6?'Reused · v1.0.0':'Approved · v1.0.0'):held?'On hold':i===4?'Awaiting release approval':i>=2?'Building offline':'Missing'
+  selected=i>=2?4:0
+  render()
+ })
  document.addEventListener('deskChange',({detail:{row,scenario,state}})=>{
+  if(guided&&row){ready=running=false;gate="Missing"}
+  guided=false
   if(!row){
    if(ready)record('Desk reset','Session repair removed')
    ready=running=false;gate='Missing'
@@ -95,13 +107,13 @@
     'Cache incidents · '+recover.passed+' manual restarts',
     'The agent looks for at least two matching manual resolutions. It excludes failed and reopened cases, and only considers issues it can map to permitted tools.'],
    ['2 candidates · 0 approved','Can the agent reproduce each fix?',
-    'CRM unlock · '+unlock.passed+' of '+unlock.passed+' checks passed',
-    'Cache recovery · '+recover.passed+' of '+recover.passed+' checks passed',
+    'CRM Unlock · '+unlock.passed+' of '+unlock.passed+' checks passed',
+    'Cache Recovery · '+recover.passed+' of '+recover.passed+' checks passed',
     'The agent selects a permitted action and tests it on synthetic data for each qualifying case. It checks that the intended change worked and unrelated records stayed intact.'],
-   ['2 approved workflows · v'+evidence.version,'Ready for incoming tickets',
-    'CRM unlock · Automatic after verification',
-    'Cache recovery · Approval on every ticket',
-    'The demo simulates reviewer approval. The engine loads only the exact build listed in its policy. A new report repair still needs separate Engineering and Security approval.']
+   ['2 agents ready · v'+evidence.version,'Ready for incoming tickets',
+    'CRM Unlock · Automatic after verification',
+    'Cache Recovery · Approval on every ticket',
+    'The demo simulates reviewer approval. The engine loads only the exact build listed in its policy. New automations require approval after testing.']
   ]
   function show(i){
    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))

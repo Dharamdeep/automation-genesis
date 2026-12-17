@@ -2,7 +2,7 @@
  const el=k=>document.getElementById('cx'+k), live=window.genesisLive
  const cfg=await fetch(live?'desk/config':'evidence/desk.json').then(r=>r.json())
  const channels=['call','web','chat','email'], select=el('Example'), input=el('Message')
- const names={send:'Send request',confirm:'Yes, that’s right',verify:'Simulate verified identity',process:'Run Genesis',approve:'Authorize this request only',decline:'Decline',build:'Test offline',engineering:'Simulate engineering signature',security:'Simulate security signature',release:'Release to demo library',reject:'Reject fix',repeat:'Send a repeat case',human:'Talk to a person'}
+ const names={send:'Send request',confirm:'Yes, that’s right',verify:'Simulate verified identity',process:'Run Genesis',approve:'Authorize this request only',decline:'Decline',build:'Test offline',engineering:'Approve automation',security:'Finish simulated release',release:'Release to demo library',reject:'Reject fix',repeat:'Send a repeat case',human:'Talk to a person'}
  const greet='Hi, I’m the Genesis virtual assistant. What can I help you with? Please don’t share passwords or codes.'
  const samples={reuse:'caller',compose:'caller2',build:'reportcall',prevent:'caller'}
  let channel='call',turns=[],token='',generation=0,clip,audio,auto=false,busy=false,confidence=1,recording,context
@@ -44,7 +44,7 @@
   el('Portal').hidden=mail;el('Mail').hidden=!mail
   const building=select.value==='build'
   document.querySelector('#contact h2').textContent=building?'Same issue. A different outcome.':{email:'Follow an email to L1 support',web:'Submit a support ticket',call:'Follow a support call',chat:'Start a support chat'}[channel]
-  document.querySelector('#contact h2 + p').textContent=building?'Report duplicate sales, inspect the agent’s failed drafts and simulate Engineering and Security approval of the new workflow. Then send a second ticket to see the approved fix run automatically.':'Choose a sample request and follow it through verification, a fix or a handoff to support.'
+  document.querySelector('#contact h2 + p').textContent=building?'Report duplicate sales, inspect the agent’s failed drafts and approve the finished automation. Then send a second ticket to see the approved fix run automatically.':'Choose a sample request and follow it through verification, a fix or a handoff to support.'
   if(!form){actionsHome.insertBefore(el('Actions'),el('Again'));return}
   el('FormActions').append(el('Actions'))
   el('Brand').textContent=mail?'New message':'ICX Service Portal'
@@ -125,7 +125,7 @@
   const installed=turns.some(t=>t.state==='Released')
   const rejected=row.state==='Release rejected'||!review.shadow.passed
   const reused=row.verified&&row.release_digest===review.digest
-  el('Gate').textContent=rejected?'Stopped · no release':reused?'Reused automatically':installed?'Approved and released':row.state==='Engineering signed'?'Awaiting Security':'Awaiting Engineering'
+  el('Gate').textContent=rejected?'Stopped · no release':reused?'Reused automatically':installed?'Approved and released':row.state==='Engineering signed'?'Verifying release':'Awaiting release approval'
   el('Library').textContent=installed?'✓ Library · Report repair v1.0.0 · '+(reused?'Verified on a new ticket':'Ready for the next matching ticket'):'Library unchanged · Original case assigned to support'
  }
  function notifyRepo(row){
@@ -165,7 +165,7 @@
   const offline=['Agent stopped','Offline tests passed','Engineering signed','Security signed','Released','Release rejected'].includes(row.state)
   if(offline)el('State').textContent='Escalated · original case'
   el('Route').textContent=offline?'Agent builds offline':row.clip==='prevent'?'Reuse + prevent':({REUSE:'Reuse',COMPOSE:'Compose',TRIAGE_AND_ESCALATE:'Investigate',BLOCK:'Block'})[row.strategy]||row.state
-  el('Detail').textContent=row.state==='Pending approval'?
+  el('Detail').textContent=row.state==='Released'?'Approved. Report Repair is now available for matching tickets.':row.state==='Pending approval'?
    (row.tools?.includes('grant')?'Authorize Finance access for this person only.':'Authorize cache recovery for this incident only.')+' The workflow is already permitted.':row.detail
   el('Tools').replaceChildren()
   for(const tool of new Set(row.tools||[]))add(el('Tools'),'span',tool)
@@ -219,7 +219,13 @@
     if(seq!==generation)return
     token=data.token;row=data.turn
    }else row={...cfg.traces[select.value][turns.length],channel}
-   turns.push(row);render(row)
+   turns.push(row)
+   if(key==='engineering'&&row.state==='Engineering signed'&&row.options[0]==='security'){
+    busy=false
+    await advance('security')
+    return
+   }
+   render(row)
    if(row.state==='Clarify'){auto=false;input.value='';confidence=1;if(structured()){body.value='';body.placeholder='Describe one issue, for example, My CRM account is locked.'}}
    if(auto&&row.state==='Pending approval')note('Walkthrough · The next step plays the reviewer role.')
    if(auto&&row.review)note('Walkthrough · Reviewer actions are simulated. The agent cannot sign its own work.')
