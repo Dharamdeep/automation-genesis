@@ -1,6 +1,7 @@
 """Runtime trust roots come only from operator configuration."""
 
 import os
+from contextvars import ContextVar
 from pathlib import Path
 from typing import Literal
 
@@ -49,17 +50,24 @@ def validate(bundle: Bundle) -> str:
     return digest(bundle.model_dump())
 
 
+# An isolated demonstration can supply its own ephemeral trust roots.
+demo_config: ContextVar[dict | None] = ContextVar("demo_config", default=None)
+
+
 def active() -> dict | None:
-    path = os.getenv("ACTIVE_RELEASE")
+    config = demo_config.get()
+    if config is None:
+        config = os.environ
+    path = config.get("ACTIVE_RELEASE")
     if not path:
         return None
     try:
         directory = Path(path)
         bundle = Bundle.model_validate_json((directory / "bundle.json").read_bytes())
         h = validate(bundle)
-        if h != os.getenv("RELEASE_PIN"):
+        if h != config.get("RELEASE_PIN"):
             raise ValueError("Unpinned release")
-        keys = [bytes.fromhex(os.environ[r.upper() + "_PUBLIC"]) for r in ROLES]
+        keys = [bytes.fromhex(config[r.upper() + "_PUBLIC"]) for r in ROLES]
         if keys[0] == keys[1]:
             raise ValueError("Two distinct reviewers required")
         for role, key in zip(ROLES, keys, strict=True):

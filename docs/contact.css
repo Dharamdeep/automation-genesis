@@ -1,20 +1,33 @@
-#contact{background:linear-gradient(170deg,#fff,#f4f2ff)}
-.cxFrame{border:1px solid #dedbf2;background:white;padding:12px;border-radius:30px;box-shadow:0 22px 54px #30277312}
-#cxChannels,.cxGrid{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}
-#cxChannels button{padding:12px 0;border-radius:18px;color:#41386c;background:#f5f4fb;margin:0}
-#cxChannels button[aria-pressed=true]{background:#341899;color:white}
-.cxGrid{grid-template-columns:1fr 1.15fr;margin-top:12px}
-.cxGrid>div{min-width:0;padding:clamp(16px,3vw,42px);border-radius:22px}
-.cxAgent{background:radial-gradient(ellipse at 10% 0,#6334ba,transparent 70%),#181437;color:white}
-.cxAgent small{color:#8afde6}
-.cxAgent h3{line-height:1.24;letter-spacing:-.6px;font-size:clamp(22px,2vw,31px);margin:18px 0}
-.cxAgent p{font-size:14px;color:#e1dcff}
-.cxWave{display:flex;gap:4px;align-items:center;height:68px;margin-top:18px}
-.cxWave i{flex:1;background:linear-gradient(#8dffe6,#b599ff);border-radius:12px}
-#cxOutcome{color:#382886;margin-bottom:14px}
-.cxPanel label{font-weight:bold}
-#contact button[hidden],#cxVoice[hidden]{display:none}
-#contact button:disabled{opacity:.6}
-#contact button{white-space:normal}
-@media(max-width:760px){.cxGrid{grid-template-columns:1fr}#cxChannels button{font-size:14px}.cxWave{height:38px}}
-@media(prefers-reduced-motion:no-preference){.listening i{animation:voice .55s ease-in-out infinite alternate}@keyframes voice{to{transform:scaleY(.25)}}}
+#contact{background:linear-gradient(155deg,#ffeff1,#f5f1ff 40%,#e9f5ff);padding-inline:max(4vw,(100vw - 1280px)/2)}
+.cxFrame{background:#ffffffde;border:1px solid white;border-radius:28px;box-shadow:0 24px 60px #3425741c;padding:clamp(12px,2vw,28px)}
+.cxHead,.cxButtons,.cxRow,#cxActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cxHead{justify-content:space-between;margin-bottom:16px}
+#cxChannels{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#contact button{margin:0;padding:12px 16px}
+#cxChannels button[aria-pressed=true]{background:#361c99;color:white}
+#cxExample{width:auto;max-width:100%;margin:0;padding:10px}
+.cxGrid{display:grid;grid-template-columns:1.1fr .9fr 1fr;gap:12px}
+.cxGrid article{min-width:0;border-radius:20px;background:white;border:1px solid #deddee;padding:clamp(15px,1.6vw,24px);overflow-wrap:anywhere}
+.cxGrid article.cxAgent{background:radial-gradient(ellipse at top left,#5e35bc,transparent 68%),#181236;color:white}
+.cxGrid small{font-size:13px}
+.cxAgent small{color:#a7fbea}
+.cxGrid article.cxEngine{background:linear-gradient(130deg,#ebfbff,#f0ecff)}
+.cxGrid h3{font-size:clamp(20px,1.8vw,28px);letter-spacing:-.7px;margin:22px 0 12px;line-height:1.22}
+.cxGrid p{font-size:16px;color:#45415a;line-height:1.45}
+#cxThread,#cxEvents{max-height:210px;overflow:auto;scrollbar-width:thin}
+#cxThread{min-height:185px;margin:14px 0}
+#cxThread div{padding:12px 14px;border-radius:4px 16px 16px;background:#ffffff1c;margin:4px 14px 12px 0;font-size:16px}
+#cxThread div.customer{border-radius:16px 4px 16px 16px;background:#b9f8e7;color:#1d1945;margin:4px 0 12px 15px}
+#cxThread b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+#cxEvents div{font-size:14px;padding:4px;border-left:2px solid #b3a2fe;padding-left:12px}
+#cxTools span,#cxState{background:#e6dcff;color:#3d238d;border-radius:10px;display:inline-block;padding:7px 10px;font-size:14px;font-weight:bold;margin:0 5px 6px 0}
+#cxState.done,#cxTools span:last-child{background:#c6f6e5;color:#06584a}
+#cxInput{margin-top:16px;font-weight:bold;font-size:14px}
+#cxMessage{margin:6px 0;flex:1;min-width:150px}
+.cxButtons{margin-top:14px}
+#cxNote{color:#48288c;font-weight:600;margin-top:14px}
+#cxMode{font-size:14px;color:#554e68}
+#contact [hidden]{display:none}
+#contact button:disabled{opacity:.55;cursor:default}
+@media(max-width:850px){.cxGrid{grid-template-columns:1fr 1fr}.cxAgent{grid-column:1/-1}#cxThread{min-height:0;max-height:155px}}
+@media(max-width:570px){.cxGrid{grid-template-columns:1fr}#contact button{padding:10px;font-size:14px}.cxGrid h3{margin:8px 0}.cxGrid p{margin:8px 0}#cxChannels{width:100%}#cxEvents{max-height:70px}}

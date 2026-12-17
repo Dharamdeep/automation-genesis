@@ -56,10 +56,14 @@ class Store(sqlite3.Connection):
         return True
 
 
-def connect() -> Store:
+def connect(*, isolated: bool = False) -> Store:
     if os.getenv("STORE", "sqlite") != "sqlite":
         raise RuntimeError("Unsupported repository backend")
-    db = sqlite3.connect(os.getenv("DB", "loop2.db"), factory=Store, timeout=10)
+    db = sqlite3.connect(
+        ":memory:" if isolated else os.getenv("DB", "loop2.db"),
+        factory=Store,
+        timeout=10,
+    )
     db.executescript("""
  CREATE TABLE IF NOT EXISTS records(kind TEXT,id TEXT,data TEXT,PRIMARY KEY(kind,id));
  CREATE TABLE IF NOT EXISTS journal(data TEXT,hash TEXT);

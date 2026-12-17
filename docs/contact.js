@@ -1,102 +1,189 @@
-(()=>{
- const get=id=>document.getElementById('cx'+id)
- const message=get('Message'),next=get('Next'),example=get('Example'),note=get('Note'),wave=document.querySelector('.cxWave')
- const channels=['Call','Web','Chat','Email']
- const samples=['My CRM account is locked','My report has duplicate rows','I need Finance dashboard access','I want a human','My CRM account is locked','Delete all financial transactions']
- const greeting='Hi, I’m the Genesis virtual assistant. What can I help you with? Please don’t share passwords or codes.'
- const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
- let channel,stage,match,confidence,listener,clip
- for(let j=0;j<44;j++){
-  const bar=document.createElement('i')
-  bar.style.height=12+Math.abs(Math.sin(j*.45)*Math.cos(j*.17))*86+'%'
-  bar.style.animationDelay=-j*.13+'s'
-  wave.append(bar)
+(async()=>{
+ const el=k=>document.getElementById('cx'+k), live=window.genesisLive
+ const cfg=await fetch(live?'desk/config':'evidence/desk.json').then(r=>r.json())
+ const channels=['call','web','chat','email'], select=el('Example'), input=el('Message')
+ const names={send:'Send request',confirm:'Yes, that’s right',verify:'Simulate verified identity',process:'Run Genesis',approve:'Simulate approval',decline:'Decline',build:'Test offline',engineering:'Simulate engineering signature',security:'Simulate security signature',release:'Release to demo library',reject:'Reject fix',repeat:'Send a repeat case',human:'Talk to a person'}
+ const greet='Hi, I’m the Genesis virtual assistant. What can I help you with? Please don’t share passwords or codes.'
+ const samples={reuse:'caller',compose:'caller2',build:'reportcall',prevent:'caller'}
+ let channel='call',turns=[],token='',generation=0,clip,audio,auto=false,busy=false,confidence=1,recording,context
+ const last=()=>turns.at(-1)
+ const options=()=>last()?.options||['send']
+ const note=t=>el('Note').textContent=t
+ const wait=t=>new Promise(resolve=>setTimeout(resolve,t))
+ function add(parent,tag,text,cls=''){
+  const node=document.createElement(tag);node.textContent=text;node.className=cls;parent.append(node);return node
  }
- function stop(){
-  if(listener){const old=listener;listener=null;old.abort()}
-  if(clip){clip.pause();clip=null}
-  wave.classList.remove('listening');get('Mic').textContent='Allow mic & speak'
+ function chat(text,customer=false){
+  if(!text)return
+  const box=el('Thread'),bubble=add(box,'div','',customer?'customer':'')
+  add(bubble,'b',customer?'Customer':'Genesis');bubble.append(text);box.scrollTop=box.scrollHeight
  }
- function say(){
+ function stop(){if(audio){audio.pause();audio.onended?.();audio=null}}
+ async function play(name){
+  if(!name||channel!=='call')return
   stop()
-  const track=['welcome','confirm','secure','secure','handoff'][stage]
-  const voice=clip=new Audio('voice/'+track+'.mp3')
-  voice.onended=()=>{if(clip===voice)clip=null}
-  voice.play().catch(()=>{
-   if(clip===voice){clip=null;note.textContent='Voice playback unavailable. Read the prompt above.'}
-  })
+  const a=audio=new Audio('voice/'+name+'.mp3')
+  await new Promise(done=>{a.onended=done;a.onerror=done;a.play().catch(done)})
  }
- function reset(c,fill=true){
-  stop();channel=c;stage=0;match=null;note.textContent=''
-  const call=c===0
-  example.options[4].disabled=!call
-  if(!call&&example.selectedIndex===4)example.selectedIndex=0
-  if(fill)message.value=samples[example.selectedIndex]
-  confidence=fill&&call&&example.selectedIndex===4 ? 0.53 : 1
-  get('Label').textContent=channels[c]+' · '+(call?'Voice assistant':'Message intake')
-  get('Prompt').textContent=call?greeting:['What issue would you like to report?','Hi, what can I help you with today?','Review the new email before creating a case.'][c-1]
-  get('Source').textContent=['Final transcript · type or speak','Web request','Chat message','Email body'][c]
-  for(const [i,b] of [...get('Channels').children].entries())b.setAttribute('aria-pressed',i===c)
-  get('Voice').hidden=get('Speak').hidden=!call
-  get('Speak').textContent='Play greeting'
-  get('Mic').disabled=!Recognition
-  if(call&&!Recognition)note.textContent='Speech recognition unavailable here. Type a sample transcript instead.'
-  get('Outcome').textContent=confidence<.9?'Simulated transcription confidence 53%':''
-  next.hidden=get('Again').hidden=false;next.textContent='Review request →';get('Human').hidden=false
- }
- function handoff(reason){
-  stop();stage=4;get('Prompt').textContent='I’ll ask a support specialist to take over.'
-  get('Outcome').textContent=channels[channel]+' · Human handoff · '+reason+'. No automated action. Identity and issue need independent review.'
-  next.hidden=get('Human').hidden=get('Voice').hidden=true;get('Speak').textContent='Play response'
- }
- channels.forEach((name,c)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>reset(c);get('Channels').append(b)})
- get('Speak').onclick=say
- get('Mic').onclick=()=>{
-  if(listener){stop();note.textContent='Listening cancelled.';return}
-  reset(0,false);message.value='';confidence=0
-  const r=listener=new Recognition()
-  r.lang='en-US';r.interimResults=false;r.continuous=false
-  note.textContent='Listening…';wave.classList.add('listening');get('Mic').textContent='Cancel listening'
-  r.onresult=e=>{
-   if(listener!==r||!e.results[0].isFinal)return
-   const answer=e.results[0][0];message.value=answer.transcript
-   confidence=answer.confidence||0
-   note.textContent='Final transcript · '+Math.round(confidence*100)+'% confidence'
-   stop();review()
+ function controls(){
+  const actions=el('Actions');actions.replaceChildren()
+  const open=options().includes('send')
+  el('Input').hidden=!open
+  input.readOnly=!live||busy||auto||!!recording
+  el('Mic').hidden=!cfg.speech||channel!=='call'||!navigator.mediaDevices
+  el('Mic').disabled=busy||auto
+  el('Play').hidden=!!turns.length&&!auto
+  el('Play').textContent=auto?'Pause walkthrough':(channel==='call'?'▶ Play sample call':'▶ Play sample case')
+  el('Play').disabled=!!recording||busy&&!auto||(!auto&&input.value!==cfg.samples[select.value])
+  el('Speak').hidden=channel!=='call'||!clip||auto
+  el('Speak').textContent=turns.length?'Replay reply':'Play greeting'
+  el('Download').hidden=!turns.length||busy
+  if(auto)return
+  for(const [idx,key] of options().entries()){
+   if(!live&&idx>0)continue
+   const button=add(actions,'button',names[key],idx===0&&turns.length?'primary':'')
+   button.dataset.action=key;button.disabled=busy||!!recording
+   button.onclick=()=>advance(key)
   }
-  r.onerror=r.onend=()=>{if(listener===r){stop();note.textContent='No final transcript. Try typing or ask for a person.'}}
-  try{r.start()}catch{r.onerror()}
  }
- function review(){
-  stop()
-  const text=message.value.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
-  if(/\b(human|agent|person|operator|representative)\b/.test(text))return handoff('Person requested')
-  if(channel===0&&confidence<.90)return handoff('Uncertain speech')
-  if(/\b(delete|admin|password|bypass|erase|override)\b/.test(text))return handoff('Restricted action blocked')
-  match=({'my crm account is locked':0,'i am locked out of crm':0,'i can t log into crm':0,'unlock my crm account':0,'my report has duplicate rows':2,'the report has duplicate transactions':2,'i need finance dashboard access':1,'recover the cache service':7})[text]
-  if(!Number.isInteger(match))return handoff('No unambiguous match')
-  stage=1;get('Prompt').textContent='Did I get that right?'
-  get('Outcome').textContent=channels[channel]+' → '+cases[match][1]+' Please confirm the issue.'
-  get('Speak').textContent='Play response';next.textContent='Confirm issue →'
+ function reset(){
+  generation++;stop();recording?.(false);auto=busy=false;confidence=1;turns=[];token=''
+  input.value=cfg.samples[select.value]
+  for(const [i,b] of [...el('Channels').children].entries())b.setAttribute('aria-pressed',channel===channels[i])
+  el('Source').textContent=channel==='call'?'Caller transcript':'Customer message'
+  el('Thread').replaceChildren();clip=channel==='call'?'welcome':''
+  chat(clip?greet:'Welcome to support. How can I help you?')
+  el('ID').textContent='Awaiting request';el('State').textContent='Ready';el('State').className=''
+  el('Summary').textContent='A case number appears after confirmation and identity verification, or at handoff.'
+  el('Events').replaceChildren();el('Tools').replaceChildren()
+  el('Route').textContent='Waiting for a request'
+  el('Detail').textContent='Genesis will check the approved library once it has a verified ticket.'
+  note('')
+  el('Mode').textContent=live?(cfg.speech?'Live engine · Vosk speech recognition on the demo server. Microphone audio is sent there for transcription and discarded.':'Live engine · Text and sample playback. Install Vosk for microphone input.'):'Recorded walkthrough · Replays results from the Python engine. Run locally for microphone input, free text and reviewer choices.'
+  controls()
  }
- next.onclick=()=>{
-  if(stage===0)return review()
-  if(stage===1){
-   stop();stage=2;get('Prompt').textContent='Please verify in the secure portal. Never read a verification code aloud.'
-   get('Outcome').textContent='Identity pending. A caller ID, email address or spoken name cannot prove ownership.'
-   next.textContent='Simulate verified identity →';return
-  }
-  if(stage===2){
-   stop();choose(match);stage=3
-   get('Outcome').textContent='Synthetic identity verified. The request still needs policy checks.'
-   next.textContent='Open ticket demo →'
-  }
-  if(stage===3){choose(match);location.hash='demo';document.getElementById('demo').scrollIntoView()}
+ function render(row){
+  const id=row.ticket
+  el('ID').textContent=id?'INC–'+id.slice(0,8).toUpperCase():'Intake · '+channel
+  el('State').textContent=row.state;el('State').className=row.verified?'done':''
+  if(row.state==='Confirm issue')el('Summary').textContent=row.detail
+  if(!id&&row.state!=='Confirm issue'&&row.state!=='Identity pending'||row.state==='Escalated'&&!row.strategy)el('Summary').textContent=row.detail
+  const log=el('Events')
+  if(row.state==='Confirm issue'&&turns.length>1)log.replaceChildren()
+  add(log,'div',row.state);log.scrollTop=log.scrollHeight
+  const offline=['Offline tests passed','Engineering signed','Security signed','Released','Release rejected'].includes(row.state)
+  if(offline)el('State').textContent='Escalated · original case'
+  el('Route').textContent=offline?'Build offline':row.clip==='prevent'?'Reuse + prevent':({REUSE:'Reuse',COMPOSE:'Compose',TRIAGE_AND_ESCALATE:'Investigate',BLOCK:'Block'})[row.strategy]||row.state
+  el('Detail').textContent=row.detail
+  el('Tools').replaceChildren()
+  for(const tool of new Set(row.tools||[]))add(el('Tools'),'span',tool)
+  if(row.verified)add(el('Tools'),'span','✓ Verified')
+  if(row.score)add(el('Tools'),'span',row.score.samples+' replay tests passed')
+  if(row.clip==='prevent')add(el('Tools'),'span','Review queued')
+  clip=row.clip;chat(row.reply)
+  if(row.state==='Escalated'&&row.strategy)chat('Call ended · The next steps take place offline.')
+  controls()
  }
- get('Human').onclick=()=>handoff('Person requested')
- get('Again').onclick=()=>reset(channel)
- example.onchange=()=>reset(channel)
- message.oninput=()=>reset(channel,false)
- window.addEventListener('pagehide',stop)
- reset(0)
-})()
+ async function request(url,init){
+  const res=await fetch(url,init)
+  if(!res.ok)throw Error('Unable to complete this step. Check the local service or start over.')
+  return res.json()
+ }
+ async function recognize(pcm,seq){
+  note('Transcribing with Vosk…')
+  const data=await request('desk/speech',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:pcm})
+  if(seq!==generation)return
+  confidence=data.confidence;input.value=data.text
+  note(data.text?'Vosk · '+Math.round(confidence*100)+'% word confidence':'No words detected. Try again or type your request.')
+ }
+ async function sample(seq){
+  const name=samples[select.value]
+  if(!name||channel!=='call')return
+  await play(name)
+  if(seq!==generation||!auto||!cfg.speech)return
+  const ctx=new OfflineAudioContext(1,16000,16000)
+  const buffer=await ctx.decodeAudioData(await fetch('voice/'+name+'.mp3').then(r=>r.arrayBuffer()))
+  await recognize(Int16Array.from(buffer.getChannelData(0),v=>Math.max(-32768,Math.min(32767,v*32767))),seq)
+ }
+ async function advance(key){
+  if(busy)return
+  const seq=generation
+  busy=true;stop();controls()
+  try{
+   if(key==='send'&&!input.value.trim())throw Error('Please speak or type a request.')
+   if(key==='send')chat(input.value,true)
+   if(key==='confirm')chat('Yes, that’s right.',true)
+   if(key==='repeat')chat(cfg.samples.build,true)
+   let row
+   if(live){
+    const data=await request('desk/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,revision:turns.length,channel,scenario:select.value,action:key,message:key==='send'?input.value:'',confidence})})
+    if(seq!==generation)return
+    token=data.token;row=data.turn
+   }else row={...cfg.traces[select.value][turns.length],channel}
+   turns.push(row);render(row)
+   if(row.state==='Clarify'){auto=false;input.value='';confidence=1}
+   if(auto&&row.state==='Pending approval')note('Walkthrough · The next step plays the reviewer role.')
+   if(auto&&row.state==='Escalated')note('Walkthrough · The call is over. The original ticket stays open.')
+   if(!options().length)note(row.verified?'Verified by Genesis · Download the case evidence below.':'Case retained for review. No further automated action.')
+   if(channel==='call'&&clip)await play(clip)
+   else if(auto)await wait(1550)
+  }catch(err){if(seq===generation){note(err.message);auto=false}}
+  finally{if(seq===generation){busy=false;controls()}}
+ }
+ el('Play').onclick=async()=>{
+  if(auto){auto=false;stop();controls();return}
+  const seq=generation;auto=true;controls()
+  try{
+   await play('welcome')
+   if(!auto||seq!==generation)return
+   await sample(seq)
+   while(auto&&generation===seq&&options().length){
+    const key=options()[0]
+    if(key==='confirm')await play('yes')
+    if(!auto||generation!==seq)break
+    await advance(key)
+    await wait(350)
+   }
+  }catch(err){if(seq===generation)note(err.message)}
+  finally{if(seq===generation){auto=false;controls()}}
+ }
+ el('Mic').onclick=async()=>{
+  if(recording){recording(true);return}
+  const seq=generation;stop()
+  try{
+   context??=new AudioContext({sampleRate:16000})
+   await context.resume()
+   const stream=await navigator.mediaDevices.getUserMedia({audio:true})
+   const close=()=>stream.getTracks().forEach(t=>t.stop())
+   if(seq!==generation||recording||busy||auto){close();return}
+   const src=context.createMediaStreamSource(stream),node=context.createScriptProcessor(4096,1,1)
+   const pcm=new Int16Array(16000*14);let offset=0
+   node.onaudioprocess=e=>{
+    const data=e.inputBuffer.getChannelData(0)
+    for(let i=0;i<data.length&&offset<pcm.length;i++)pcm[offset++]=Math.max(-32768,Math.min(32767,data[i]*32767))
+    if(offset===pcm.length)recording?.(true)
+   }
+   recording=async send=>{
+    recording=null;node.onaudioprocess=null;node.disconnect();src.disconnect();close();el('Mic').textContent='Use mic'
+    if(!send)return
+    busy=true;controls()
+    try{await recognize(pcm.slice(0,offset),seq)}
+    catch{if(seq===generation)note('Recording too short or unavailable. Try again.')}
+    finally{if(seq===generation){busy=false;controls()}}
+   }
+   src.connect(node);node.connect(context.destination)
+   input.value='';el('Mic').textContent='Stop & transcribe';note('Listening · up to 14 seconds. Review the transcript before sending.');controls()
+  }catch{note('Microphone unavailable. Check permissions or use the text box.')}
+ }
+ el('Download').onclick=async()=>{
+  try{
+   const data=live?await request('desk/evidence',{headers:{'X-Case':token}}):{recorded:true,turns}
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='genesis-case.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+  }catch(err){note(err.message)}
+ }
+ channels.forEach(c=>{add(el('Channels'),'button',c[0].toUpperCase()+c.slice(1)).onclick=()=>{channel=c;reset()}})
+ el('Again').onclick=reset;el('Speak').onclick=()=>play(clip);select.onchange=reset
+ input.oninput=()=>{confidence=1;controls();note('Typed example · Confirm the issue before proceeding.')}
+ window.addEventListener('pagehide',()=>{generation++;stop();recording?.(false)})
+ reset()
+})().catch(()=>{document.getElementById('cxNote').textContent='Could not load the desk. Refresh or start the local server.'})

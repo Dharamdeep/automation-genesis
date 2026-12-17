@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pydantic>=2
+httpx
+PyYAML>=6
+cryptography>=44
+vosk==0.3.44 ; sys_platform == "darwin"
+vosk==0.3.45 ; sys_platform != "darwin"

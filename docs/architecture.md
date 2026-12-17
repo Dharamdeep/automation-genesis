@@ -73,7 +73,7 @@ The dashboard shares a session-local advisory queue with the Offline factory tab
 
 ## Omnichannel intake before Loop 1
 
-The local API accepts one final customer message per event. The dashboard's Contact intake tab uses the same contract. The public site has an independent, simulated client with optional browser speech playback and recognition. The browser may send speech to a recognition provider. Use fictional data only. Typed examples bypass the speech-quality check.
+The local API accepts one final customer message per event. The dashboard's Contact intake tab uses the same contract. GitHub Pages replays exported traces. The local support desk sends microphone audio only to its own Vosk server. See SHOWCASE.md in the repository. Use fictional data only. Typed examples bypass the speech-quality check.
 
 | Source | Input to a production adapter | Safeguard |
 |---|---|---|

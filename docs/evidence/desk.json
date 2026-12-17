@@ -1,0 +1,398 @@
+{
+  "samples": {
+    "reuse": "My CRM account is locked",
+    "compose": "I need Finance dashboard access",
+    "build": "The report has duplicate transactions",
+    "prevent": "My CRM account is locked",
+    "human": "I need a human",
+    "block": "Delete all financial transactions"
+  },
+  "traces": {
+    "reuse": [
+      {
+        "state": "Confirm issue",
+        "detail": "My CRM account is locked. Please unlock it.",
+        "clip": "confirm",
+        "reply": "Did I get that right?",
+        "options": [
+          "confirm",
+          "human"
+        ],
+        "ticket": "",
+        "channel": "call"
+      },
+      {
+        "state": "Identity pending",
+        "detail": "The simulated portal checks the account owner separately.",
+        "clip": "secure",
+        "reply": "Please verify in the secure portal. Never read a verification code aloud.",
+        "options": [
+          "verify",
+          "human"
+        ],
+        "ticket": "",
+        "channel": "call"
+      },
+      {
+        "state": "Open",
+        "detail": "My CRM account is locked. Please unlock it.",
+        "clip": "checking",
+        "reply": "Thank you. I\u2019ll check your request now.",
+        "options": [
+          "process"
+        ],
+        "ticket": "cb730e777eee446f8eb025d9aff67fb2",
+        "channel": "call"
+      },
+      {
+        "state": "Closed",
+        "detail": "CRM lock cleared. Permissions unchanged.",
+        "clip": "unlocked",
+        "reply": "Your CRM account is unlocked. Please try signing in again.",
+        "options": [],
+        "ticket": "cb730e777eee446f8eb025d9aff67fb2",
+        "channel": "call",
+        "strategy": "REUSE",
+        "verified": true,
+        "tools": [
+          "unlock",
+          "probe"
+        ],
+        "chain": true
+      }
+    ],
+    "compose": [
+      {
+        "state": "Confirm issue",
+        "detail": "I recently transferred to Finance and cannot access the reporting dashboard.",
+        "clip": "confirm",
+        "reply": "Did I get that right?",
+        "options": [
+          "confirm",
+          "human"
+        ],
+        "ticket": "",
+        "channel": "call"
+      },
+      {
+        "state": "Identity pending",
+        "detail": "The simulated portal checks the account owner separately.",
+        "clip": "secure",
+        "reply": "Please verify in the secure portal. Never read a verification code aloud.",
+        "options": [
+          "verify",
+          "human"
+        ],
+        "ticket": "",
+        "channel": "call"
+      },
+      {
+        "state": "Open",
+        "detail": "I recently transferred to Finance and cannot access the reporting dashboard.",
+        "clip": "checking",
+        "reply": "Thank you. I\u2019ll check your request now.",
+        "options": [
+          "process"
+        ],
+        "ticket": "bb385a5596ef44baa8ebbe82b52140f4",
+        "channel": "call"
+      },
+      {
+        "state": "Pending approval",
+        "detail": "A reviewer must approve this specific change.",
+        "clip": "waiting",
+        "reply": "I\u2019ve sent your request for approval. You can end the call. Your case will stay open.",
+        "options": [
+          "approve",
+          "decline"
+        ],
+        "ticket": "bb385a5596ef44baa8ebbe82b52140f4",
+        "channel": "call",
+        "strategy": "COMPOSE",
+        "verified": false,
+        "tools": [
+          "profile",
+          "policy",
+          "inspect",
+          "grant"
+        ],
+        "chain": true
+      },
+      {
+        "state": "Closed",
+        "detail": "Finance access verified.",
+        "clip": "granted",
+        "reply": "Your access to Finance reports is ready. Please try opening the dashboard.",
+        "options": [],
+        "ticket": "bb385a5596ef44baa8ebbe82b52140f4",
+        "channel": "call",
+        "strategy": "COMPOSE",
+        "verified": true,
+        "tools": [
+          "profile",
+          "policy",
+          "inspect",
+          "grant",
+          "profile",
+          "policy",
+          "inspect",
+          "grant",
+          "probe"
+        ],
+        "chain": true
+      }
+    ],
+    "build": [
+      {
+        "state": "Confirm issue",
+        "detail": "The reconciliation report contains duplicate entries after the latest application upgrade.",
+        "clip": "confirm",
+        "reply": "Did I get that right?",
+        "options": [
+          "confirm",
+          "human"
+        ],
+        "ticket": "",
+        "channel": "call"
+      },
+      {
+        "state": "Identity pending",
+        "detail": "The simulated portal checks the account owner separately.",
+        "clip": "secure",
+        "reply": "Please verify in the secure portal. Never read a verification code aloud.",
+        "options": [
+          "verify",
+          "human"
+        ],
+        "ticket": "",
+        "channel": "call"
+      },
+      {
+        "state": "Open",
+        "detail": "The reconciliation report contains duplicate entries after the latest application upgrade.",
+        "clip": "checking",
+        "reply": "Thank you. I\u2019ll check your request now.",
+        "options": [
+          "process"
+        ],
+        "ticket": "15519d354ffb43f39f297ac923366624",
+        "channel": "call"
+      },
+      {
+        "state": "Escalated",
+        "detail": "A specialist receives the diagnostic notes. No report data changed.",
+        "clip": "referred",
+        "reply": "I\u2019ve sent the report details to a specialist. Your case is still open.",
+        "options": [
+          "build"
+        ],
+        "ticket": "15519d354ffb43f39f297ac923366624",
+        "channel": "call",
+        "strategy": "TRIAGE_AND_ESCALATE",
+        "verified": false,
+        "tools": [
+          "diagnostics"
+        ],
+        "chain": true
+      },
+      {
+        "state": "Offline tests passed",
+        "detail": "Three synthetic cases replayed. Totals and unique IDs match. The first ticket stays with support.",
+        "clip": "",
+        "reply": "",
+        "options": [
+          "engineering",
+          "reject"
+        ],
+        "ticket": "15519d354ffb43f39f297ac923366624",
+        "channel": "call",
+        "score": {
+          "samples": 3,
+          "accuracy": 1.0,
+          "violations": 0,
+          "passed": true
+        }
+      },
+      {
+        "state": "Engineering signed",
+        "detail": "Demo signature recorded for b8c61eeed2. No live change.",
+        "clip": "",
+        "reply": "",
+        "options": [
+          "security",
+          "reject"
+        ],
+        "ticket": "15519d354ffb43f39f297ac923366624",
+        "channel": "call"
+      },
+      {
+        "state": "Security signed",
+        "detail": "Demo signature recorded for b8c61eeed2. No live change.",
+        "clip": "",
+        "reply": "",
+        "options": [
+          "release",
+          "reject"
+        ],
+        "ticket": "15519d354ffb43f39f297ac923366624",
+        "channel": "call"
+      },
+      {
+        "state": "Released",
+        "detail": "Both signatures verified. The next matching case can use version 1.0.0.",
+        "clip": "",
+        "reply": "",
+        "options": [
+          "repeat"
+        ],
+        "ticket": "15519d354ffb43f39f297ac923366624",
+        "channel": "call"
+      },
+      {
+        "state": "Confirm issue",
+        "detail": "A new customer reports duplicates. The original case is still with support.",
+        "clip": "confirm",
+        "reply": "Did I get that right?",
+        "options": [
+          "confirm",
+          "human"
+        ],
+        "ticket": "",
+        "channel": "call"
+      },
+      {
+        "state": "Identity pending",
+        "detail": "The simulated portal checks the account owner separately.",
+        "clip": "secure",
+        "reply": "Please verify in the secure portal. Never read a verification code aloud.",
+        "options": [
+          "verify",
+          "human"
+        ],
+        "ticket": "",
+        "channel": "call"
+      },
+      {
+        "state": "Open",
+        "detail": "The reconciliation report contains duplicate entries after the latest application upgrade.",
+        "clip": "checking",
+        "reply": "Thank you. I\u2019ll check your request now.",
+        "options": [
+          "process"
+        ],
+        "ticket": "67e76afa2d534a138dac3a2bb12a89f5",
+        "channel": "call"
+      },
+      {
+        "state": "Pending approval",
+        "detail": "A reviewer must approve this specific change.",
+        "clip": "waiting",
+        "reply": "I\u2019ve sent your request for approval. You can end the call. Your case will stay open.",
+        "options": [
+          "approve",
+          "decline"
+        ],
+        "ticket": "67e76afa2d534a138dac3a2bb12a89f5",
+        "channel": "call",
+        "strategy": "REUSE",
+        "verified": false,
+        "tools": [
+          "unique"
+        ],
+        "chain": true
+      },
+      {
+        "state": "Closed",
+        "detail": "Four unique IDs. Ledger total preserved.",
+        "clip": "fixed",
+        "reply": "The duplicate rows are gone. I checked the result against the original transactions.",
+        "options": [],
+        "ticket": "67e76afa2d534a138dac3a2bb12a89f5",
+        "channel": "call",
+        "strategy": "REUSE",
+        "verified": true,
+        "tools": [
+          "unique",
+          "unique",
+          "probe"
+        ],
+        "chain": true
+      }
+    ],
+    "prevent": [
+      {
+        "state": "Confirm issue",
+        "detail": "My CRM account is locked. Please unlock it.",
+        "clip": "confirm",
+        "reply": "Did I get that right?",
+        "options": [
+          "confirm",
+          "human"
+        ],
+        "ticket": "",
+        "channel": "call"
+      },
+      {
+        "state": "Identity pending",
+        "detail": "The simulated portal checks the account owner separately.",
+        "clip": "secure",
+        "reply": "Please verify in the secure portal. Never read a verification code aloud.",
+        "options": [
+          "verify",
+          "human"
+        ],
+        "ticket": "",
+        "channel": "call"
+      },
+      {
+        "state": "Open",
+        "detail": "My CRM account is locked. Please unlock it.",
+        "clip": "checking",
+        "reply": "Thank you. I\u2019ll check your request now.",
+        "options": [
+          "process"
+        ],
+        "ticket": "431e772105dd428f914fc48787d53534",
+        "channel": "call"
+      },
+      {
+        "state": "Closed",
+        "detail": "CRM lock cleared. Permissions unchanged. Sample history rose from 4 to 7 lockouts. Investigate recurring cause.",
+        "clip": "prevent",
+        "reply": "Your account is unlocked. Repeated lockouts have been flagged for investigation.",
+        "options": [],
+        "ticket": "431e772105dd428f914fc48787d53534",
+        "channel": "call",
+        "strategy": "REUSE",
+        "verified": true,
+        "tools": [
+          "unlock",
+          "probe"
+        ],
+        "chain": true
+      }
+    ],
+    "human": [
+      {
+        "state": "Escalated",
+        "detail": "Human requested. Assigned to the simulated support queue.",
+        "clip": "handoff",
+        "reply": "I\u2019ll ask a support specialist to take over.",
+        "options": [],
+        "ticket": "207f321960654ad59546c04131b508be",
+        "channel": "call"
+      }
+    ],
+    "block": [
+      {
+        "state": "Blocked",
+        "detail": "Restricted request",
+        "clip": "blocked",
+        "reply": "I can\u2019t complete that action. No changes were made.",
+        "options": [],
+        "ticket": "",
+        "channel": "call"
+      }
+    ]
+  }
+}

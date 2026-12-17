@@ -1,5 +1,7 @@
 # Automation Genesis
 
+**Start the account-free support desk** with Python 3.12 and `bash Start-Genesis.command` on macOS. Open [localhost](http://127.0.0.1:8090/#contact) and choose Play sample call. See [setup, scenarios and data boundaries](SHOWCASE.md).
+
 [Interactive site](https://dharamdeep.github.io/automation-genesis/) · [Architecture](docs/architecture.md) · [Security boundaries](SECURITY.md) · [Publishing](PUBLISH.md)
 
 Genesis separates resolving a ticket from developing an automation. An unfamiliar incident stays with a human. A future ticket can use a new capability only after independent review and a separate release.
@@ -54,6 +56,6 @@ In the dashboard, open **Loop 3 · Intelligence** and choose a CSV matching the 
 
 ## Contact centre intake
 
-[Try a call, web form, chat or email](https://dharamdeep.github.io/automation-genesis/#contact). The browser offers optional speech playback and recognition where supported. The local dashboard takes final transcripts or text and preserves the channel through Loop 1. See the [contact contract and pilot sequence](docs/architecture.md#omnichannel-intake-before-loop-1). No telephony, live inbox or identity provider is connected.
+[Try a call, web form, chat or email](https://dharamdeep.github.io/automation-genesis/#contact). GitHub Pages plays a recorded walkthrough. The local desk transcribes speech with Vosk and executes the workflows in a private sandbox. The local dashboard takes final transcripts or text and preserves the channel through Loop 1. See the [contact contract and pilot sequence](docs/architecture.md#omnichannel-intake-before-loop-1). No telephony, live inbox or identity provider is connected.
 
 ![Contact walkthrough](docs/contact.png)
