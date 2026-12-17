@@ -3,7 +3,7 @@
  const message=get('Message'),next=get('Next'),example=get('Example'),note=get('Note'),wave=document.querySelector('.cxWave')
  const channels=['Call','Web','Chat','Email']
  const samples=['My CRM account is locked','My report has duplicate rows','I need Finance dashboard access','I want a human','My CRM account is locked','Delete all financial transactions']
- const greeting='Hi, I’m the Genesis virtual assistant. What can I help you with? Say “human” at any time. Please don’t share passwords or codes.'
+ const greeting='Hi, I’m the Genesis virtual assistant. What can I help you with? Please don’t share passwords or codes.'
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
  let channel,stage,match,confidence,listener,clip
  for(let j=0;j<44;j++){
