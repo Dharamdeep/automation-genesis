@@ -20,7 +20,8 @@ with sync_playwright() as p:
     page.goto(f"http://127.0.0.1:{server.server_port}")
 
     page.wait_for_selector("#cxChannels button")
-    page.click('#notice a')
+    assert page.is_visible(".hero .art img")
+    page.click('nav a[href="#walkthrough"]')
     page.wait_for_selector("#walkNext:enabled")
     for step in range(6):
         assert page.inner_text("#walkCount").startswith("2" if step < 4 else "3")

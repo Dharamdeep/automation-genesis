@@ -1,6 +1,4 @@
 (()=>{
- const bar=document.querySelector('#notice')
- bar.querySelector('button').onclick=()=>bar.remove()
  const form=document.querySelector('#finder'), field=form.querySelector('input')
  const views=[...document.querySelectorAll('#views button')]
  const options=document.querySelector('#suggestions')

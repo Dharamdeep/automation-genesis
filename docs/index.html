@@ -1,20 +1,15 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Automation Genesis — From a support ticket to a reusable fix</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="architecture.css"><script defer src="architecture.js"></script><script defer src="demo.js"></script><script defer src="intelligence.js"></script>
 <script src="desk-mode.js"></script><script defer src="repository.js"></script><script defer src="contact.js"></script><link rel="stylesheet" href="contact.css">
-<link rel="stylesheet" href="landing.css"><script defer src="walkthrough.js"></script><script defer src="landing.js"></script><header><nav><strong><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><defs><linearGradient id="mark" x2="1" y2="1"><stop stop-color="#ff4b00"/><stop offset=".5" stop-color="#fb004d"/><stop offset="1" stop-color="#630bfa"/></linearGradient></defs><path stroke="url(#mark)" fill="none" stroke-width="6" transform="rotate(-30 20 20)" d="M20 20C9 1 -3 28 11 28C21 28 22 12 30 12C43 12 32 39 20 20Z"/></svg> Automation Genesis</strong><a href="#repository">Repository</a><a href="#contact">Support desk</a><a href="#architecture">Architecture</a><a href="#intelligence">Intelligence</a><a href="#start">Quick start</a><a class="outline" href="https://github.com/dharamdeep/automation-genesis">GitHub</a></nav></header>
+<link rel="stylesheet" href="landing.css"><script defer src="walkthrough.js"></script><script defer src="landing.js"></script><header><nav><strong><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><defs><linearGradient id="mark" x2="1" y2="1"><stop stop-color="#ff4b00"/><stop offset=".5" stop-color="#fb004d"/><stop offset="1" stop-color="#630bfa"/></linearGradient></defs><path stroke="url(#mark)" fill="none" stroke-width="6" transform="rotate(-30 20 20)" d="M20 20C9 1 -3 28 11 28C21 28 22 12 30 12C43 12 32 39 20 20Z"/></svg> Automation Genesis</strong><a href="#walkthrough">5-minute demo</a><a href="#repository">Repository</a><a href="#contact">Support desk</a><a href="#architecture">Architecture</a><a href="#intelligence">Intelligence</a><a href="#start">Quick start</a><a class="outline" href="https://github.com/dharamdeep/automation-genesis">GitHub</a></nav></header>
 <main>
-<aside id="notice">See how a new fix becomes reusable. <a href="#walkthrough">Start the five-minute demo ›</a><button aria-label="Dismiss announcement">×</button></aside>
-<section class="welcome">
-<h1>The automation engine that builds its own automations.</h1>
-<div id="views" role="group" aria-label="Explore Genesis"><button aria-pressed="true">Support</button><button aria-pressed="false">Operations</button></div>
-<p id="intro">Genesis turns past tickets into approved workflows. It reuses fixes or combines existing steps. While support handles a new issue, an agent builds and tests a fix offline for approval and future reuse.</p>
-<form id="finder" role="search"><input aria-label="Find a support demo" placeholder="What would you like to explore?" maxlength="180" autocomplete="off"><button aria-label="Find demo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l18 9-18 9 3-9zM6 12h15"/></svg></button></form>
-<div id="suggestions"></div>
-<div class="features">
-<a href="#initial"><img src="stack.svg" alt=""><div><span>Historical intelligence</span><h2>Build the first repository</h2><b>Explore the build ›</b></div></a>
-<a id="showBuild" href="#contact"><img src="genesis.webp" alt=""><div><span>Engineering agent</span><h2>Watch the agent build</h2><b>Try the scenario ›</b></div></a>
-<a href="#repository"><img src="shield.svg" alt=""><div><span>Approved workflows</span><h2>Reuse a verified fix</h2><b>Browse the repository ›</b></div></a>
-</div>
+<section class="hero">
+<div><small>Automation Genesis · L1 support</small>
+<h1>The automation engine that builds <em>its own automations.</em></h1>
+<p>Genesis builds its first automation repository from successful fixes in past support tickets. For requests by phone, web, chat or email, it <strong>reuses an approved fix</strong> or <strong>combines existing steps</strong> to resolve the issue.</p>
+<p class="example"><strong>What if the issue is new?</strong> While support handles the current ticket, an agent builds and tests a new automation offline. <strong>Once approved, Genesis adds it to the repository</strong> so it can resolve matching tickets automatically next time.</p>
+<a class="primary" id="showBuild" href="#contact">Watch the agent build →</a> <a class="secondary" href="#initial">See the first build</a></div>
+<div class="art"><span>1 · Reuse</span><span>2 · Compose</span><span>3 · Agent builds offline</span><img src="genesis.webp" alt="Two connected loops for operations and engineering" width="1800" height="1500"></div>
 </section>
 <section id="walkthrough">
 <small>Five-minute demo · Recorded simulation with synthetic tickets</small>
@@ -26,6 +21,11 @@
 <div class="walkNav"><button id="walkNext" class="primary" disabled>Start</button><button id="walkBack">Back</button><button id="walkReset">Restart</button></div>
 </div>
 <details><summary>When does Genesis need approval?</summary><p>Engineering and Security approve each new automation version before release. Eligible repeats run automatically after identity and policy checks. Granting Finance access or restarting a cache requires separate permission for that specific action.</p></details>
+</section>
+<section id="explore"><small>Explore Genesis</small><h2>Find a demo</h2><div id="views" role="group" aria-label="Explore Genesis"><button aria-pressed="true">Support</button><button aria-pressed="false">Operations</button></div>
+<p id="intro">Genesis turns past tickets into approved workflows. It reuses fixes or combines existing steps. While support handles a new issue, an agent builds and tests a fix offline for approval and future reuse.</p>
+<form id="finder" role="search"><input aria-label="Find a support demo" placeholder="What would you like to explore?" maxlength="180" autocomplete="off"><button aria-label="Find demo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l18 9-18 9 3-9zM6 12h15"/></svg></button></form>
+<div id="suggestions"></div>
 </section>
 <section id="initial">
 <small>Before the first ticket · Synthetic history</small>

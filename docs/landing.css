@@ -1,61 +1,34 @@
-:root{--blue:#0067b8}
-body,button,input,select,textarea,.primary,.secondary,.outline{font-family:"Segoe UI",system-ui,sans-serif}
-header nav{padding:10px 6%;gap:22px;font-size:13px}
-header nav strong{margin-right:10px;font-size:19px}
-header nav a{font-weight:400}
-nav .outline{margin-left:auto;border:0;padding:6px;font-size:14px}
-#notice{position:relative;background:#852889;color:white;padding:12px 42px;text-align:center;font-size:14px}
-#notice a{color:white;text-decoration:underline;margin-left:6px}
-#notice button{position:absolute;right:6px;top:50%;transform:translateY(-50%);margin:0;background:none;padding:3px 10px;font-size:24px;color:white}
-section.welcome{background:radial-gradient(ellipse at 45% 12%,#f8eadd,transparent 56%),linear-gradient(167deg,#cbdbea,#eae7ed 49%,white);padding:44px 5% 68px;text-align:center;color:#0a1727}
-.welcome h1{font-size:clamp(34px,4.1vw,65px);max-width:1030px;line-height:1.1;letter-spacing:-.045em;font-weight:500;margin:0 auto 28px}
+nav{flex-wrap:wrap}
+nav a[href="#walkthrough"]{color:#5723bc}
+#explore{text-align:center;background:linear-gradient(120deg,#fff4eb,#efeaff 60%,#eaf6ff);padding-block:48px}
 #views{display:inline-flex;background:white;padding:6px;border-radius:50px;gap:4px}
 #views button{color:#123962;background:white;font-size:14px;margin:0;padding:11px 26px}
-#views button[aria-pressed=true]{background:#00477e;color:white}
+#views button[aria-pressed=true]{background:#4821ab;color:white}
 #intro{font-size:16px;color:#182539;max-width:770px;margin:23px auto;line-height:1.55}
 #finder{max-width:950px;margin:auto;display:flex;align-items:center;border-radius:7px;background:linear-gradient(95deg,#0687ed,#7744e9,#15b9af);box-shadow:0 4px 12px #23437520;position:relative;padding-bottom:3px}
 #finder input{margin:0;width:100%;font-size:16px;border:0;border-radius:6px;background:white;color:#202f45;padding:16px 58px 16px 19px}
 #finder button{position:absolute;right:4px;padding:8px;color:#34506e;background:white;display:flex}
 #suggestions{display:flex;justify-content:center;gap:9px;margin:21px auto 0;flex-wrap:wrap}
 #suggestions a{color:#143d67;border:1px solid #366c9e;border-radius:25px;font-size:14px;background:#edf5ff;padding:5px 13px;font-weight:500}
-.features{display:grid;grid-template-columns:repeat(3,1fr);max-width:1560px;margin:70px auto 0;gap:22px}
-.features a{position:relative;overflow:hidden;border-radius:25px;background:linear-gradient(150deg,#d0e7ff,#4686ec);min-height:395px;aspect-ratio:1/1.12;display:flex;align-items:end;text-align:left;color:white;width:100%}
-.features a:nth-child(2){background:linear-gradient(145deg,#f8ded1,#b9a9ff);transform:translateY(-26px)}
-.features a:last-child{background:linear-gradient(140deg,#def5ef,#4ac3b7)}
-.features img{position:absolute;top:0;left:0;width:100%;height:72%;object-fit:contain;transition:transform .35s}
-.features a:hover img{transform:scale(1.05)}
-.features a div{position:relative;width:100%;background:linear-gradient(transparent,#081424ed 62%);padding:28% 7% 8%}
-.features h2{font-size:clamp(23px,2.1vw,35px);letter-spacing:-.025em;line-height:1.15;margin:7px 0 16px}
-.features span,.features b{font-size:14px}
-main section:not(.welcome){background:#fff}
-main section:nth-of-type(even):not(.welcome){background:#f4f7fb}
-main section:not(.welcome)>h2{font-weight:550;letter-spacing:-.035em}
-main section:not(.welcome)>small{color:#005a9e}
-main :is(.repoTop,.seedPanel,.flow){background:linear-gradient(120deg,#102a46,#064779)}
-main .primary{background:#0067b8;border-radius:6px}
-main .primary:hover{background:#00477e}
-@media(max-width:1000px){header nav{gap:12px;padding:10px 3%}.features{gap:12px}.features a{min-height:330px}.features img{height:60%}}
-@media(max-width:760px){header nav strong{width:100%}nav .outline{order:0}header nav{justify-content:center}section.welcome{padding:32px 5%}#intro{font-size:15px}.features{grid-template-columns:1fr;max-width:450px;margin-top:32px}.features a:nth-child(2){transform:none}.features a{aspect-ratio:1.1}.features img{height:72%}#views button{padding:10px 17px}}
-
 /* Let scenario labels wrap on narrow displays with wider system fonts. */
 #tour button{min-width:0;overflow-wrap:anywhere}
 @media(max-width:480px){#tour{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#walkthrough{padding-block:40px}
+#walkthrough{padding-block:40px;background:linear-gradient(155deg,#fff,#faf6ff)}
 #walkthrough h2{margin-bottom:26px}
 .walk,#walkthrough details{max-width:1030px;margin:auto}
 .walk{border-radius:20px;overflow:hidden;box-shadow:0 8px 32px #16376016;background:white}
 .walkHead,.walkNav{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:15px 4%}
-.walkHead{background:#102e51;color:white;justify-content:space-between;font-weight:600}
+.walkHead{background:linear-gradient(120deg,#211643,#5121a5);color:white;justify-content:space-between;font-weight:600}
 #walkCount{color:#99f6ed}
 .walkGrid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;padding:30px 4% 0;min-height:270px}
 .walkGrid h3{margin:12px 0;font-size:clamp(24px,2.3vw,34px);line-height:1.18}
 .walkGrid p{font-size:17px;margin-bottom:12px}
-.walkResult{background:#eaf5ff;padding:24px;border-radius:15px;color:#123965;align-self:center}
+.walkResult{background:#f2eeff;padding:24px;border-radius:15px;color:#321c66;align-self:center}
 .walkResult strong{font-size:19px}
 .walkResult ul{padding-left:20px;margin-bottom:0}
 .walkResult li+li{margin-top:8px}
-.walkNav button{margin:0;border-radius:6px}
+.walkNav button{margin:0;border-radius:40px}
 #walkthrough details{margin-top:22px}
-#walkthrough summary{cursor:pointer;color:#005791;font-weight:600}
+#walkthrough summary{cursor:pointer;color:#4821ab;font-weight:600}
 @media(max-width:700px){.walkGrid{grid-template-columns:1fr;gap:10px;padding-top:16px}.walkResult{padding:14px}.walkNav button{padding:11px}.walkGrid p,.walkHead{font-size:15px}}
 @media(max-width:700px){#walkthrough{padding-block:16px}#walkthrough h2{margin:8px 0 14px;font-size:28px}.walkResult ul{margin-top:6px}.walkResult li+li{margin-top:3px}.walkResult{font-size:14px}.walkHead{padding-block:8px}}
